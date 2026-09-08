@@ -1,0 +1,550 @@
+{
+  "common": {
+    "close": "Close",
+    "back": "Back"
+  },
+  "header": {
+    "nav": {
+      "home": "Home",
+      "about": "About Us",
+      "values": "Values",
+      "services": "Services",
+      "team": "Our Team",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    },
+    "projects": "Projects",
+    "kukuraName": "Kukura Microfinance",
+    "kukuraDesc": "Microcredit Management System",
+    "dev": "Dev",
+    "loginAria": "Sign in to Admin",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "tagline": "Official IBTM website",
+    "linksHeading": "Links",
+    "contactHeading": "Contact",
+    "locationHeading": "Location",
+    "supportRequest": "Support Request",
+    "dev": "Dev",
+    "rightsReserved": "All rights reserved."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "T24 Core Banking System",
+      "title": "Digitizing and Automating Financial Processes",
+      "subtitle": "Information and Communication Technology consulting for the financial and banking sector — technology, innovation, and banking, in one partnership.",
+      "seeServices": "See Services",
+      "contactUs": "Contact Us"
+    },
+    "value": {
+      "firstMover": "T24-specialized company in Mozambique",
+      "support": "Online and On-site Support",
+      "experience": "Years of experience in Temenos T24"
+    }
+  },
+  "kukura": {
+    "nav": {
+      "objectives": "Objectives",
+      "modules": "Modules",
+      "security": "Security",
+      "portal": "Client Portal",
+      "contact": "Contact"
+    },
+    "hero": {
+      "eyebrow": "Kukura Microfinance",
+      "title": "Your institution's credit, organized from first contact to settlement.",
+      "subtitle": "Kukura Microfinance brings together customers, loans, accounting, and reports in a single system — designed for Mozambican savings cooperatives and microcredit institutions, with native support for multiple branches.",
+      "seeModules": "See the modules",
+      "portalClient": "Client Portal",
+      "developedBy": "Developed by"
+    },
+    "value": {
+      "modules": "integrated modules",
+      "portal": "Client Portal",
+      "currency": "native, no adaptations"
+    },
+    "intro": {
+      "eyebrow": "Introduction",
+      "title": "A platform for the entire microcredit lifecycle.",
+      "text1": "Kukura Microfinance is a platform built to help microcredit institutions and savings and credit cooperatives fully manage their business cycle — from customer registration and approval, through loan assessment, approval and disbursement, to accounting, credit portfolio reports, and day-to-day operational monitoring.",
+      "text2": "It was designed from the ground up to support multiple institutions simultaneously (branch/partition system), each with its own isolated data, while keeping a central administration console for the main institution — and includes a dedicated Client Portal, where each customer can check their own loans, payment plans and notifications, independently and securely."
+    },
+    "objectives": {
+      "eyebrow": "System objectives",
+      "title": "What guided Kukura's development.",
+      "viewOne": "View one at a time",
+      "viewAll": "View all",
+      "items": {
+        "o1": {
+          "title": "Digitize the loan cycle",
+          "text": "From application to settlement, in a single, traceable and auditable flow — replacing manual, scattered processes."
+        },
+        "o2": {
+          "title": "Separate duties at critical moments",
+          "text": "\"Maker-checker\" on credit assessment, approval and disbursement, reducing operational risk."
+        },
+        "o3": {
+          "title": "Support the institution's growth",
+          "text": "Multi-institution model (branches/partitions) — replicates the operation for new institutions or branches without duplicating systems."
+        },
+        "o4": {
+          "title": "Give real-time visibility",
+          "text": "Reports, a monitoring dashboard, and PDF, Excel, CSV and XML exports across the entire credit portfolio."
+        },
+        "o5": {
+          "title": "Strengthen security and accountability",
+          "text": "Real authentication (JWT), configurable password policies, automatic lockout, and a complete audit log."
+        },
+        "o6": {
+          "title": "Bring the institution closer to the customer",
+          "text": "A dedicated Client Portal, with automatic notifications about the status of their loans and payments."
+        },
+        "o7": {
+          "title": "Ensure document compliance",
+          "text": "Document management, configurable form fields, and automatic generation of promissory notes and statements."
+        }
+      }
+    },
+    "architecture": {
+      "eyebrow": "Overall architecture",
+      "title": "Two access fronts, one single business database.",
+      "consoleTitle": "System Console",
+      "consoleDesc": "Staff — analysts, managers, administrators",
+      "portalTitle": "Client Portal",
+      "portalDesc": "Own access via customer code",
+      "dbTitle": "Business Database",
+      "dbCustomers": "Customers",
+      "dbLoans": "Loans",
+      "dbAccounting": "Accounting",
+      "dbUsers": "Users"
+    },
+    "partitions": {
+      "captionStrong": "Branch/Partition System",
+      "captionRest": "each institution with its own isolated database, never shared with the others.",
+      "mainInstitution": "Main Institution",
+      "branchA": "Branch A",
+      "branchB": "Branch B",
+      "branchB1": "Branch B.1"
+    },
+    "modules": {
+      "eyebrow": "One system, the entire business",
+      "title": "Everything your institution needs, already inside Kukura.",
+      "orbitAria": "Kukura Microfinance system modules",
+      "items": {
+        "customers": {
+          "name": "Customers",
+          "desc": "Registration, approval and management of the customer lifecycle (Pending, Active, Inactive), including personal, corporate and banking data, documents and change history."
+        },
+        "documents": {
+          "name": "Documents",
+          "desc": "Centralized management of documents required from and submitted by customers."
+        },
+        "loans": {
+          "name": "Loans",
+          "desc": "The entire credit cycle — application, credit assessment, review and approval, disbursement, payment plan, repayments, history and issuance of promissory notes."
+        },
+        "accounting": {
+          "name": "Accounting",
+          "desc": "Internal fund transfers (disbursements and repayments), bank and internal accounts, and account statements."
+        },
+        "reports": {
+          "name": "Reports",
+          "desc": "Credit portfolio, real-time operation monitoring, and formatted exports for external analysis."
+        },
+        "tasks": {
+          "name": "Tasks",
+          "desc": "Management of the team's internal tasks, with assignments, deadlines, comments and follow-up notifications."
+        },
+        "guarantees": {
+          "name": "Guarantees",
+          "desc": "Registration and management of guarantees associated with loans."
+        },
+        "users": {
+          "name": "Users",
+          "desc": "Management of staff with console access — profiles, permissions, password policies, automatic lockout and activity log (\"User Log\")."
+        },
+        "customerConfig": {
+          "name": "Customer Config",
+          "desc": "Management of customer access to the Portal — password reset, activation/deactivation, automatic unlock, activity log and the customers' own password policy."
+        },
+        "notifications": {
+          "name": "Notifications",
+          "desc": "Notification center and message templates for communicating with customers."
+        },
+        "administration": {
+          "name": "Administration",
+          "desc": "General system settings — form fields, language, bulk customer upload, security policies and institutional configuration (System Setup)."
+        }
+      }
+    },
+    "security": {
+      "eyebrow": "Security and access control",
+      "title": "Designed to protect the institution and the customer.",
+      "lead": "The system's security rests on the following principles:",
+      "points": {
+        "s1": "Real token-based authentication (JWT), for both staff and customers, with no credential sharing between the two access types.",
+        "s2": "Granular permissions per user and per module — read, create, edit, authorize, delete.",
+        "s3": "Configurable password policies — length, required character classes and reuse prevention — separate for staff and, independently, for Portal customers.",
+        "s4": "Automatic lockout after a maximum number of failed access attempts, with unlocking reserved to administration.",
+        "s5": "Audit log (\"User Log\") of all relevant activity — views, creations, edits, approvals, activations/deactivations and exports.",
+        "s6": "Full data isolation between institutions, guaranteed at the database level itself (branch system)."
+      }
+    },
+    "portal": {
+      "eyebrow": "For your customers",
+      "title": "Every customer with their own Portal.",
+      "text": "Loans, payment plans and notifications — always one login away. The customer keeps track of what's theirs, while your institution stays in control of everything else.",
+      "points": {
+        "p1": "View loans and repayment schedule",
+        "p2": "Outstanding and paid amounts, per loan",
+        "p3": "Notifications for approval, disbursement and payments (full and partial)",
+        "p4": "Alerts for instalments due or overdue",
+        "p5": "Own access, protected by password and automatic lockout"
+      }
+    },
+    "realtime": {
+      "eyebrow": "Always happening",
+      "title": "Real-Time Activity."
+    },
+    "history": {
+      "eyebrow": "History and development team",
+      "text": "The project was born out of the need to give microcredit institutions their own robust tool, adapted to the Mozambican reality — including native support for Meticais (MZN), the Portuguese language, and this sector's specific reporting and audit requirements — evolving incrementally through continuous cycles of development, correction and refinement."
+    },
+    "footer": {
+      "tagline": "Microcredit Management System",
+      "developedBy": "Developed by",
+      "contactHeading": "Contact",
+      "linksHeading": "Links",
+      "rights": "All rights reserved."
+    },
+    "endPopup": {
+      "title": "Seen everything you need?",
+      "text": "You can keep exploring this presentation or move on to the system now — you can always come back later from the menu.",
+      "stay": "Stay",
+      "continueBtn": "Continue"
+    }
+  },
+  "welcome": {
+    "eyebrow": "Infobanking Tecnologia Moçambique",
+    "title": "Welcome",
+    "note": "We are a Mozambican banking technology company, dedicated to building robust digital solutions for the financial sector. Explore our vision, our values, and the projects we are building.",
+    "explore": "Explore",
+    "tag1": "Technology",
+    "tag2": "Innovation",
+    "tag3": "Banking"
+  },
+  "dev": {
+    "close": "Close",
+    "hero": {
+      "eyebrow": "IBTM · Development",
+      "title": "We build the software that moves your business",
+      "subtitle": "Software, web, and design for those who need robust systems — designed from scratch, or built on top of what already exists.",
+      "contactUs": "Talk to us",
+      "supportRequest": "Support Request"
+    },
+    "workflow": {
+      "eyebrow": "What we do",
+      "title": "From idea to a system in production",
+      "subtitle": "One team, several fronts — so you don't have to bring in different vendors for each stage of the project.",
+      "phase": "Phase",
+      "items": {
+        "w1": {
+          "tag": "Software Development",
+          "sub": "Custom systems, banking and management",
+          "headingPre": "We build the ",
+          "headingEm": "right system for your business",
+          "headingPost": "",
+          "p1": "Banking, microfinance, internal management — every business has rules that an off-the-shelf package doesn't cover well.",
+          "p2": "We design the system around those rules, not the other way round, so it keeps serving you after launch, not just on delivery day."
+        },
+        "w2": {
+          "tag": "Web Development",
+          "sub": "Fast, secure sites and platforms",
+          "headingPre": "An online presence that ",
+          "headingEm": "doesn't slow down",
+          "headingPost": " the business",
+          "p1": "From the institutional site to a portal with its own dashboard, every page loads fast and holds up under real traffic, not just the demo test.",
+          "p2": "Built to be easy to maintain afterwards — without depending on us to change a piece of text or publish something new."
+        },
+        "w3": {
+          "tag": "Product Design",
+          "sub": "Clear interfaces, simpler everyday use",
+          "headingPre": "The right design ",
+          "headingEm": "isn't just about looks",
+          "headingPost": "",
+          "p1": "It's what makes a system easy to use every day, for people who never read a manual and never will.",
+          "p2": "We test the flows with the people who will actually use the product, before a single line of code."
+        },
+        "w4": {
+          "tag": "Mobile Apps",
+          "sub": "Consistent experience on any device",
+          "headingPre": "Designed for the phone ",
+          "headingEm": "people already have",
+          "headingPost": "",
+          "p1": "Without forcing anyone to buy a new device or learn how to use something all over again.",
+          "p2": "Fast, consistent, and working on any screen, from the top of the range to the simplest."
+        },
+        "w5": {
+          "tag": "Systems Integration",
+          "sub": "What already exists, connected to what comes next",
+          "headingPre": "We connect to what ",
+          "headingEm": "already exists",
+          "headingPost": ", without starting from scratch",
+          "p1": "Core banking, ERPs, external services — systems that already work and won't be replaced tomorrow.",
+          "p2": "Integration happens on top of that, without forcing the business to stop and migrate everything at once."
+        },
+        "w6": {
+          "tag": "Security & Support",
+          "sub": "Support after launch, not just up to it",
+          "headingPre": "The work ",
+          "headingEm": "doesn't end",
+          "headingPost": " at launch",
+          "p1": "Updates, monitoring and a quick response when something fails — because it will fail, sooner or later.",
+          "p2": "A system without support is a system that ages badly. We stay close after delivery."
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "A simple process, no surprises",
+      "items": {
+        "p1": {
+          "title": "Discovery",
+          "text": "Really understanding the problem before designing anything at all."
+        },
+        "p2": {
+          "title": "Design",
+          "text": "Prototypes and flows validated with the people who'll use the product every day."
+        },
+        "p3": {
+          "title": "Development",
+          "text": "Iterative build, with visible deliveries at every stage."
+        },
+        "p4": {
+          "title": "Launch",
+          "text": "Going live with confidence, and staying involved afterwards."
+        }
+      }
+    },
+    "cta": {
+      "title": "Shall we build something together?",
+      "text": "Tell us what you need — we'll get back to you as soon as possible.",
+      "rights": "All rights reserved."
+    }
+  },
+  "objectives": {
+    "eyebrow": "Objectives",
+    "title": "Our priorities",
+    "items": {
+      "o1": {
+        "title": "Why choose IBTM?",
+        "text": "The first company specialized in T24 in Mozambique — promoting professionalism, innovation, and offering innovative solutions tailored to the needs of credit institutions."
+      },
+      "o2": {
+        "title": "Solutions tailored to your business",
+        "text": "Every institution is unique. We develop custom products and applications to optimize processes and drive your business's growth."
+      },
+      "o3": {
+        "title": "Success stories",
+        "text": "We help institutions optimize processes, improve efficiency, and reach their technology goals — our work is measured by results."
+      }
+    }
+  },
+  "wct": {
+    "chapters": {
+      "porque-escolher": {
+        "eyebrow": "Our difference",
+        "title": "Why Choose IBTM?",
+        "items": {
+          "experiencia": {
+            "title": "Proven Experience",
+            "text": "Years of market activity with solid results."
+          },
+          "especialistas": {
+            "title": "T24 Specialists",
+            "text": "We are pioneers in implementing and supporting T24 in the country."
+          },
+          "profissionais": {
+            "title": "Qualified Professionals",
+            "text": "A dedicated, highly skilled team."
+          },
+          "personalizadas": {
+            "title": "Tailored Solutions",
+            "text": "We adapt our services to your needs."
+          },
+          "qualidade": {
+            "title": "Commitment to Quality",
+            "text": "We work to deliver the best."
+          }
+        }
+      },
+      "solucoes-medida": {
+        "eyebrow": "How we work",
+        "title": "Solutions Tailored to Your Business",
+        "items": {
+          "sob-medida": {
+            "title": "Tailored solutions",
+            "text": "To meet exactly what you need."
+          },
+          "tecnologia": {
+            "title": "Leading-edge technology",
+            "text": "To ensure performance and security."
+          },
+          "compliance": {
+            "title": "Compliance",
+            "text": "To meet regulatory standards and requirements."
+          },
+          "suporte": {
+            "title": "Specialized support",
+            "text": "To follow every stage of the project."
+          }
+        }
+      },
+      "casos-sucesso": {
+        "eyebrow": "Results",
+        "title": "Success Stories",
+        "items": {
+          "t24": {
+            "title": "T24 Implementation",
+            "text": "Successful integration and customization of the T24 system for several financial institutions, ensuring greater agility and security in operations."
+          },
+          "processos": {
+            "title": "Banking process optimization",
+            "text": "Reduced processing times and an improved customer experience through solutions tailored to the sector's needs."
+          },
+          "suporte-tecnico": {
+            "title": "Specialized technical support",
+            "text": "Ongoing assistance and quick fixes to ensure system stability and minimize downtime."
+          }
+        }
+      }
+    }
+  },
+  "auth": {
+    "brandTagline": "Technology, Innovation, and Banking, in one partnership.",
+    "rights": "All rights reserved.",
+    "setup": {
+      "title": "Create the first administrator",
+      "subtitle": "There are no users yet — create the first account so you can sign in to the Admin panel.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "role": "Role",
+      "submitting": "Creating…",
+      "submit": "Create administrator",
+      "error": "Could not create the administrator. Please try again."
+    },
+    "login": {
+      "title": "Admin",
+      "loginCode": "Access code",
+      "password": "Password",
+      "submitting": "Signing in…",
+      "submit": "Sign in",
+      "error": "Could not sign in. Please check your details.",
+      "createdSuccess": "Administrator created — your code is {{code}}, the password is 123456. You'll be asked to change it next."
+    },
+    "changePassword": {
+      "title": "Choose a password",
+      "subtitle": "This is your first time signing in — before continuing, change the default password to one of your own.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "submitting": "Saving…",
+      "submit": "Save and continue",
+      "errorLength": "The password must be at least 6 characters long.",
+      "errorMismatch": "The two passwords don't match.",
+      "errorGeneric": "Could not change the password. Please try again."
+    }
+  },
+  "support": {
+    "requestTypes": {
+      "suporte_tecnico": "Technical Support",
+      "problema": "Report a Problem",
+      "manutencao": "Maintenance Request",
+      "duvida_sistema": "Question about the System",
+      "outro": "Other"
+    },
+    "products": {
+      "T24": "T24",
+      "KUKURA": "Kukura Microfinance",
+      "OUTRO": "Other"
+    },
+    "railTitle": "Support Requests",
+    "backToSite": "Back to Site",
+    "sidebarPortal": "Support Portal",
+    "sidebarHeading": "Other ways to reach us",
+    "sidebarGroupLabel": "While you wait for a reply",
+    "sidebarResponseTime": "Response within 1-2 business days",
+    "title": "Support Requests",
+    "subtitle": "Describe what you need — our team will get in touch as soon as possible.",
+    "success": "Request sent successfully! We'll be in touch soon.",
+    "error": "Could not send the request. Please try again.",
+    "productQuestion": "Which system does this request concern?",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "companyName": "Company Name",
+    "email": "Email",
+    "subject": "Subject",
+    "requestType": "Request Type",
+    "message": "Message",
+    "removeAttachment": "Remove attachment",
+    "uploading": "Uploading…",
+    "attachFile": "Attach file",
+    "sending": "Sending…",
+    "send": "Send Request"
+  },
+  "contact": {
+    "messageTypes": {
+      "duvida": "Question",
+      "sugestao": "Suggestion",
+      "reclamacao": "Complaint",
+      "elogio": "Compliment",
+      "suporte": "Technical Support"
+    },
+    "callNow": "Call Now",
+    "success": "Message sent successfully! We'll be in touch soon.",
+    "error": "Could not send the message. Please try again.",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "messageType": "Message Type",
+    "message": "Message",
+    "sending": "Sending…",
+    "send": "Send"
+  },
+  "services": {
+    "prevAria": "Previous services",
+    "nextAria": "Next services"
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "photos": "Photos",
+    "videos": "Videos",
+    "prevAria": "Previous",
+    "nextAria": "Next",
+    "emptyPhotos": "No photos yet — the Admin can upload the first one under \"Site Content → Gallery\".",
+    "emptyVideos": "No videos yet — the Admin can upload the first one under \"Site Content → Gallery\"."
+  },
+  "kukuraRealtime": {
+    "cards": {
+      "clients": {
+        "title": "Customers",
+        "subtitle": "128 active in the system",
+        "value": "128 Active",
+        "badge": "+14% Month"
+      },
+      "core": {
+        "title": "Kukura Core Hub",
+        "subtitle": "Central Audit Node",
+        "value": "100% Online",
+        "badge": "NODE-01"
+      },
+      "report": {
+        "title": "Report",
+        "subtitle": "August 2026 compiled",
+        "value": "Q3 Close",
+        "badge": "Completed"
+      }
+    }
+  }
+}

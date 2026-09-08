@@ -1,0 +1,210 @@
+/*
+    Estilos dos cartões neumórficos + linha de progresso — vindos do
+    pacote enviado ("cartões-de-serviço.zip"), quase sem alterações.
+    Importados directamente por About.jsx, tal como o WaveParticles
+    faz com o seu próprio CSS.
+
+    A quantidade de colunas (nos cartões e na linha) é definida por
+    estilo em linha em About.jsx/ProgressTracker.jsx, a partir do
+    número real de cartões — nunca fixa em 3 aqui, porque a
+    Administração pode adicionar ou remover cartões.
+*/
+
+.cards-wrapper {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cards-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(var(--card-count, 3), minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-grid {
+    gap: 2.25rem;
+  }
+}
+
+/* Neumorphic Cards */
+.neumorph-card {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  padding: 2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  outline: none;
+  background: #edf1f7;
+  border: none;
+  text-align: left;
+}
+
+.neumorph-raised {
+  background: #edf1f7;
+  box-shadow: 12px 12px 26px rgba(182, 194, 214, 0.65), -12px -12px 26px rgba(255, 255, 255, 0.95);
+}
+
+.neumorph-raised:hover {
+  box-shadow: 14px 14px 30px rgba(175, 188, 209, 0.75), -14px -14px 30px rgba(255, 255, 255, 1);
+  transform: translateY(-4px);
+}
+
+.neumorph-inset {
+  background: #edf1f7;
+  box-shadow: inset 6px 6px 14px rgba(180, 192, 212, 0.7), inset -6px -6px 14px rgba(255, 255, 255, 0.95);
+  transform: scale(0.99);
+}
+
+/* Icon Container */
+.card-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-raised {
+  background: #edf1f7;
+  box-shadow: 5px 5px 10px rgba(182, 194, 214, 0.6), -5px -5px 10px rgba(255, 255, 255, 0.9);
+}
+
+.icon-inset {
+  background: #edf1f7;
+  box-shadow: inset 3px 3px 7px rgba(180, 192, 212, 0.7), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+}
+
+.card-title {
+  font-family: var(--font-display, inherit);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2a5c;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.75rem;
+}
+
+.card-description {
+  font-size: 0.9375rem;
+  line-height: 1.625;
+  color: #5a6681;
+  font-weight: 400;
+}
+
+/* Progress Tracker */
+.progress-tracker-container {
+  width: 100%;
+  max-width: 1152px;
+  margin: 2.75rem auto 0;
+  position: relative;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .progress-tracker-container {
+    margin-top: 3.5rem;
+  }
+}
+
+.tracker-track-line {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  background-color: #d5dfed;
+  pointer-events: none;
+}
+
+.tracker-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--card-count, 3), minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .tracker-grid {
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tracker-grid {
+    gap: 2.25rem;
+  }
+}
+
+.tracker-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.tracker-node-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.active-halo {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: rgba(32, 114, 214, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active-core-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #2072d6;
+  box-shadow: 0 1px 4px rgba(32, 114, 214, 0.35);
+}
+
+.inactive-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #ccd7eb;
+  transition: all 0.2s ease;
+}
+
+.tracker-node-btn:hover .inactive-dot {
+  transform: scale(1.35);
+  background-color: #a6b9d8;
+}

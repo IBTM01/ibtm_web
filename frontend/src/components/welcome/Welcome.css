@@ -1,0 +1,491 @@
+/* =========================================================
+   WELCOME — página de boas-vindas
+   Ficheiro auto-contido (variáveis próprias, prefixo
+   "ibtm-welcome-") para poder viver isolado da restante folha de
+   estilos do site.
+========================================================= */
+
+.ibtm-welcome {
+  --w-bg: #052e5e;
+  --w-panel: rgba(255, 255, 255, 0.05);
+  --w-panel-line: rgba(255, 255, 255, 0.09);
+  --w-card: rgba(6, 25, 51, 0.55);
+  --w-card-line: rgba(255, 255, 255, 0.12);
+  --w-white: #ffffff;
+  --w-ink-soft: rgba(255, 255, 255, 0.68);
+  --w-orange: #ee6b2f;
+  --w-orange-hover: #f57e46;
+  --w-sky: #8fd0f2;
+
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--w-bg);
+  font-family: var(--font-body);
+  overflow: hidden;
+  padding: 64px 24px;
+}
+
+.ibtm-welcome-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 40px;
+}
+
+/* ---------------------------------------------------------
+   COLUNA DE TEXTO
+--------------------------------------------------------- */
+
+.ibtm-welcome-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 34px;
+}
+
+.ibtm-welcome-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--w-white);
+  letter-spacing: 0.01em;
+}
+
+/* Logo — fica fora do fluxo do texto, "encostado" ao canto
+   superior esquerdo do ecrã, como se fosse um cabeçalho. */
+.ibtm-welcome-logo-badge {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--w-white);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.ibtm-welcome-lang {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  z-index: 3;
+}
+
+.ibtm-welcome-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+.ibtm-welcome-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--w-white);
+}
+
+.ibtm-welcome-title-letter {
+  display: inline-block;
+}
+
+.ibtm-welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  padding: 12px 40px;
+  border: none;
+  border-radius: 14px;
+  background: var(--w-orange);
+  color: var(--w-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 18px 34px rgba(238, 107, 47, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ibtm-welcome-btn:hover {
+  background: var(--w-orange-hover);
+  transform: translateY(-1px);
+}
+
+/* Nota / agradecimento --------------------------------- */
+
+.ibtm-welcome-note {
+  position: relative;
+  width: 100%;
+  padding: 18px 22px 18px 34px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, var(--w-panel) 0%, rgba(255, 255, 255, 0.02) 78%, transparent 100%);
+  border: 1px solid var(--w-panel-line);
+}
+
+.ibtm-welcome-note::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 64px;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: var(--w-orange);
+}
+
+.ibtm-welcome-note-card {
+  max-width: 520px;
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: var(--w-card);
+  border: 1px solid var(--w-card-line);
+}
+
+.ibtm-welcome-note-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--w-ink-soft);
+}
+
+/* ---------------------------------------------------------
+   COLUNA DE MEDIA (vídeo/imagem)
+--------------------------------------------------------- */
+
+.ibtm-welcome-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ibtm-welcome-arrow {
+  position: absolute;
+  left: -46px;
+  top: 46%;
+  display: inline-flex;
+  color: var(--w-sky);
+  transform: rotate(-20deg);
+  z-index: 2;
+}
+
+.ibtm-welcome-media-stack {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.ibtm-welcome-media-peek {
+  position: absolute;
+  right: -18px;
+  bottom: -34px;
+  width: 88%;
+  height: 46px;
+  border-radius: 22px;
+  background: var(--w-panel);
+  border: 1px solid var(--w-panel-line);
+  z-index: 0;
+}
+
+.ibtm-welcome-media-frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 6 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 70px rgba(0, 0, 0, 0.35);
+}
+
+.ibtm-welcome-media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom left, rgba(5, 47, 94, 0.942) 20%, rgba(5, 46, 94, 0.05) 100%);
+  pointer-events: none;
+}
+
+.ibtm-welcome-media-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------
+   TIRA "Tecnologia · Inovação · Banca" — em baixo, centrada
+--------------------------------------------------------- */
+
+.ibtm-welcome-tags {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ibtm-welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #35A3E7;
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #35A3E7;
+  white-space: nowrap;
+}
+
+.ibtm-welcome-tag-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--w-orange);
+  box-shadow: 0 0 0 3px rgba(238, 107, 47, 0.28);
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVO
+--------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .ibtm-welcome-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .ibtm-welcome-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ibtm-welcome-note {
+    padding-left: 22px;
+  }
+
+  .ibtm-welcome-note::before {
+    display: none;
+  }
+
+  .ibtm-welcome-arrow {
+    display: none;
+  }
+
+  .ibtm-welcome-media-stack {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .ibtm-welcome {
+    padding: 48px 18px;
+  }
+
+  .ibtm-welcome-logo-badge {
+    top: 20px;
+    left: 18px;
+    padding: 8px 12px;
+  }
+
+  .ibtm-welcome-lang {
+    top: 20px;
+    right: 18px;
+  }
+
+  .ibtm-welcome-logo {
+    height: 26px;
+  }
+
+  .ibtm-welcome-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ibtm-welcome-note-card {
+    max-width: none;
+  }
+
+  .ibtm-welcome-tags {
+    gap: 8px;
+  }
+
+  .ibtm-welcome-tag {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* ---------------------------------------------------------
+   ANIMAÇÕES DE ENTRADA
+   Uma única vez, ao carregar a página (sem loop). Tudo dentro do
+   "prefers-reduced-motion: no-preference" para que quem pediu menos
+   animações ao sistema veja o conteúdo já pronto, sem efeitos.
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Logo, no canto superior esquerdo — um simples desvanecer, mal a
+     página carrega, antes de tudo o resto começar a entrar. */
+  .ibtm-welcome-logo-badge {
+    opacity: 0;
+    animation: ibtm-fade-in 0.6s ease 0.05s 1 forwards;
+  }
+
+  /* "Welcome" entra letra a letra, cada uma a subir e a
+     desvanecer, com um pequeno atraso entre elas (definido no JSX,
+     por letter). Uma única vez, sem loop. */
+  .ibtm-welcome-title-letter {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: ibtm-letter-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+  }
+
+  @keyframes ibtm-letter-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Botão "Explore" — entra deslizando a partir da esquerda, assim
+     que o título acaba de ser escrito. */
+  .ibtm-welcome-btn {
+    opacity: 0;
+    transform: translateX(-56px);
+    animation: ibtm-slide-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.35s 1 forwards;
+  }
+
+  @keyframes ibtm-slide-left {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Cartão de nota, logo abaixo do botão — entra de baixo para
+     cima, um pouco depois do botão. */
+  .ibtm-welcome-note {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: ibtm-slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.65s 1 forwards;
+  }
+
+  @keyframes ibtm-slide-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Coluna do vídeo/foto — entra de cima para baixo, em paralelo
+     com o texto (não precisa de esperar pela escrita do título). */
+  .ibtm-welcome-media {
+    opacity: 0;
+    transform: translateY(-64px);
+    animation: ibtm-slide-down 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s 1 forwards;
+  }
+
+  @keyframes ibtm-slide-down {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Tira "Tecnologia · Inovação · Banca" — última a entrar, um
+     simples desvanecer subtil, fechando a sequência. */
+  .ibtm-welcome-tags {
+    opacity: 0;
+    animation: ibtm-fade-in 0.6s ease 1.9s 1 forwards;
+  }
+
+  @keyframes ibtm-fade-in {
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------------------------------------------------------
+   TRANSIÇÃO DE SAÍDA — clique em "Explore"
+   Em vez de saltar logo para "/home", um wipe circular nasce no
+   próprio botão e cresce até cobrir o ecrã; o conteúdo desvanece
+   por trás. Só depois do wipe cobrir tudo é que a navegação
+   acontece (ver WIPE_DURATION_MS em Welcome.jsx).
+--------------------------------------------------------- */
+
+.ibtm-welcome-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--ox, 50%) var(--oy, 50%),
+    var(--w-orange-hover) 0%,
+    var(--w-orange) 22%,
+    #0a2c56 68%,
+    var(--w-bg) 100%
+  );
+  clip-path: circle(0px at var(--ox, 50%) var(--oy, 50%));
+}
+
+.ibtm-welcome.is-leaving .ibtm-welcome-btn {
+  pointer-events: none;
+}
+
+.ibtm-welcome.is-leaving .ibtm-welcome-wipe {
+  pointer-events: auto;
+  animation: ibtm-wipe-in 700ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes ibtm-wipe-in {
+  0% {
+    opacity: 1;
+    clip-path: circle(0px at var(--ox, 50%) var(--oy, 50%));
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%));
+  }
+}
+
+/* O resto do conteúdo desvanece e encolhe ligeiramente, para o
+   wipe não parecer sobreposto a um ecrã "congelado". */
+.ibtm-welcome.is-leaving .ibtm-welcome-inner,
+.ibtm-welcome.is-leaving .ibtm-welcome-tags {
+  animation: ibtm-content-out 380ms ease forwards;
+}
+
+@keyframes ibtm-content-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: blur(3px);
+  }
+}

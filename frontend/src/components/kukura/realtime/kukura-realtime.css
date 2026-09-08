@@ -1,0 +1,1022 @@
+/* =========================================================
+   KUKURA REALTIME — animação 3D do terminal holográfico.
+   Portado de um protótipo à parte (Google AI Studio, que usava
+   Tailwind CSS) para dentro do sistema. Este projecto nunca usou
+   Tailwind — em vez de o instalar só para isto (arriscado num
+   projecto grande que nunca precisou dele), tudo aqui foi
+   convertido à mão para CSS próprio.
+
+   TODAS as classes levam o prefixo "kr-", de propósito — mesmo
+   princípio já usado em intro.css — para nunca colidir com nada
+   do resto do sistema. Nunca remover este prefixo.
+========================================================= */
+
+.kr-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  perspective: 2000px;
+}
+
+.kr-viewport-spotlight-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.kr-viewport-spotlight {
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(165, 230, 253, 0.35) 0%, rgba(224, 242, 254, 0.25) 45%, transparent 75%);
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: -1;
+}
+
+.kr-stage {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* ---------- KukuraMonitor — moldura geral ---------- */
+
+.kr-monitor-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transform-style: preserve-3d;
+  padding: 24px 0;
+}
+
+.kr-monitor-inner {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.kr-monitor-cards-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  z-index: 30;
+}
+
+/* ---------- Ecrã inclinado ---------- */
+
+.kr-screen-frame {
+  position: relative;
+  width: 620px;
+  max-width: 92vw;
+  aspect-ratio: 16 / 11;
+  border-radius: 24px;
+  padding: 10px;
+  background: linear-gradient(to bottom, #f1f5f9, #cbd5e1, #64748b);
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 640px) {
+  .kr-screen-frame {
+    width: 480px;
+    border-radius: 20px;
+    padding: 8px;
+  }
+}
+
+.kr-screen-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: #050b14;
+  overflow: hidden;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.kr-screen-glow {
+  position: absolute;
+  top: -96px;
+  right: -96px;
+  width: 320px;
+  height: 320px;
+  background: rgba(6, 182, 212, 0.15);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.kr-screen-shine-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.kr-screen-shine {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* ---------- Cabeçalho do ecrã ---------- */
+
+.kr-screen-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.kr-screen-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kr-screen-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 2px;
+}
+
+.kr-screen-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.kr-screen-dot-red { background: rgba(239, 68, 68, 0.8); }
+.kr-screen-dot-yellow { background: rgba(234, 179, 8, 0.8); }
+.kr-screen-dot-green { background: rgba(34, 197, 94, 0.8); }
+
+.kr-screen-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.kr-screen-brand-logo {
+  height: 18px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.95;
+}
+
+.kr-screen-brand-title {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #fff;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.kr-screen-brand-title-accent {
+  color: #22d3ee;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.kr-screen-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kr-screen-date {
+  font-size: 11px;
+  color: #cbd5e1;
+  font-weight: 500;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+@media (max-width: 480px) {
+  .kr-screen-date { display: none; }
+}
+
+.kr-screen-live-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #67e8f9;
+  font-family: 'Courier New', monospace;
+  background: rgba(8, 51, 68, 0.8);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+}
+
+.kr-screen-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ee;
+}
+
+.kr-screen-live-text {
+  font-weight: 700;
+}
+
+/* ---------- Centro do ecrã — reactor ---------- */
+
+.kr-screen-center {
+  position: relative;
+  z-index: 10;
+  margin: auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* ---------- Log de auditoria ---------- */
+
+.kr-screen-log {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  z-index: 20;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .kr-screen-log {
+    max-width: 240px;
+    top: 48px;
+  }
+}
+
+.kr-screen-log-header {
+  font-size: 9px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: #22d3ee;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kr-screen-log-header-sub {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.kr-screen-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease;
+}
+
+.kr-screen-log-row-highlighted {
+  border-color: #22d3ee;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.3);
+}
+
+.kr-screen-log-row-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kr-screen-log-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kr-screen-log-text {
+  font-size: 11px;
+  color: #cbd5e1;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.kr-screen-log-actor { color: #fff; font-weight: 600; }
+.kr-screen-log-action { color: #94a3b8; }
+.kr-screen-log-target { color: #67e8f9; font-family: 'Courier New', monospace; font-size: 10px; }
+
+.kr-screen-log-time {
+  font-size: 9px;
+  color: #64748b;
+  font-family: 'Courier New', monospace;
+  flex-shrink: 0;
+}
+
+/* ---------- Rodapé do ecrã ---------- */
+
+.kr-screen-footer {
+  position: relative;
+  z-index: 10;
+  padding-top: 8px;
+  border-top: 1px solid rgba(6, 182, 212, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.kr-screen-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kr-screen-footer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  opacity: 0.75;
+}
+
+.kr-screen-footer-text {
+  color: #e2e8f0;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  letter-spacing: -0.01em;
+}
+
+.kr-screen-footer-right {
+  font-size: 10px;
+  color: #22d3ee;
+  font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 640px) {
+  .kr-screen-footer-right { display: none; }
+}
+
+/* ---------- Pedestal / base do quiosque ---------- */
+
+.kr-pedestal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  margin-top: -40px;
+  z-index: 10;
+}
+
+.kr-pedestal-column {
+  position: relative;
+  width: 150px;
+  height: 190px;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, #ffffff, #f1f5f9, #e2e8f0);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+.kr-pedestal-strip {
+  width: 6px;
+  height: 120px;
+  background: #0f172a;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.kr-pedestal-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #94a3b8;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.kr-pedestal-base {
+  width: 340px;
+  height: 18px;
+  margin-top: -4px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, #ffffff, #f8fafc, #cbd5e1);
+  border: 1px solid #cbd5e1;
+}
+
+.kr-pedestal-shadow {
+  width: 400px;
+  height: 48px;
+  margin-top: -8px;
+  border-radius: 50%;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* =========================================================
+   HoloCard — cartões flutuantes
+========================================================= */
+
+.kr-card-anchor {
+  position: absolute;
+  z-index: 30;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kr-card-pos-top-left { top: -96px; left: -84px; }
+.kr-card-pos-top-right { top: -96px; right: -84px; }
+.kr-card-pos-bottom-left { bottom: -80px; left: -84px; }
+.kr-card-pos-bottom-right { bottom: -80px; right: -84px; }
+.kr-card-pos-center-top { top: -118px; left: 50%; transform: translateX(-50%); }
+
+@media (max-width: 640px) {
+  .kr-card-pos-top-left { top: -56px; left: -36px; }
+  .kr-card-pos-top-right { top: -56px; right: -36px; }
+  .kr-card-pos-bottom-left { bottom: -44px; left: -36px; }
+  .kr-card-pos-bottom-right { bottom: -44px; right: -36px; }
+  .kr-card-pos-center-top { top: -64px; }
+}
+
+.kr-card-body {
+  position: relative;
+  width: 168px;
+  border-radius: 12px;
+  padding: 10px;
+  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  border: 1px solid;
+  transition: border-color 0.3s ease;
+}
+
+@media (max-width: 640px) {
+  .kr-card-body { width: 128px; padding: 6px; border-radius: 10px; }
+}
+
+.kr-card-body-selected {
+  outline: 3px solid rgba(34, 211, 238, 0.5);
+  border-color: #67e8f9 !important;
+}
+
+.kr-card-corner {
+  position: absolute;
+  font-size: 8px;
+  font-family: 'Courier New', monospace;
+  color: #67e8f9;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kr-card-corner-tl { top: -2px; left: -2px; }
+.kr-card-corner-tr { top: -2px; right: -2px; }
+.kr-card-corner-bl { bottom: -2px; left: -2px; }
+.kr-card-corner-br { bottom: -2px; right: -2px; }
+
+.kr-card-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 2px solid;
+  pointer-events: none;
+}
+
+.kr-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kr-card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kr-card-icon {
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kr-card-icon-svg {
+  width: 13px;
+  height: 13px;
+}
+
+.kr-card-title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kr-card-badge {
+  font-size: 8px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px solid;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.kr-card-content {
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.kr-card-value-wrap {
+  min-width: 0;
+}
+
+.kr-card-value {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kr-card-check-icon {
+  width: 11px;
+  height: 11px;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.kr-card-subtitle {
+  font-size: 9px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .kr-card-subtitle { display: none; }
+}
+
+.kr-card-sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+  padding: 0 4px;
+  background: rgba(2, 6, 23, 0.7);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.kr-card-bar {
+  width: 3px;
+  border-radius: 2px 2px 0 0;
+}
+
+.kr-card-bar-1 { height: 6px; background: rgba(34, 211, 238, 0.5); }
+.kr-card-bar-2 { height: 10px; background: rgba(34, 211, 238, 0.7); }
+.kr-card-bar-3 { height: 14px; background: #22d3ee; box-shadow: 0 0 3px rgba(103, 232, 249, 0.8); }
+.kr-card-bar-4 { height: 12px; background: #67e8f9; }
+
+/* =========================================================
+   HoloHudReactor — reactor central do ecrã
+========================================================= */
+
+.kr-reactor-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kr-reactor-shockwave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.kr-reactor-shockwave-1 { width: 176px; height: 176px; border: 2px solid #22d3ee; }
+.kr-reactor-shockwave-2 { width: 160px; height: 160px; border: 1px solid rgba(94, 234, 212, 0.8); }
+
+.kr-reactor-core-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .kr-reactor-core-wrap { width: 180px; height: 180px; }
+}
+
+.kr-reactor-backglow {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 182, 212, 0.15);
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.kr-reactor-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.kr-reactor-ring-outer {
+  inset: 0;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.kr-reactor-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.kr-reactor-ring-dashed {
+  inset: 14px;
+  border: 1px dashed rgba(56, 189, 248, 0.5);
+}
+
+.kr-reactor-ring-bracket {
+  inset: 28px;
+  border: 2px solid transparent;
+  border-top-color: #22d3ee;
+  border-bottom-color: rgba(34, 211, 238, 0.6);
+}
+
+.kr-reactor-ring-radar {
+  inset: 42px;
+  overflow: hidden;
+}
+
+.kr-reactor-radar-sweep {
+  width: 50%;
+  height: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform-origin: bottom left;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(34, 211, 238, 0.4) 90deg);
+}
+
+.kr-reactor-ring-dotted {
+  inset: 52px;
+  border: 1px dotted rgba(103, 232, 249, 0.4);
+}
+
+.kr-reactor-orb {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(to top right, #164e63, #0369a1, #22d3ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #a5f3fc;
+}
+
+.kr-reactor-glyph {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.kr-reactor-glyph-title {
+  color: #fff;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.kr-reactor-glyph-sub {
+  font-size: 8px;
+  font-family: 'Courier New', monospace;
+  color: #a5f3fc;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kr-reactor-electron-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(103, 232, 249, 0.6);
+}
+
+.kr-reactor-electron {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(103, 232, 249, 0.8);
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.kr-reactor-tag {
+  position: absolute;
+  bottom: -24px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-family: 'Courier New', monospace;
+  color: #67e8f9;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kr-reactor-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ee;
+}
+
+.kr-reactor-eq {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.kr-reactor-eq-label {
+  display: flex;
+  flex-direction: column;
+  margin-right: 6px;
+  margin-bottom: 2px;
+}
+
+.kr-reactor-eq-label-title {
+  font-size: 8.5px;
+  font-family: 'Courier New', monospace;
+  color: #22d3ee;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kr-reactor-eq-label-sub {
+  font-size: 7.5px;
+  font-family: 'Courier New', monospace;
+  color: #94a3b8;
+}
+
+.kr-reactor-eq-bar {
+  width: 4px;
+  background: linear-gradient(to top, #0891b2, #38bdf8, #fff);
+  border-radius: 2px 2px 0 0;
+  transition: height 0.15s ease;
+}
+
+.kr-reactor-gauges {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .kr-reactor-eq, .kr-reactor-gauges { display: none; }
+}
+
+.kr-reactor-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kr-reactor-gauge-ring {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kr-reactor-gauge-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.kr-reactor-gauge-value {
+  position: absolute;
+  font-size: 8px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+}
+
+.kr-reactor-gauge-value-sky { color: #7dd3fc; }
+.kr-reactor-gauge-value-emerald { color: #34d399; }
+
+.kr-reactor-gauge-label {
+  font-size: 7.5px;
+  font-family: 'Courier New', monospace;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* =========================================================
+   HoloParticles — feixe de partículas
+========================================================= */
+
+.kr-particles-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.kr-particles-beam {
+  position: absolute;
+  width: 220px;
+  height: 256px;
+  transform: translateY(-64px);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.4;
+  filter: blur(24px);
+  background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.45) 0%, rgba(56, 189, 248, 0.15) 50%, transparent 80%);
+}
+
+.kr-particles-column {
+  position: absolute;
+  opacity: 0.5;
+  filter: blur(1px);
+}
+
+.kr-particles-column-center {
+  width: 6px;
+  height: 192px;
+  background: linear-gradient(to top, #22d3ee, #7dd3fc, transparent);
+  opacity: 0.6;
+}
+
+.kr-particles-column-left {
+  width: 4px;
+  height: 144px;
+  transform: translateX(-48px);
+  background: linear-gradient(to top, #22d3ee, transparent);
+}
+
+.kr-particles-column-right {
+  width: 4px;
+  height: 144px;
+  transform: translateX(48px);
+  background: linear-gradient(to top, #22d3ee, transparent);
+}
+
+.kr-particle-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #a5f3fc;
+}
+
+/* =========================================================
+   Animações (equivalente ao index.css do protótipo original)
+========================================================= */
+
+@keyframes kr-glass-shine {
+  0% { transform: translateX(-150%) skewX(-25deg); }
+  50%, 100% { transform: translateX(250%) skewX(-25deg); }
+}
+.kr-anim-glass-shine { animation: kr-glass-shine 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+@keyframes kr-hud-rotate-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.kr-anim-hud-cw { animation: kr-hud-rotate-cw 24s linear infinite; }
+.kr-anim-hud-fast { animation: kr-hud-rotate-cw 8s linear infinite; }
+
+@keyframes kr-hud-rotate-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.kr-anim-hud-ccw { animation: kr-hud-rotate-ccw 18s linear infinite; }
+
+@keyframes kr-radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.kr-anim-radar-sweep { animation: kr-radar-sweep 4s linear infinite; }
+
+@keyframes kr-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.kr-anim-pulse { animation: kr-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes kr-ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+.kr-anim-ping { animation: kr-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+.kr-anim-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(56, 189, 248, 0.03),
+    rgba(56, 189, 248, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}

@@ -1,0 +1,26 @@
+/* Estilos exclusivos do WaveParticles — importados directamente pelo
+   próprio componente (WaveParticles.jsx), tal como pedido. Prefixo
+   "wp-" para nunca colidir com o wave-canvas (que continua no
+   projecto, só que já não é usado). */
+
+.wp-canvas-container {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  cursor: grab;
+}
+
+.wp-canvas-container:active {
+  cursor: grabbing;
+}
+
+.wp-particle-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

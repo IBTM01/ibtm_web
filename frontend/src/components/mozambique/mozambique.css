@@ -1,0 +1,1105 @@
+
+/* ==========================================================================
+   CSS PURO 100% - REDE NACIONAL DE CONECTIVIDADE DE MOÇAMBIQUE
+   Todas as regras, layouts, tipografia, efeitos e responsividade
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta de Cores de Moçambique & Conectividade Digital */
+  --mz-bg-root: #021226;
+  --mz-bg-surface: #071e38;
+  --mz-bg-surface-elevated: #0c2849;
+  --mz-bg-card: rgba(15, 23, 42, 0.88);
+  --mz-bg-card-hover: rgba(30, 41, 59, 0.95);
+  --mz-bg-input: #020b18;
+
+  /* Cores de Acento */
+  --mz-cyan: #38bdf8;
+  --mz-cyan-dark: #0284c7;
+  --mz-cyan-light: #bae6fd;
+  --mz-cyan-glow: rgba(56, 189, 248, 0.45);
+  --mz-emerald: #10b981;
+  --mz-emerald-glow: rgba(16, 185, 129, 0.25);
+  --mz-amber: #fbbf24;
+
+  /* Bordas e Divisores */
+  --mz-border: rgba(56, 189, 248, 0.22);
+  --mz-border-subtle: rgba(51, 65, 85, 0.7);
+  --mz-border-active: #38bdf8;
+
+  /* Tipografia & Textos */
+  --mz-text-main: #f8fafc;
+  --mz-text-muted: #cbd5e1;
+  --mz-text-subtle: #94a3b8;
+  --mz-text-dim: #64748b;
+  --mz-font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --mz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Dimensões & Raios */
+  --mz-radius-sm: 0.375rem;
+  --mz-radius-md: 0.625rem;
+  --mz-radius-lg: 1rem;
+  --mz-radius-xl: 1.5rem;
+  --mz-radius-pill: 9999px;
+  --mz-max-width: 80rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Configurações Globais
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--mz-font-main);
+  background-color: var(--mz-bg-root);
+  color: var(--mz-text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   3. Animações Nativas CSS (Keyframes)
+   -------------------------------------------------------------------------- */
+@keyframes mzFlowFast {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes mzPulseRadar {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(2.2); opacity: 0.15; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes mzDotPing {
+  0% { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes mzRotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.leaflet-flow-path {
+  stroke-dasharray: 6 14;
+  animation: mzFlowFast 2.6s linear infinite;
+}
+
+.leaflet-flow-path-fast {
+  stroke-dasharray: 8 16;
+  animation: mzFlowFast 1.5s linear infinite;
+}
+
+.mz-icon-spin-slow {
+  animation: mzRotateSlow 14s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. Estrutura da Aplicação (Layout, Topbar, Footer)
+   -------------------------------------------------------------------------- */
+.mz-app-layout {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--mz-bg-root);
+  color: var(--mz-text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mz-header {
+  width: 100%;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.85);
+  background-color: rgba(2, 18, 38, 0.92);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.mz-header-container {
+  max-width: var(--mz-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mz-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.mz-brand-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--mz-radius-md);
+  background: linear-gradient(135deg, var(--mz-cyan-dark) 0%, var(--mz-cyan) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 900;
+  color: #ffffff;
+  font-size: 1rem;
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+
+.mz-brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.mz-brand-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.mz-badge-online {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--mz-radius-pill);
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.mz-brand-subtitle {
+  font-size: 0.6875rem;
+  color: var(--mz-text-subtle);
+  margin-top: 0.125rem;
+}
+
+.mz-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mz-telemetry-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--mz-text-muted);
+  background-color: var(--mz-bg-card);
+  border: 1px solid var(--mz-border-subtle);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--mz-radius-md);
+  font-family: var(--mz-font-mono);
+}
+
+.mz-pulse-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--mz-radius-pill);
+  background-color: var(--mz-emerald);
+  position: relative;
+}
+
+.mz-pulse-dot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--mz-radius-pill);
+  background-color: var(--mz-emerald);
+  animation: mzDotPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.mz-main-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mz-footer {
+  width: 100%;
+  border-top: 1px solid rgba(30, 41, 59, 0.85);
+  background-color: #010e1f;
+  padding: 1.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--mz-text-subtle);
+}
+
+.mz-footer-container {
+  max-width: var(--mz-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mz-footer-meta {
+  color: var(--mz-text-dim);
+  font-size: 0.6875rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Seção Central do Mapa & Container Principal
+   -------------------------------------------------------------------------- */
+.mz-map-section {
+  width: 100%;
+  padding: 1.5rem 1rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mz-container {
+  width: 100%;
+  max-width: var(--mz-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mz-header-block {
+  text-align: center;
+  max-width: 48rem;
+  margin-bottom: 1.75rem;
+}
+
+.mz-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--mz-radius-pill);
+  background-color: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--mz-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.mz-main-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.mz-subtitle {
+  color: var(--mz-text-muted);
+  font-size: 0.9375rem;
+  margin-top: 0.625rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   6. Painel de Métricas Nacionais (Stats Ribbon)
+   -------------------------------------------------------------------------- */
+.mz-stats-grid {
+  width: 100%;
+  max-width: 72rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+}
+
+.mz-stat-card {
+  background-color: var(--mz-bg-card);
+  border: 1px solid var(--mz-border-subtle);
+  border-radius: var(--mz-radius-md);
+  padding: 0.75rem;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mz-stat-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+}
+
+.mz-stat-label {
+  font-size: 0.6875rem;
+  color: var(--mz-text-subtle);
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.125rem;
+}
+
+.mz-stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.mz-stat-value-cyan { color: var(--mz-cyan); }
+.mz-stat-value-emerald { color: var(--mz-emerald); }
+.mz-stat-value-sky { color: var(--mz-cyan-light); }
+
+.mz-stat-sync {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #86efac;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+
+.mz-sync-ping {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--mz-radius-pill);
+  background-color: var(--mz-emerald);
+}
+
+/* --------------------------------------------------------------------------
+   7. Barra de Ferramentas & Filtros
+   -------------------------------------------------------------------------- */
+.mz-toolbar {
+  width: 100%;
+  max-width: 72rem;
+  background-color: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  border-radius: var(--mz-radius-lg);
+  padding: 0.75rem 1rem;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.mz-region-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.mz-filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mz-text-subtle);
+  margin-right: 0.25rem;
+}
+
+.mz-btn-region {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--mz-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.mz-btn-region-active {
+  background-color: var(--mz-cyan-dark);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}
+
+.mz-btn-region-idle {
+  background-color: transparent;
+  color: var(--mz-text-subtle);
+}
+
+.mz-btn-region-idle:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.mz-province-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mz-select {
+  background-color: var(--mz-bg-input);
+  border: 1px solid var(--mz-border-subtle);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  border-radius: var(--mz-radius-sm);
+  padding: 0.375rem 0.625rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.mz-select:focus {
+  border-color: var(--mz-cyan);
+}
+
+/* Caixa de Busca com Autocomplete */
+.mz-search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 12.5rem;
+  max-width: 20rem;
+}
+
+.mz-search-box {
+  position: relative;
+}
+
+.mz-search-icon {
+  position: absolute;
+  left: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mz-text-dim);
+  pointer-events: none;
+}
+
+.mz-input-search {
+  width: 100%;
+  background-color: rgba(2, 11, 24, 0.95);
+  border: 1px solid var(--mz-border-subtle);
+  color: #ffffff;
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem 0.375rem 2rem;
+  border-radius: var(--mz-radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mz-input-search:focus {
+  border-color: var(--mz-cyan);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.mz-input-search::placeholder {
+  color: var(--mz-text-dim);
+}
+
+.mz-search-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 0.375rem;
+  background-color: #0b1e36;
+  border: 1px solid var(--mz-border-subtle);
+  border-radius: var(--mz-radius-md);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.7);
+  z-index: 50;
+  overflow: hidden;
+  padding: 0.25rem 0;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.mz-search-item {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.15s ease;
+}
+
+.mz-search-item:hover {
+  background-color: rgba(56, 189, 248, 0.15);
+}
+
+.mz-search-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.mz-search-item-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.mz-search-item-sub {
+  font-size: 0.625rem;
+  color: var(--mz-text-subtle);
+}
+
+.mz-search-item-badge {
+  font-size: 0.625rem;
+  color: var(--mz-cyan);
+  background-color: rgba(2, 132, 199, 0.2);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--mz-radius-sm);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-family: var(--mz-font-mono);
+}
+
+/* Botões de Ação e Alternância */
+.mz-mode-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.mz-btn-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--mz-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.mz-btn-toggle-active {
+  background-color: rgba(2, 44, 82, 0.8);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--mz-cyan-light);
+}
+
+.mz-btn-toggle-idle {
+  background-color: rgba(30, 41, 59, 0.6);
+  border-color: rgba(51, 65, 85, 0.7);
+  color: var(--mz-text-muted);
+}
+
+.mz-btn-toggle-idle:hover {
+  background-color: rgba(51, 65, 85, 0.8);
+  color: #ffffff;
+}
+
+.mz-btn-icon {
+  padding: 0.375rem;
+  border-radius: var(--mz-radius-sm);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  background-color: rgba(30, 41, 59, 0.6);
+  color: var(--mz-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.mz-btn-icon:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.mz-btn-icon-amber {
+  color: var(--mz-amber);
+  border-color: rgba(251, 191, 36, 0.4);
+  background-color: rgba(251, 191, 36, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   8. Palco do Mapa & Grid de 12 Colunas
+   -------------------------------------------------------------------------- */
+.mz-stage-grid {
+  width: 100%;
+  max-width: 72rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mz-map-frame {
+  background-color: #021226;
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  border-radius: var(--mz-radius-xl);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+}
+
+.mz-frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--mz-text-muted);
+  margin-bottom: 0.625rem;
+  padding: 0 0.25rem;
+}
+
+.mz-frame-title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.mz-frame-status {
+  font-size: 0.6875rem;
+  color: var(--mz-cyan);
+  font-family: var(--mz-font-mono);
+}
+
+.mz-canvas-container {
+  width: 100%;
+  aspect-ratio: 720 / 900;
+  max-height: 42.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mz-svg-element {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mz-province-path {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mz-province-path:hover {
+  filter: brightness(1.15);
+}
+
+.mz-province-label {
+  pointer-events: none;
+  text-transform: uppercase;
+  transition: fill 0.3s ease;
+}
+
+.mz-mesh-track {
+  transition: all 0.3s ease;
+}
+
+.mz-district-node {
+  cursor: pointer;
+}
+
+.mz-radar-ping {
+  animation: mzDotPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.mz-district-dot {
+  transition: all 0.2s ease;
+}
+
+.mz-district-label {
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.mz-frame-footer {
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--mz-text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(30, 41, 59, 0.8);
+  margin-top: 0.625rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Painel Lateral & Inspetor de Distrito
+   -------------------------------------------------------------------------- */
+.mz-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mz-inspector-panel {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  border-radius: var(--mz-radius-xl);
+  padding: 1.5rem;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.mz-inspector-gradient-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #38bdf8 0%, #06b6d4 50%, #6366f1 100%);
+}
+
+.mz-inspector-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mz-inspector-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--mz-cyan);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mz-district-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mz-capital-tag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  background-color: rgba(2, 132, 199, 0.25);
+  color: var(--mz-cyan-light);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--mz-radius-pill);
+}
+
+.mz-coords {
+  font-size: 0.6875rem;
+  color: var(--mz-text-subtle);
+  font-family: var(--mz-font-mono);
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.mz-status-pill {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--mz-radius-pill);
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+/* Detalhes de Transmissão e Estado */
+.mz-info-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: rgba(2, 11, 24, 0.7);
+  padding: 0.75rem;
+  border-radius: var(--mz-radius-lg);
+  border: 1px solid rgba(30, 41, 59, 0.9);
+}
+
+.mz-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.mz-info-label {
+  color: var(--mz-text-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.mz-info-value {
+  color: var(--mz-cyan-light);
+  font-weight: 600;
+}
+
+.mz-info-value-emerald {
+  color: #86efac;
+  font-weight: 600;
+}
+
+/* Mini Grid de Métricas */
+.mz-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.mz-metric-box {
+  background-color: rgba(2, 11, 24, 0.7);
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  border-radius: var(--mz-radius-md);
+  padding: 0.75rem;
+}
+
+.mz-metric-label {
+  font-size: 0.6875rem;
+  color: var(--mz-text-subtle);
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.125rem;
+}
+
+.mz-metric-val {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.mz-metric-val-cyan {
+  color: var(--mz-cyan);
+}
+
+/* Lista de Distritos Vizinhos Interligados */
+.mz-neighbors-section {
+  margin-bottom: 1rem;
+}
+
+.mz-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mz-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.mz-section-title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.mz-count-tag {
+  font-size: 0.625rem;
+  color: var(--mz-text-subtle);
+}
+
+.mz-neighbors-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  max-height: 9rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.mz-neighbor-pill {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--mz-radius-sm);
+  background-color: rgba(2, 44, 82, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--mz-cyan-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mz-neighbor-pill:hover {
+  background-color: rgba(3, 105, 161, 0.85);
+  border-color: var(--mz-cyan);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Lista de Outros Distritos da Província */
+.mz-other-districts-section {
+  margin-top: 0.5rem;
+}
+
+.mz-other-districts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-height: 7rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.mz-district-mini-pill {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--mz-radius-sm);
+  background-color: rgba(2, 11, 24, 0.6);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  color: var(--mz-text-muted);
+  font-size: 0.6875rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mz-district-mini-pill:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: var(--mz-cyan);
+}
+
+/* Card Estratégico de Resiliência */
+.mz-strategic-card {
+  background-color: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(30, 41, 59, 0.85);
+  border-radius: var(--mz-radius-xl);
+  padding: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--mz-text-muted);
+  line-height: 1.6;
+  backdrop-filter: blur(12px);
+}
+
+.mz-strategic-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Scrollbars Customizados
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mz-bg-root);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* --------------------------------------------------------------------------
+   11. Media Queries e Responsividade 100% CSS Puro
+   -------------------------------------------------------------------------- */
+/* Telas Grandes / Desktops (>= 1024px) */
+@media (min-width: 1024px) {
+  .mz-stats-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .mz-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Telas Médias / Tablets (641px a 1023px) */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .mz-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mz-footer-container {
+    flex-direction: row;
+  }
+}
+
+/* Telas Pequenas / Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .mz-main-title {
+    font-size: 1.35rem;
+  }
+
+  .mz-subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .mz-header-container {
+    padding: 0 1rem;
+    height: 3.75rem;
+  }
+
+  .mz-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mz-search-wrapper {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .mz-province-filter {
+    width: 100%;
+  }
+
+  .mz-select {
+    width: 100%;
+  }
+
+  .mz-mode-actions {
+    justify-content: flex-end;
+  }
+
+  .mz-brand-subtitle {
+    display: none;
+  }
+
+  .mz-filter-label {
+    display: none;
+  }
+}

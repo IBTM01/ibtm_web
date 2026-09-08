@@ -1,0 +1,550 @@
+{
+  "common": {
+    "close": "Fechar",
+    "back": "Voltar"
+  },
+  "header": {
+    "nav": {
+      "home": "Home",
+      "about": "Sobre Nós",
+      "values": "Valores",
+      "services": "Serviços",
+      "team": "Nossa Equipa",
+      "gallery": "Galeria",
+      "contact": "Contactos"
+    },
+    "projects": "Projectos",
+    "kukuraName": "Kukura Microfinanças",
+    "kukuraDesc": "Sistema de Gestão de Microcrédito",
+    "dev": "Dev",
+    "loginAria": "Entrar na Administração",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "footer": {
+    "tagline": "Página oficial da IBTM",
+    "linksHeading": "Links",
+    "contactHeading": "Contacto",
+    "locationHeading": "Localização",
+    "supportRequest": "Pedido de Suporte",
+    "dev": "Dev",
+    "rightsReserved": "Todos os direitos reservados."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Sistema Central Bancário T24",
+      "title": "Digitalização e Automação de Processos Financeiros",
+      "subtitle": "Consultoria em Tecnologia da Informação e Comunicação para o sector financeiro e bancário — tecnologia, inovação e banca, numa só parceria.",
+      "seeServices": "Ver Serviços",
+      "contactUs": "Fale Connosco"
+    },
+    "value": {
+      "firstMover": "Empresa especializada em T24 em Moçambique",
+      "support": "Suporte Online e Presencial",
+      "experience": "Anos de experiência em Temenos T24"
+    }
+  },
+  "kukura": {
+    "nav": {
+      "objectives": "Objectivos",
+      "modules": "Módulos",
+      "security": "Segurança",
+      "portal": "Portal do Cliente",
+      "contact": "Contacto"
+    },
+    "hero": {
+      "eyebrow": "Kukura Microfinanças",
+      "title": "O crédito da sua instituição, organizado do primeiro contacto à liquidação.",
+      "subtitle": "Kukura Microfinanças reúne clientes, empréstimos, contabilidade e relatórios num só sistema — pensado para cooperativas e instituições de microcrédito moçambicanas, com suporte nativo a múltiplas repartições.",
+      "seeModules": "Ver os módulos",
+      "portalClient": "Portal do Cliente",
+      "developedBy": "Desenvolvido por"
+    },
+    "value": {
+      "modules": "módulos integrados",
+      "portal": "Portal do Cliente",
+      "currency": "nativo, sem adaptações"
+    },
+    "intro": {
+      "eyebrow": "Introdução",
+      "title": "Uma plataforma para todo o ciclo de vida do microcrédito.",
+      "text1": "O Kukura Microfinanças é uma plataforma desenvolvida para apoiar instituições de microcrédito e cooperativas de poupança e crédito na gestão completa do seu ciclo de negócio — desde o registo e aprovação de clientes, passando pela avaliação, aprovação e desembolso de empréstimos, até à contabilidade, aos relatórios de carteira de crédito e ao acompanhamento diário da operação.",
+      "text2": "Foi concebido de raiz para suportar múltiplas instituições em simultâneo (sistema de repartições/Partições), cada uma com os seus próprios dados isolados, mantendo ao mesmo tempo uma consola de administração central para a instituição principal — e inclui um Portal do Cliente dedicado, onde cada cliente consulta os seus próprios empréstimos, planos de pagamento e notificações, de forma autónoma e segura."
+    },
+    "objectives": {
+      "eyebrow": "Objectivos do sistema",
+      "title": "O que orientou o desenvolvimento do Kukura.",
+      "viewOne": "Ver um de cada vez",
+      "viewAll": "Ver tudo",
+      "items": {
+        "o1": {
+          "title": "Digitalizar o ciclo do empréstimo",
+          "text": "Da candidatura à liquidação, num fluxo único, rastreável e auditável — a substituir processos manuais e dispersos."
+        },
+        "o2": {
+          "title": "Separar funções nos momentos críticos",
+          "text": "\"Maker-checker\" na avaliação de crédito, aprovação e desembolso, reduzindo o risco operacional."
+        },
+        "o3": {
+          "title": "Suportar o crescimento da instituição",
+          "text": "Modelo multi-institucional (repartições/Partições) — replica a operação para novas instituições ou balcões sem duplicar sistemas."
+        },
+        "o4": {
+          "title": "Dar visibilidade em tempo real",
+          "text": "Relatórios, painel de monitorização, e exportações em PDF, Excel, CSV e XML sobre toda a carteira de crédito."
+        },
+        "o5": {
+          "title": "Reforçar segurança e responsabilização",
+          "text": "Autenticação real (JWT), políticas de palavra-passe configuráveis, bloqueio automático, e um registo de auditoria completo."
+        },
+        "o6": {
+          "title": "Aproximar a instituição do cliente",
+          "text": "Portal do Cliente próprio, com notificações automáticas sobre o estado dos seus empréstimos e pagamentos."
+        },
+        "o7": {
+          "title": "Assegurar conformidade documental",
+          "text": "Gestão de documentos, campos de formulário configuráveis, e geração automática de promissórias e extractos."
+        }
+      }
+    },
+    "architecture": {
+      "eyebrow": "Arquitectura geral",
+      "title": "Duas frentes de acesso, uma só base de dados de negócio.",
+      "consoleTitle": "Consola do Sistema",
+      "consoleDesc": "Staff — analistas, gestores, administradores",
+      "portalTitle": "Portal do Cliente",
+      "portalDesc": "Acesso próprio por código de cliente",
+      "dbTitle": "Base de Dados de Negócio",
+      "dbCustomers": "Clientes",
+      "dbLoans": "Empréstimos",
+      "dbAccounting": "Contabilidade",
+      "dbUsers": "Utilizadores"
+    },
+    "partitions": {
+      "captionStrong": "Sistema de Repartições",
+      "captionRest": "cada instituição com a sua própria base de dados isolada, nunca partilhada com as outras.",
+      "mainInstitution": "Instituição Principal",
+      "branchA": "Repartição A",
+      "branchB": "Repartição B",
+      "branchB1": "Repartição B.1"
+    },
+    "modules": {
+      "eyebrow": "Um sistema, todo o negócio",
+      "title": "Tudo o que a sua instituição precisa, já dentro do Kukura.",
+      "orbitAria": "Módulos do sistema Kukura Microfinanças",
+      "items": {
+        "customers": {
+          "name": "Clientes",
+          "desc": "Registo, aprovação e gestão do ciclo de vida do cliente (Pendente, Activo, Inactivo), incluindo dados pessoais, corporativos, bancários, documentos e histórico de alterações."
+        },
+        "documents": {
+          "name": "Documentos",
+          "desc": "Gestão centralizada dos documentos exigidos e submetidos pelos clientes."
+        },
+        "loans": {
+          "name": "Empréstimos",
+          "desc": "Todo o ciclo do crédito — candidatura, avaliação de crédito, revisão e aprovação, desembolso, plano de pagamentos, reembolsos, histórico e emissão de promissórias."
+        },
+        "accounting": {
+          "name": "Contabilidade",
+          "desc": "Transferências de fundos internas (desembolsos e reembolsos), contas bancárias e internas, e extractos de conta."
+        },
+        "reports": {
+          "name": "Relatórios",
+          "desc": "Carteira de crédito, monitorização em tempo real da operação, e exportações formatadas para análise externa."
+        },
+        "tasks": {
+          "name": "Tarefas",
+          "desc": "Gestão de tarefas internas da equipa, com atribuições, prazos, comentários e notificações de acompanhamento."
+        },
+        "guarantees": {
+          "name": "Garantias",
+          "desc": "Registo e gestão das garantias associadas aos empréstimos."
+        },
+        "users": {
+          "name": "Utilizadores",
+          "desc": "Gestão dos colaboradores com acesso à consola — perfis, permissões, políticas de palavra-passe, bloqueio automático e registo de actividade (\"User Log\")."
+        },
+        "customerConfig": {
+          "name": "Clientes Config",
+          "desc": "Gestão do acesso dos clientes ao Portal — reposição de palavra-passe, activação/desactivação, desbloqueio automático, registo de actividade e política de palavra-passe própria dos clientes."
+        },
+        "notifications": {
+          "name": "Notificações",
+          "desc": "Centro de notificações e modelos de mensagem para comunicação com os clientes."
+        },
+        "administration": {
+          "name": "Administração",
+          "desc": "Configurações gerais do sistema — campos de formulário, idioma, carregamento em massa de clientes, políticas de segurança e configuração institucional (System Setup)."
+        }
+      }
+    },
+    "security": {
+      "eyebrow": "Segurança e controlo de acesso",
+      "title": "Concebido para proteger a instituição e o cliente.",
+      "lead": "A segurança do sistema assenta nos seguintes princípios:",
+      "points": {
+        "s1": "Autenticação real por token (JWT), tanto para colaboradores como para clientes, sem partilha de credenciais entre os dois acessos.",
+        "s2": "Permissões granulares por utilizador e por módulo — leitura, criação, edição, autorização, eliminação.",
+        "s3": "Políticas de palavra-passe configuráveis — comprimento, classes de caracteres exigidas e prevenção de reutilização — próprias para colaboradores e, de forma independente, para clientes do Portal.",
+        "s4": "Bloqueio automático após um número máximo de tentativas de acesso falhadas, com desbloqueio reservado à administração.",
+        "s5": "Registo de auditoria (\"User Log\") de toda a actividade relevante — visualizações, criações, edições, aprovações, activações/desactivações e exportações.",
+        "s6": "Isolamento total de dados entre instituições, garantido ao nível da própria base de dados (sistema de repartições)."
+      }
+    },
+    "portal": {
+      "eyebrow": "Para os seus clientes",
+      "title": "Cada cliente com o seu próprio Portal.",
+      "text": "Empréstimos, planos de pagamento e notificações — sempre à distância de um login. O cliente acompanha o que é dele, a sua instituição continua no controlo de tudo o resto.",
+      "points": {
+        "p1": "Consulta de empréstimos e plano de amortização",
+        "p2": "Valor em dívida e valor já pago, por empréstimo",
+        "p3": "Notificações de aprovação, desembolso e pagamentos (totais e parciais)",
+        "p4": "Avisos de prestações a vencer ou em atraso",
+        "p5": "Acesso próprio, protegido por palavra-passe e bloqueio automático"
+      }
+    },
+    "realtime": {
+      "eyebrow": "Sempre a acontecer",
+      "title": "Actividade em Tempo Real."
+    },
+    "history": {
+      "eyebrow": "Histórico e equipa de desenvolvimento",
+      "text": "O projecto nasceu da necessidade de dotar instituições de microcrédito de uma ferramenta própria, robusta e adaptada à realidade moçambicana — incluindo o suporte nativo a Meticais (MZN), à língua portuguesa, e aos requisitos específicos de relato e auditoria deste sector — evoluindo de forma incremental através de ciclos contínuos de desenvolvimento, correcção e refinamento."
+    },
+    "footer": {
+      "tagline": "Sistema de Gestão de Microcrédito",
+      "developedBy": "Desenvolvido por",
+      "contactHeading": "Contacto",
+      "linksHeading": "Links",
+      "rights": "Todos os direitos reservados."
+    },
+    "endPopup": {
+      "title": "Já viu tudo o que precisa?",
+      "text": "Pode continuar a explorar esta apresentação ou avançar já para o sistema — fica sempre a poder voltar mais tarde a partir do menu.",
+      "stay": "Ficar",
+      "continueBtn": "Prosseguir"
+    }
+  },
+  "welcome": {
+    "eyebrow": "Infobanking Tecnologia Moçambique",
+    "title": "Welcome",
+    "note": "Somos uma empresa moçambicana de tecnologia bancária, dedicada a criar soluções digitais robustas para o sector financeiro. Explore a nossa visão, os nossos valores e os projectos que estamos a construir.",
+    "explore": "Explore",
+    "tag1": "Tecnologia",
+    "tag2": "Inovação",
+    "tag3": "Banca"
+  },
+  "dev": {
+    "close": "Fechar",
+    "hero": {
+      "eyebrow": "IBTM · Desenvolvimento",
+      "title": "Construímos o software que move o seu negócio",
+      "subtitle": "Software, web e design ao serviço de quem precisa de sistemas robustos — pensados de raiz, ou construídos por cima do que já existe.",
+      "contactUs": "Fale connosco",
+      "supportRequest": "Pedido de Suporte"
+    },
+    "workflow": {
+      "eyebrow": "O que fazemos",
+      "title": "Da ideia ao sistema em produção",
+      "subtitle": "Uma equipa, várias frentes — para não teres de juntar fornecedores diferentes a cada etapa do projecto.",
+      "phase": "Fase",
+      "items": {
+        "w1": {
+          "tag": "Desenvolvimento de Software",
+          "sub": "Sistemas à medida, banca e gestão",
+          "headingPre": "Construímos o sistema ",
+          "headingEm": "certo para o teu negócio",
+          "headingPost": "",
+          "p1": "Banca, microfinanças, gestão interna — cada negócio tem regras que um pacote pronto não cobre bem.",
+          "p2": "Desenhamos o sistema à volta dessas regras, não o contrário, para que continue a servir depois do lançamento, não só no dia da entrega."
+        },
+        "w2": {
+          "tag": "Desenvolvimento Web",
+          "sub": "Sites e plataformas rápidas e seguras",
+          "headingPre": "Uma presença online que ",
+          "headingEm": "não trava",
+          "headingPost": " o negócio",
+          "p1": "Do site institucional ao portal com painel próprio, cada página carrega rápido e aguenta tráfego real, não só o teste de demonstração.",
+          "p2": "Construído para ser fácil de manter depois — sem depender de nós para trocar um texto ou publicar uma novidade."
+        },
+        "w3": {
+          "tag": "Design de Produto",
+          "sub": "Interfaces claras, uso diário simplificado",
+          "headingPre": "O design certo ",
+          "headingEm": "não é só bonito",
+          "headingPost": "",
+          "p1": "É o que torna um sistema fácil de usar todos os dias, por quem nunca leu um manual e não vai ler.",
+          "p2": "Testamos os fluxos com quem vai mesmo usar o produto, antes de qualquer linha de código."
+        },
+        "w4": {
+          "tag": "Aplicações Móveis",
+          "sub": "Experiência consistente em qualquer aparelho",
+          "headingPre": "Pensadas para o telemóvel que ",
+          "headingEm": "as pessoas já têm",
+          "headingPost": "",
+          "p1": "Sem obrigar ninguém a comprar aparelho novo nem a aprender de novo como usar algo.",
+          "p2": "Rápidas, consistentes e a funcionar em qualquer ecrã, do topo de gama ao mais simples."
+        },
+        "w5": {
+          "tag": "Integração de Sistemas",
+          "sub": "O que já existe, ligado ao que vem a seguir",
+          "headingPre": "Ligamos ao que ",
+          "headingEm": "já existe",
+          "headingPost": ", sem recomeçar do zero",
+          "p1": "Core bancário, ERPs, serviços externos — sistemas que já funcionam e não vão ser substituídos amanhã.",
+          "p2": "A integração acontece por cima disso, sem obrigar o negócio a parar para migrar tudo de uma vez."
+        },
+        "w6": {
+          "tag": "Segurança & Suporte",
+          "sub": "Acompanhamento depois de lançar, não só até",
+          "headingPre": "O trabalho ",
+          "headingEm": "não acaba",
+          "headingPost": " no lançamento",
+          "p1": "Actualizações, monitorização e resposta rápida quando alguma coisa falha — porque vai falhar, mais cedo ou mais tarde.",
+          "p2": "Um sistema sem suporte é um sistema que envelhece mal. Ficamos por perto depois de entregar."
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "Como trabalhamos",
+      "title": "Um processo simples, sem surpresas",
+      "items": {
+        "p1": {
+          "title": "Descoberta",
+          "text": "Entender o problema a sério antes de desenhar seja o que for."
+        },
+        "p2": {
+          "title": "Design",
+          "text": "Protótipos e fluxos validados com quem vai usar o produto todos os dias."
+        },
+        "p3": {
+          "title": "Desenvolvimento",
+          "text": "Construção iterativa, com entregas visíveis em cada etapa."
+        },
+        "p4": {
+          "title": "Lançamento",
+          "text": "Colocar em produção com confiança, e continuar a acompanhar depois."
+        }
+      }
+    },
+    "cta": {
+      "title": "Vamos construir algo juntos?",
+      "text": "Conta-nos o que precisas — respondemos o mais brevemente possível.",
+      "rights": "Todos os direitos reservados."
+    }
+  },
+  "objectives": {
+    "eyebrow": "Objectivos",
+    "title": "As nossas prioridades",
+    "items": {
+      "o1": {
+        "title": "Porquê escolher a IBTM?",
+        "text": "A primeira empresa especializada em T24 em Moçambique —  promovendo profissionalismo, inovação, e oferecendo soluções inovadoras e adaptadas às necessidades das instituições de crédito."
+      },
+      "o2": {
+        "title": "Soluções sob medida do seu negócio",
+        "text": "Cada instituição é única. Desenvolvemos produtos e aplicações personalizadas para optimizar processos e impulsionar o crescimento do seu negócio."
+      },
+      "o3": {
+        "title": "Casos de sucesso",
+        "text": "Ajudamos instituições a optimizar processos, melhorar a eficiência e alcançar os seus objectivos tecnológicos — o nosso trabalho mede-se pelos resultados."
+      }
+    }
+  },
+  "wct": {
+    "chapters": {
+      "porque-escolher": {
+        "eyebrow": "A nossa diferença",
+        "title": "Porquê Escolher a IBTM?",
+        "items": {
+          "experiencia": {
+            "title": "Experiência Comprovada",
+            "text": "Temos anos de actuação no mercado e com resultados sólidos."
+          },
+          "especialistas": {
+            "title": "Especialistas em T24",
+            "text": "Somos pioneiros na implementação e suporte ao T24 no país."
+          },
+          "profissionais": {
+            "title": "Profissionais Qualificados",
+            "text": "Dispomos de uma equipa dedicada e altamente capacitada."
+          },
+          "personalizadas": {
+            "title": "Soluções Personalizadas",
+            "text": "Adaptamos os nossos serviços às suas necessidades."
+          },
+          "qualidade": {
+            "title": "Compromisso com a Qualidade",
+            "text": "Trabalhamos para entregar o melhor."
+          }
+        }
+      },
+      "solucoes-medida": {
+        "eyebrow": "Como trabalhamos",
+        "title": "Soluções sob Medida do seu Negócio",
+        "items": {
+          "sob-medida": {
+            "title": "Soluções sob medida",
+            "text": "Para atender exactamente ao que você precisa."
+          },
+          "tecnologia": {
+            "title": "Tecnologia de ponta",
+            "text": "Para garantir desempenho e segurança."
+          },
+          "compliance": {
+            "title": "Compliance",
+            "text": "Para atender normas e exigências regulatórias."
+          },
+          "suporte": {
+            "title": "Suporte especializado",
+            "text": "Para acompanhar cada etapa do projecto."
+          }
+        }
+      },
+      "casos-sucesso": {
+        "eyebrow": "Resultados",
+        "title": "Casos de Sucesso",
+        "items": {
+          "t24": {
+            "title": "Implementação de T24",
+            "text": "Sucesso na integração e personalização do sistema T24 para diversas instituições financeiras, garantindo maior agilidade e segurança nas operações."
+          },
+          "processos": {
+            "title": "Optimização de processos bancários",
+            "text": "Redução de tempos de processamento e melhoria na experiência do cliente através de soluções adaptadas às necessidades do sector."
+          },
+          "suporte-tecnico": {
+            "title": "Suporte técnico especializado",
+            "text": "Assistência contínua e resoluções rápidas para garantir a estabilidade dos sistemas e minimizar tempos de inactividade."
+          }
+        }
+      }
+    }
+  },
+  "auth": {
+    "brandTagline": "Tecnologia, Inovação, e Banca, numa só parceria.",
+    "rights": "Todos os direitos reservados.",
+    "setup": {
+      "title": "Criar o primeiro administrador",
+      "subtitle": "Ainda não existe nenhum utilizador — cria a primeira conta para poderes entrar na Administração.",
+      "firstName": "Nome",
+      "lastName": "Apelido",
+      "role": "Cargo",
+      "submitting": "A criar…",
+      "submit": "Criar administrador",
+      "error": "Não foi possível criar o administrador. Tenta outra vez."
+    },
+    "login": {
+      "title": "Administração",
+      "loginCode": "Código de acesso",
+      "password": "Palavra-passe",
+      "submitting": "A entrar…",
+      "submit": "Entrar",
+      "error": "Não foi possível entrar. Verifica os dados.",
+      "createdSuccess": "Administrador criado — o teu código é {{code}}, a palavra-passe é 123456. Vais ter de a trocar a seguir."
+    },
+    "changePassword": {
+      "title": "Escolhe uma palavra-passe",
+      "subtitle": "Esta é a tua primeira vez a entrar — antes de continuar, troca a palavra-passe por omissão por uma só tua.",
+      "newPassword": "Nova palavra-passe",
+      "confirmPassword": "Confirmar palavra-passe",
+      "submitting": "A guardar…",
+      "submit": "Guardar e continuar",
+      "errorLength": "A palavra-passe deve ter pelo menos 6 caracteres.",
+      "errorMismatch": "As duas palavras-passe não coincidem.",
+      "errorGeneric": "Não foi possível trocar a palavra-passe. Tenta outra vez."
+    }
+  },
+  "support": {
+    "requestTypes": {
+      "suporte_tecnico": "Suporte Técnico",
+      "problema": "Reportar um Problema",
+      "manutencao": "Pedido de Manutenção",
+      "duvida_sistema": "Dúvida sobre o Sistema",
+      "outro": "Outro"
+    },
+    "products": {
+      "T24": "T24",
+      "KUKURA": "Kukura Microfinanças",
+      "OUTRO": "Outro"
+    },
+    "railTitle": "Pedidos de Suporte",
+    "backToSite": "Voltar ao Site",
+    "sidebarPortal": "Portal de Suporte",
+    "sidebarHeading": "Outras formas de contacto",
+    "sidebarGroupLabel": "Enquanto aguardas resposta",
+    "sidebarResponseTime": "Resposta em 1-2 dias úteis",
+    "title": "Pedidos de Suporte",
+    "subtitle": "Descreve o que precisas — a nossa equipa entra em contacto o mais brevemente possível.",
+    "success": "Pedido enviado com sucesso! Entraremos em contacto em breve.",
+    "error": "Não foi possível enviar o pedido. Tenta outra vez.",
+    "productQuestion": "A que sistema diz respeito o pedido?",
+    "firstName": "Nome",
+    "lastName": "Apelido",
+    "companyName": "Nome da Empresa",
+    "email": "E-mail",
+    "subject": "Assunto",
+    "requestType": "Tipo de Pedido",
+    "message": "Mensagem",
+    "removeAttachment": "Remover anexo",
+    "uploading": "A carregar…",
+    "attachFile": "Anexar ficheiro",
+    "sending": "A enviar…",
+    "send": "Enviar Pedido"
+  },
+  "contact": {
+    "messageTypes": {
+      "duvida": "Dúvida",
+      "sugestao": "Sugestão",
+      "reclamacao": "Reclamação",
+      "elogio": "Elogio",
+      "suporte": "Suporte Técnico"
+    },
+    "callNow": "Ligar Agora",
+    "success": "Mensagem enviada com sucesso! Entraremos em contacto em breve.",
+    "error": "Não foi possível enviar a mensagem. Tenta outra vez.",
+    "name": "Nome",
+    "email": "E-mail",
+    "subject": "Assunto",
+    "messageType": "Tipo de Mensagem",
+    "message": "Mensagem",
+    "sending": "A enviar…",
+    "send": "Enviar"
+  },
+  "services": {
+    "prevAria": "Serviços anteriores",
+    "nextAria": "Próximos serviços"
+  },
+  "gallery": {
+    "eyebrow": "Galeria",
+    "photos": "Fotos",
+    "videos": "Vídeos",
+    "prevAria": "Anterior",
+    "nextAria": "Seguinte",
+    "emptyPhotos": "Ainda sem fotos — a Administração pode carregar a primeira em \"Conteúdo do Site → Galeria\".",
+    "emptyVideos": "Ainda sem vídeos — a Administração pode carregar o primeiro em \"Conteúdo do Site → Galeria\"."
+  },
+  "kukuraRealtime": {
+    "cards": {
+      "clients": {
+        "title": "Clientes",
+        "subtitle": "128 activos no sistema",
+        "value": "128 Activos",
+        "badge": "+14% Mês"
+      },
+      "core": {
+        "title": "Kukura Core Hub",
+        "subtitle": "Nó Central de Auditoria",
+        "value": "100% Online",
+        "badge": "NODE-01"
+      },
+      "report": {
+        "title": "Relatório",
+        "subtitle": "Agosto 2026 compilado",
+        "value": "Fecho Q3",
+        "badge": "Concluído"
+      }
+    }
+  }
+}

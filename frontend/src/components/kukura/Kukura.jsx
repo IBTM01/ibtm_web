@@ -6,7 +6,6 @@ import {Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { WaveCanvas } from "../wave-canvas/WaveCanvas";
-import KukuraRealtime from "./realtime/KukuraRealtime";
 import LanguageSwitch from "../LanguageSwitch";
 import { MozambiqueNetworkMap } from "../mozambique/MozambiqueNetworkMap";
 import kukuraLogo from "../../assets/kukura.png";
@@ -14,31 +13,6 @@ import ibtmLogo from "../../assets/ibtm-logo.png";
 
 import "./kukura.css";
 
-/*
-    INTRO / LANDING — "Kukura Microfinanças". Mostrado uma vez, logo
-    a seguir ao ecrã obrigatório de troca de palavra-passe do
-    primeiro login (nunca antes disso, e nunca para o Portal do
-    Cliente — só para STAFF, ver App.jsx/ForceChangePassword.jsx).
-    Portado do protótipo standalone (frontend/standalone/
-    kukura-landing/), já eliminado — esta é agora a única versão.
-
-    - WaveCanvas do hero é o componente REAL já usado nas páginas de
-      login (ver WaveCanvas.jsx), nunca uma cópia à parte.
-    - Todas as classes em intro.css levam o prefixo "intro-", de
-      propósito, para nunca colidir com o resto do App.css.
-    - Nada disto lê/escreve na API — é puramente uma página de
-      apresentação, sem qualquer estado de sessão.
-
-    onContinue — chamado quando o utilizador decide mesmo avançar
-    para o sistema (ver popup de fim de página abaixo). Quem usa
-    <Intro /> é que decide o que isso significa (redireccionar para
-    o dashboard, fechar este ecrã, etc.) — este componente nunca
-    navega sozinho.
-*/
-
-// Aparece com um fade + slight slide-up assim que entra no ecrã, uma
-// única vez — mesmo princípio já usado no protótipo (lá era
-// IntersectionObserver puro sobre o DOM; aqui, a versão em hook).
 function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -79,10 +53,6 @@ function revealClass(base, visible) {
 export default function Kukura() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  // Não há "sistema" para onde continuar aqui (isto é uma página de
-  // apresentação dentro do site da IBTM, não um portão de entrada
-  // antes da aplicação) — "Prosseguir" volta à página principal da
-  // IBTM em vez de entrar numa aplicação.
   const onContinue = () => navigate("/");
 
   const NAV_LINKS = [
@@ -127,10 +97,6 @@ export default function Kukura() {
 
   const PORTAL_POINTS = ["p1", "p2", "p3", "p4", "p5"].map((key) => t(`kukura.portal.points.${key}`));
 
-  // Menu de telemóvel (hamburger) — só existe porque .intro-nav-links
-  // desaparece por completo abaixo dos 860px (ver intro.css); sem
-  // isto, ficava sem nenhuma forma de navegar pelas secções no
-  // telemóvel, só o logótipo.
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [introTextRef, introTextVisible] = useReveal();
@@ -147,9 +113,6 @@ export default function Kukura() {
   const [realtimeRef, realtimeVisible] = useReveal();
   const [historyRef, historyVisible] = useReveal();
 
-  // OBJECTIVOS — um de cada vez, com crossfade lento (ver
-  // .intro-objective-card em intro.css), avançando sozinho a cada
-  // ~4.2s. "Ver tudo" troca para a grelha normal, sem animação.
   const [currentObjective, setCurrentObjective] = useState(0);
   const [showAllObjectives, setShowAllObjectives] = useState(false);
 
@@ -163,10 +126,6 @@ export default function Kukura() {
     return () => window.clearInterval(id);
   }, [showAllObjectives]);
 
-  // REPARTIÇÕES — animação de "criação" em loop infinito: Repartição
-  // A, depois B, depois B.1 (sub-repartição de B); mantém-se visível
-  // uns segundos, desfaz tudo, pausa breve, e recomeça — enquanto a
-  // secção estiver no ecrã (dispara ao entrar, ver useReveal acima).
   const [partitionStage, setPartitionStage] = useState(0);
 
   useEffect(() => {
@@ -201,14 +160,6 @@ export default function Kukura() {
     };
   }, [partitionsVisible]);
 
-  /*
-      POPUP DE FIM DE PÁGINA — assim que o utilizador chega ao fundo
-      (rodapé visível), aparece uma única vez, com blur no resto da
-      página. "Ficar" fecha o popup/blur mas deixa o botão
-      "Prosseguir" sempre visível a partir daí (fixo no ecrã), para
-      poder avançar quando quiser, sem ter de voltar a fazer scroll
-      até ao fundo.
-  */
   const footerSentinelRef = useRef(null);
   const [reachedEnd, setReachedEnd] = useState(false);
   const [showEndPopup, setShowEndPopup] = useState(false);
@@ -283,8 +234,6 @@ export default function Kukura() {
         </div>
       </header>
 
-      {/* Painel lateral de navegação, só em telemóvel — abre a
-          partir do botão hamburger acima. */}
       <div className={`intro-nav-drawer-backdrop ${mobileMenuOpen ? "intro-is-open" : ""}`} onClick={() => setMobileMenuOpen(false)} />
 
       <aside className={`intro-nav-drawer ${mobileMenuOpen ? "intro-is-open" : ""}`}>
@@ -630,11 +579,6 @@ export default function Kukura() {
         <div ref={realtimeRef} className={revealClass("intro-realtime-inner", realtimeVisible)}>
           <p className="intro-section-eyebrow intro-section-eyebrow-light">{t("kukura.realtime.eyebrow")}</p>
           <h2 className="intro-section-title intro-section-title-light">{t("kukura.realtime.title")}</h2>
-<Box sx={{display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", mt: 12}}>
-          <div className="intro-realtime-stage">
-            <KukuraRealtime />
-          </div>  
-</Box>
 
         </div>
       </section>

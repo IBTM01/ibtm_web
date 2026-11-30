@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ibtmLogo from "../assets/ibtm-logo.png";
-import { WaveParticles } from "./wave-particles/WaveParticles";
 
 const MAP_ADDRESS = "Avenida Kenneth Kaunda, N.1202, Bairro da Sommershield, Maputo - Moçambique";
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_ADDRESS)}&output=embed`;
@@ -29,7 +28,6 @@ export default function Footer({ showWave }) {
 
   return (
     <footer className="ibtm-footer">
-      <WaveParticles config={{ showWave }} />
 
       <div className="ibtm-footer-inner">
         {/* 1. Logótipo + tagline */}

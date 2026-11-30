@@ -5,7 +5,6 @@ import { getAboutContent } from "../api/about";
 import { resolveUploadUrl } from "../api/uploads";
 import { resolveAboutCardIcon } from "../config/aboutCardIcons";
 import { ServiceCard } from "./cards/ServiceCard";
-import { ProgressTracker } from "./cards/ProgressTracker";
 import "./cards/cards.css";
 
 // Mesmo texto que estava directamente aqui antes — agora serve só
@@ -65,7 +64,6 @@ export default function About() {
   const [overviewRef, overviewVisible] = useReveal();
   const [content, setContent] = useState(DEFAULT_CONTENT);
   const [selectedId, setSelectedId] = useState(null);
-  const [hoveredId, setHoveredId] = useState(null);
 
   useEffect(() => {
     getAboutContent()
@@ -85,14 +83,6 @@ export default function About() {
       setSelectedId(content.cards[0].id);
     }
   }, [content]);
-
-  const activeId = hoveredId || selectedId;
-
-  // Cartões (e a linha) precisam de {id, title, description} — o
-  // conteúdo do "Sobre Nós" guarda a descrição em "text", não
-  // "description", por isso adapta-se aqui, sem mudar o resto da
-  // Administração.
-  const trackerCards = content.cards.map((item) => ({ id: item.id, title: item.title }));
 
   return (
     <section className="ibtm-about" id="sobre">
@@ -124,20 +114,10 @@ export default function About() {
                 imageUrl={item.imageUrl ? resolveUploadUrl(item.imageUrl) : null}
                 isActive={selectedId === item.id}
                 onSelect={() => setSelectedId(item.id)}
-                onHover={() => setHoveredId(item.id)}
-                onLeave={() => setHoveredId(null)}
               />
             );
           })}
         </div>
-
-        <ProgressTracker
-          cards={trackerCards}
-          activeId={activeId}
-          onSelect={(id) => setSelectedId(id)}
-          onHover={(id) => setHoveredId(id)}
-          onLeave={() => setHoveredId(null)}
-        />
       </div>
     </section>
   );

@@ -13,11 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Conteúdo editável da secção "Nossa Equipa" (Team.jsx) — mesmo
-    padrão do "Sobre Nós": uma linha só (id = 1), com uma lista
-    dinâmica de perfis da equipa.
-*/
 @Entity
 @Table(name = "team_content")
 @Getter

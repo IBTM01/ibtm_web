@@ -8,10 +8,6 @@ import { useAuth } from "../context/AuthContext";
 import { usersExist, createUser } from "../api/users";
 import AuthLayout from "../components/AuthLayout";
 
-// Formulário de criar o primeiro administrador — só aparece quando
-// ainda não existe NENHUM utilizador no sistema (verificado por
-// GET /api/users/exists, sem exigir sessão). Depois de criado,
-// mostra o código gerado e deixa a pessoa entrar já com ele.
 function FirstUserSetup({ onCreated }) {
   const { t } = useTranslation();
   const [form, setForm] = useState({ firstName: "", lastName: "", role: "" });
@@ -79,7 +75,6 @@ export default function Login() {
       .finally(() => setCheckingUsers(false));
   }, []);
 
-  // Já com sessão válida — não faz sentido mostrar o login outra vez.
   if (authStatus === "authenticated" && user) {
     return <Navigate to="/admin" replace />;
   }

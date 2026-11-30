@@ -4,16 +4,6 @@ import { useTranslation } from "react-i18next";
 
 import useReveal, { revealClass } from "../hooks/useReveal";
 
-/*
-  Versão detalhada dos 3 resumos da secção Objectives — como já
-  estava anotado lá ("a versão detalhada de cada um destes três vem
-  mais à frente, cada um na sua própria secção da página").
-
-  Timeline vertical com uma linha que preenche à medida que se
-  percorre cada capítulo, inspirada no scroll-timeline do site da
-  Interprefy (referência enviada) — feita com motion/react
-  (useScroll + useTransform), já instalado no projecto.
-*/
 
 const CHAPTER_STRUCTURE = [
   { key: "porque-escolher", itemKeys: ["experiencia", "especialistas", "profissionais", "personalizadas", "qualidade"] },
@@ -21,10 +11,6 @@ const CHAPTER_STRUCTURE = [
   { key: "casos-sucesso", itemKeys: ["t24", "processos", "suporte-tecnico"] },
 ];
 
-// Cada linha tem o seu próprio useReveal — por isso vive num
-// subcomponente (chamado dentro de um .map, mas sempre com a mesma
-// contagem de itens por capítulo, por isso é seguro em relação às
-// regras dos hooks).
 function TimelineRow({ item, index }) {
   const [ref, visible] = useReveal();
   const side = index % 2 === 0 ? "left" : "right";
@@ -43,9 +29,6 @@ function TimelineRow({ item, index }) {
 function ChapterTimeline({ chapter }) {
   const trackRef = useRef(null);
 
-  // Progresso de 0 a 1 conforme o capítulo passa pelo centro do
-  // ecrã — é isto que preenche a linha azul, tal como o "mid-line"
-  // do site de referência.
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start 0.8", "end 0.35"],

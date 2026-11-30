@@ -28,9 +28,6 @@ import { Dialog, DialogTitle, DialogContent, DialogActions, TextField, Button, C
 
 import { changePassword } from "../../api/auth";
 
-// Conteúdo contextual da barra lateral branca, consoante a secção
-// activa na barra de ícones — só o esqueleto por agora (nenhum
-// número aqui é real, tudo a "0" até ligarmos dados a sério).
 const SIDEBAR_CONTENT = {
   overview: {
     heading: "Atalhos",

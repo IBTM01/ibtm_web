@@ -7,9 +7,6 @@ import { resolveAboutCardIcon } from "../config/aboutCardIcons";
 import { ServiceCard } from "./cards/ServiceCard";
 import "./cards/cards.css";
 
-// Mesmo texto que estava directamente aqui antes — agora serve só
-// de valor por omissão, enquanto o pedido ao backend não responde
-// (ou se falhar), para a secção nunca aparecer vazia.
 const DEFAULT_CONTENT = {
   eyebrow: "Sobre a IBTM",
   title: "Quem Somos",
@@ -69,15 +66,9 @@ export default function About() {
     getAboutContent()
       .then((data) => setContent(data))
       .catch(() => {
-        // Backend indisponível — fica com o texto por omissão, sem
-        // rebentar a página.
       });
   }, []);
 
-  // Assim que os cartões chegam (por omissão ou do backend), o
-  // primeiro fica seleccionado — tal como no pacote original
-  // ("real-time" era o primeiro, fixo; aqui é sempre o primeiro,
-  // seja lá qual for o conteúdo).
   useEffect(() => {
     if (content.cards.length > 0) {
       setSelectedId(content.cards[0].id);

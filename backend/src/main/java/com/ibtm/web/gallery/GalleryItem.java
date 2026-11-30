@@ -11,13 +11,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Um item da Galeria (uma foto ou um vídeo) — ao contrário do
-    "Sobre Nós" (que é uma linha só, sempre a mesma), aqui cada
-    envio da Administração cria uma linha nova. "type" separa as
-    fotos dos vídeos (a Galeria pública mostra cada tipo no seu
-    separador); "position" guarda a ordem de exibição.
-*/
 @Entity
 @Table(name = "gallery_item")
 @Getter

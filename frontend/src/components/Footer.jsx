@@ -8,12 +8,6 @@ const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_A
 export default function Footer({ showWave }) {
   const { t } = useTranslation();
 
-  // Mesmos links do Header — repetidos aqui de propósito (o rodapé
-  // não importa NAV_LINKS do Header, para os dois ficarem
-  // independentes um do outro). "Pedido de Suporte" é uma rota
-  // própria (não uma âncora); "Dev" abre sempre num separador novo,
-  // sem header/footer, tal como o Welcome. Vive dentro do
-  // componente para poder usar "t".
   const FOOTER_LINKS = [
     { href: "#home", label: t("header.nav.home") },
     { href: "#sobre", label: t("header.nav.about") },

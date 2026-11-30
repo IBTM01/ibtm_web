@@ -1,6 +1,3 @@
-// Extraído do projecto "Ondas de Partículas Fluídas" — só o essencial
-// (paletas de cor) para o WaveParticles funcionar sozinho, sem a
-// barra de controlos/demonstração interactiva original.
 export const COLOR_THEMES = [
   {
     id: "user-cyan-blue",

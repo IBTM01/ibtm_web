@@ -17,16 +17,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Uma secção nova, criada pelo administrador — ao contrário das
-    secções "fixas" do site (Sobre Nós, Valores, Serviços...), estas
-    não têm um componente próprio no código; o "DynamicBlocks.jsx"
-    no frontend é que sabe desenhar qualquer uma delas, consoante o
-    "layout" escolhido.
-
-    "position" guarda a ordem de exibição — é isto que o arrastar-e-
-    largar da Administração vai mudando.
-*/
 @Entity
 @Table(name = "page_block")
 @Getter
@@ -34,10 +24,10 @@ import lombok.Setter;
 public class PageBlock {
 
     public enum Layout {
-        SIMPLE, // só texto, centrado
-        SPLIT_LEFT, // media à esquerda, texto à direita
-        SPLIT_RIGHT, // texto à esquerda, media à direita
-        CARDS // texto + grelha de cartões por baixo
+        SIMPLE,
+        SPLIT_LEFT,
+        SPLIT_RIGHT,
+        CARDS
     }
 
     public enum MediaType {
@@ -54,16 +44,9 @@ public class PageBlock {
     @Column(nullable = false)
     private Layout layout;
 
-    // Um valor CSS válido para "background" — cor sólida (hex, com
-    // ou sem transparência) ou gradiente (ex:
-    // "linear-gradient(135deg, #052e5e, #1f7fbf)"). Escolhido livre
-    // na Administração através de um selector de cor a sério — já
-    // não é uma lista fixa de 3 opções.
     @Column(nullable = false, columnDefinition = "TEXT")
     private String background;
 
-    // Se o fundo escolhido for escuro, a Administração liga isto
-    // para o texto ficar claro (branco) em vez de escuro.
     @Column(nullable = false)
     private boolean lightText;
 

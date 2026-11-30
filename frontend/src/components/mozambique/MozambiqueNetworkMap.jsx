@@ -7,7 +7,6 @@ import {
   allConnections,
 } from './realMozambiqueSvgMap.js';
 
-// Predefined regional viewports
 const regionViewBoxes = {
   Todas: { viewBox: '0 0 720 960', title: 'Moçambique Completo (11 Províncias, 159 Distritos)' },
   Sul: { viewBox: '80 660 360 300', title: 'Região Sul (Maputo Cidade, Maputo, Gaza, Inhambane)' },
@@ -16,7 +15,6 @@ const regionViewBoxes = {
 };
 
 export const MozambiqueNetworkMap = () => {
-  // Find a prominent starting node (Cidade de Maputo or Matola)
   const defaultDistrict =
     allDistricts.find((d) => d.name.toLowerCase().includes('cidade de maputo')) ||
     allDistricts[0];
@@ -27,14 +25,12 @@ export const MozambiqueNetworkMap = () => {
   const [regionFilter, setRegionFilter] = useState('Todas');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLiveStreaming, setIsLiveStreaming] = useState(true);
-  const [displayMode, setDisplayMode] = useState('all'); // 'all' (all 159 districts) | 'capitals' (provincial hubs)
+  const [displayMode, setDisplayMode] = useState('all');
 
-  // Determine currently active district
   const activeDistrictId = hoveredDistrictId || selectedDistrictId;
   const activeDistrict =
     allDistricts.find((d) => d.id === activeDistrictId) || defaultDistrict;
 
-  // Compute active viewBox based on province or region selection
   const currentView = useMemo(() => {
     if (selectedProvinceName !== 'Todas') {
       const provObj = realProvinces.find((p) => p.name === selectedProvinceName);
@@ -55,7 +51,6 @@ export const MozambiqueNetworkMap = () => {
     return regionViewBoxes[regionFilter] || regionViewBoxes.Todas;
   }, [regionFilter, selectedProvinceName]);
 
-  // Filter visible districts based on region and province
   const visibleDistricts = useMemo(() => {
     return allDistricts.filter((d) => {
       if (selectedProvinceName !== 'Todas' && d.province !== selectedProvinceName) {
@@ -71,7 +66,6 @@ export const MozambiqueNetworkMap = () => {
     });
   }, [regionFilter, selectedProvinceName, displayMode, activeDistrictId]);
 
-  // Set of connected district IDs for the active district
   const activeConnectionDetails = useMemo(() => {
     const directLinks = allConnections.filter(
       (c) => c.from === activeDistrict.id || c.to === activeDistrict.id
@@ -86,7 +80,6 @@ export const MozambiqueNetworkMap = () => {
     };
   }, [activeDistrict.id]);
 
-  // Search filtered districts list for dropdown / autocomplete
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const q = searchQuery.toLowerCase();
@@ -95,7 +88,6 @@ export const MozambiqueNetworkMap = () => {
       .slice(0, 8);
   }, [searchQuery]);
 
-  // Reset all filters to national overview
   const handleReset = () => {
     setRegionFilter('Todas');
     setSelectedProvinceName('Todas');
@@ -104,22 +96,18 @@ export const MozambiqueNetworkMap = () => {
     setSelectedDistrictId(defaultDistrict.id);
   };
 
-  // Handle selecting a district from search or click
   const selectDistrict = (district) => {
     setSelectedDistrictId(district.id);
     setSearchQuery('');
   };
 
-  // Handle region filter click
   const handleRegionClick = (reg) => {
     setRegionFilter(reg);
     setSelectedProvinceName('Todas');
-    // Select first district in region
     const firstInReg = allDistricts.find((d) => (reg === 'Todas' ? true : d.region === reg));
     if (firstInReg) setSelectedDistrictId(firstInReg.id);
   };
 
-  // Handle province selector change
   const handleProvinceChange = (e) => {
     const prov = e.target.value;
     setSelectedProvinceName(prov);
@@ -132,7 +120,6 @@ export const MozambiqueNetworkMap = () => {
     }
   };
 
-  // Curved SVG path between two districts
   const getCurvedPath = (fromDist, toDist, type) => {
     const dx = toDist.x - fromDist.x;
     const dy = toDist.y - fromDist.y;
@@ -143,7 +130,6 @@ export const MozambiqueNetworkMap = () => {
     return `M ${fromDist.x},${fromDist.y} Q ${mx},${my} ${toDist.x},${toDist.y}`;
   };
 
-  // Fast lookup map for districts by ID
   const districtMap = useMemo(() => {
     const map = new Map();
     allDistricts.forEach((d) => map.set(d.id, d));
@@ -157,7 +143,7 @@ export const MozambiqueNetworkMap = () => {
 
         {/* Map Stage + Data Card Grid */}
         <div className="mz-stage-grid">
-          
+
           {/* MAP CANVAS */}
           <div className="mz-map-frame">
 
@@ -254,7 +240,6 @@ export const MozambiqueNetworkMap = () => {
 
                     const pathString = getCurvedPath(fromDist, toDist, conn.type);
 
-                    // Dim lines if a specific province is selected and link is outside
                     const isOutsideSelectedProv =
                       selectedProvinceName !== 'Todas' &&
                       fromDist.province !== selectedProvinceName &&
@@ -323,10 +308,8 @@ export const MozambiqueNetworkMap = () => {
                         onMouseLeave={() => setHoveredDistrictId(null)}
                         onClick={() => setSelectedDistrictId(dist.id)}
                       >
-                        {/* Enlarged transparent touch hit area */}
                         <circle cx={dist.x} cy={dist.y} r="10" fill="transparent" />
 
-                        {/* Pulsing Radar Ring on Active or Capital Nodes */}
                         {isCapital && isLiveStreaming && (
                           <circle
                             cx={dist.x}
@@ -395,7 +378,6 @@ export const MozambiqueNetworkMap = () => {
                           fill="#ffffff"
                         />
 
-                        {/* Label (Always on capitals, active node, or zoomed-in view) */}
                         {(isCapital || isActive || isNeighbor || selectedProvinceName !== 'Todas') && (
                           <text
                             x={dist.x + (dist.x > 540 ? -7 : 7)}

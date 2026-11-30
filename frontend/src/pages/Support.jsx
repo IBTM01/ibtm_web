@@ -22,15 +22,6 @@ const INITIAL_FORM = {
   message: "",
 };
 
-/*
-  PEDIDOS DE SUPORTE — página própria (rota "/suporte"), com o
-  mesmo "esqueleto" visual da Administração (rail escura + barra
-  lateral branca + área principal), em vez do cabeçalho/rodapé do
-  site público — para ficar com o aspecto de um portal próprio.
-
-  Continua a ser uma página pública (sem sessão nenhuma) — é só o
-  layout que é partilhado com a Administração, não o acesso.
-*/
 export default function Support() {
   const { t } = useTranslation();
   const REQUEST_TYPES = REQUEST_TYPE_KEYS.map((value) => ({ value, label: t(`support.requestTypes.${value}`) }));
@@ -87,8 +78,6 @@ export default function Support() {
 
   return (
     <div className="ibtm-admin">
-      {/* Rail escura — sem secções para trocar (só há este
-          formulário), fica só a marca e o regresso ao site. */}
       <nav className="ibtm-admin-rail">
         <div className="ibtm-admin-rail-mark">
           <img src={ibtmLogo} alt="IBTM" />
@@ -103,9 +92,6 @@ export default function Support() {
         </Link>
       </nav>
 
-      {/* Barra lateral branca — em vez de secções da Administração,
-          mostra quem está a preencher onde pode obter ajuda por
-          outras vias, enquanto não recebe resposta ao pedido. */}
       <aside className="ibtm-admin-sidebar">
         <div className="ibtm-admin-profile">
           <span className="ibtm-admin-profile-avatar">

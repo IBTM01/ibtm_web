@@ -3,12 +3,6 @@ import { useTranslation } from "react-i18next";
 import ibtmLogo from "../assets/ibtm-logo.png";
 import loginBackground from "../assets/login-background.jpg";
 
-// Layout partilhado por todos os ecrãs de autenticação (login,
-// criar o primeiro administrador, trocar palavra-passe) — painel
-// esquerdo com o logótipo, nome e uma introdução curta, sobre o
-// fundo de partículas do site; painel direito com o formulário em
-// si, que cada página fornece como "children". A foto de fundo
-// cobre a página toda, por trás do cartão.
 export default function AuthLayout({ children }) {
   const { t } = useTranslation();
   return (

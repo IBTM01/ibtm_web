@@ -53,17 +53,12 @@ const CONTENT_PAGE_META = {
   contactos: { title: "Contactos" },
 };
 
-// As abas de topo de cada página de conteúdo — ficam na zona fixa,
-// nunca fazem scroll. Só as páginas que precisam de mais do que um
-// grupo de campos têm abas (Serviços e Nossa Equipa não têm).
 const CONTENT_PAGE_TABS = {
   sobre: ["Quem Somos", "Visão Geral"],
   valores: ["Visão & Missão", "Palavras"],
   galeria: ["Fotos", "Vídeos"],
 };
 
-// As "Definições" também têm abas de topo, tal como o Conteúdo —
-// mesma zona fixa, mesmo mecanismo.
 const SETTINGS_TABS = ["Geral", "Aparência", "Utilizadores", "Logs de Utilizador", "Segurança"];
 
 export default function Admin() {
@@ -71,9 +66,6 @@ export default function Admin() {
   const navigate = useNavigate();
   const [section, setSection] = useState("overview");
 
-  // Um EDITOR nunca deve ficar em "Definições" — mesmo que lá
-  // chegasse por engano (ex: um separador ainda aberto de quando
-  // era ADMIN), volta sempre para a Visão Geral.
   useEffect(() => {
     if (section === "settings" && user && user.accessLevel !== "ADMIN") {
       setSection("overview");
@@ -87,9 +79,6 @@ export default function Admin() {
   const [supportFilter, setSupportFilter] = useState("PENDENTE");
   const [overviewStats, setOverviewStats] = useState({ visitCount: 0, galleryCount: 0, blocksCount: 0, teamCount: 0 });
 
-  // Números reais para a Visão Geral — visitas, itens da galeria,
-  // secções personalizadas, membros da equipa. Cada um vem de um
-  // endpoint que já existia; só juntamos aqui.
   useEffect(() => {
     Promise.all([
       getSiteSettings().catch(() => ({ visitCount: 0 })),
@@ -106,23 +95,17 @@ export default function Admin() {
     });
   }, []);
 
-  // As mensagens são carregadas uma vez, aqui em cima — assim os
-  // números "Novas/Lidas/Arquivadas" na barra lateral ficam sempre
-  // correctos, mesmo antes de abrir a secção "Mensagens".
   useEffect(() => {
     getContactMessages()
       .then(setMessages)
       .catch(() => {
-        // Backend indisponível — a contagem fica a 0 em vez de rebentar.
       });
   }, []);
 
-  // Mesma ideia para os pedidos de suporte.
   useEffect(() => {
     getSupportRequests()
       .then(setSupportRequests)
       .catch(() => {
-        // Backend indisponível — a contagem fica a 0 em vez de rebentar.
       });
   }, []);
 
@@ -160,16 +143,11 @@ export default function Admin() {
     });
   };
 
-  // Ao trocar de página de conteúdo (ex: Sobre Nós -> Valores),
-  // volta sempre à primeira aba dessa página.
   const handleSelectContentPage = (page) => {
     setContentPage(page);
     setPageTab(0);
   };
 
-  // Os "Atalhos" (Visão Geral) navegam para qualquer secção da
-  // barra de ícones — volta sempre à primeira aba/página dessa
-  // secção, tal como acontece ao trocar de página de conteúdo.
   const handleNavigateSection = (key) => {
     setSection(key);
     setPageTab(0);
@@ -212,9 +190,6 @@ export default function Admin() {
       />
 
       <main className="ibtm-admin-main">
-        {/* Zona fixa — título e (se existirem) as abas da página.
-            Nunca faz scroll, esteja o conteúdo em baixo do tamanho
-            que for. */}
         <div className="ibtm-admin-main-sticky">
           <div className="ibtm-admin-header">
             <h1>{meta.title}</h1>
@@ -238,7 +213,6 @@ export default function Admin() {
           )}
         </div>
 
-        {/* Zona com scroll — só isto é que desliza. */}
         <div className="ibtm-admin-main-scroll">
           {section === "overview" && (
             <>

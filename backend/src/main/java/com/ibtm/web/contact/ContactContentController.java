@@ -66,8 +66,6 @@ public class ContactContentController {
         return repository.save(existing);
     }
 
-    // O texto que já estava directamente no Contact.jsx — serve de
-    // ponto de partida na primeira vez que a tabela é criada.
     private ContactContent createDefault() {
         ContactContent content = new ContactContent();
         content.setId(SINGLETON_ID);

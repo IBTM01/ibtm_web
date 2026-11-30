@@ -6,7 +6,7 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [status, setStatus] = useState("loading"); // loading | authenticated | unauthenticated
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     if (!hasStoredToken()) {
@@ -20,8 +20,6 @@ export function AuthProvider({ children }) {
         setStatus("authenticated");
       })
       .catch(() => {
-        // Token guardado já não é válido (sessão apagada no
-        // backend, por exemplo) — limpa e trata como "por entrar".
         clearStoredToken();
         setStatus("unauthenticated");
       });
@@ -40,9 +38,6 @@ export function AuthProvider({ children }) {
       setStatus("unauthenticated");
     });
 
-  // Chamado depois de trocar a palavra-passe com sucesso, para
-  // tirar a bandeira "mustChangePassword" do utilizador em memória
-  // sem precisar de ir buscar tudo outra vez ao backend.
   const markPasswordChanged = () => {
     setUser((current) => (current ? { ...current, mustChangePassword: false } : current));
   };

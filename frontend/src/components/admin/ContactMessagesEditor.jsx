@@ -17,9 +17,6 @@ function formatDate(iso) {
   return date.toLocaleString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
-// O cabeçalho (nome, e-mail clicável, data à direita) fica sempre
-// visível e serve de botão para expandir — a mensagem e as acções
-// só aparecem ao abrir.
 function ContactMessageRow({ message, filter, onMarkRead, onArchive, onRestore, onDelete }) {
   const [open, setOpen] = useState(false);
 
@@ -76,10 +73,6 @@ function ContactMessageRow({ message, filter, onMarkRead, onArchive, onRestore, 
   );
 }
 
-// A lista propriamente dita — o Admin.jsx é que vai buscar as
-// mensagens e trata das acções, para os números na barra lateral
-// (Novas/Lidas/Arquivadas) ficarem sempre correctos, mesmo sem
-// mudar de secção.
 export default function ContactMessagesEditor({ messages, filter, onMarkRead, onArchive, onRestore, onDelete }) {
   const visible = messages.filter((message) => message.status === filter);
 

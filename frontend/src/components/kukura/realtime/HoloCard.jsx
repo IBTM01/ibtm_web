@@ -2,9 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Users, Banknote, FileText, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 
-// Convertido de classes Tailwind (strings) para valores CSS reais,
-// aplicados via style inline — mais simples do que gerar uma classe
-// CSS por combinação de cor.
 const colorThemes = {
   emerald: { border: 'rgba(52, 211, 153, 0.7)', ring: '#10b981', badgeBg: 'rgba(16, 185, 129, 0.2)', badgeText: '#6ee7b7', badgeBorder: 'rgba(16, 185, 129, 0.4)', iconBg: 'rgba(16, 185, 129, 0.2)', iconText: '#6ee7b7' },
   sky: { border: 'rgba(34, 211, 238, 0.8)', ring: '#38bdf8', badgeBg: 'rgba(6, 182, 212, 0.2)', badgeText: '#67e8f9', badgeBorder: 'rgba(6, 182, 212, 0.4)', iconBg: 'rgba(6, 182, 212, 0.2)', iconText: '#67e8f9' },

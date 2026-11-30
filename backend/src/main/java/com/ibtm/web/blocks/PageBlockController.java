@@ -16,21 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
-/*
-    Endpoints das secções personalizadas (criadas pelo administrador
-    em Definições -> Geral):
-      GET    /api/page-blocks            -> lista tudo, por ordem
-                                             (o site público usa
-                                             este para desenhar as
-                                             secções extra)
-      POST   /api/page-blocks            -> cria uma secção nova
-      PUT    /api/page-blocks/{id}       -> actualiza uma secção
-      DELETE /api/page-blocks/{id}       -> remove uma secção
-      PATCH  /api/page-blocks/reorder    -> recebe a lista de ids na
-                                             nova ordem (arrastar-e-
-                                             largar), grava as
-                                             posições todas de uma vez
-*/
 @RestController
 @RequestMapping("/api/page-blocks")
 public class PageBlockController {

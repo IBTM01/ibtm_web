@@ -25,9 +25,6 @@ function formatDate(iso) {
   return date.toLocaleString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
-// O cabeçalho (nome, e-mail clicável, empresa, data à direita) fica
-// sempre visível e serve de botão para expandir — tudo o resto
-// (tipo, assunto, mensagem, anexo, acções) só aparece ao abrir.
 function SupportRequestRow({ request, filter, onMarkInProgress, onMarkDone, onReopen, onDelete }) {
   const [open, setOpen] = useState(false);
 
@@ -92,10 +89,6 @@ function SupportRequestRow({ request, filter, onMarkInProgress, onMarkDone, onRe
   );
 }
 
-// A lista propriamente dita — o Admin.jsx é que vai buscar os
-// pedidos e trata das acções, para os números na barra lateral
-// (Pendentes/Em Progresso/Concluídos) ficarem sempre correctos,
-// mesmo sem mudar de secção.
 export default function SupportRequestsEditor({ requests, filter, onMarkInProgress, onMarkDone, onReopen, onDelete }) {
   const visible = requests.filter((request) => request.status === filter);
 

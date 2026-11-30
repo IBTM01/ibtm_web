@@ -16,22 +16,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-/*
-    Upload de ficheiros (fotos, vídeos, imagens de cartões) — um
-    único sítio para todos. Guarda em disco, na pasta "uploads/" ao
-    lado do projecto (fora do "target/", para não se perder quando
-    se volta a compilar), e devolve o caminho público para usar
-    directamente num <img>/<video> ou guardar na base de dados.
-
-    Qualquer imagem (JPEG/PNG/WEBP) passa automaticamente pelo
-    ImageOptimizationService antes de ser gravada — encolhida se for
-    grande demais, comprimida sempre um pouco, sem ninguém ter de
-    pedir isso. Vídeos, PDFs e outros ficheiros seguem tal como
-    vieram, sem qualquer processamento.
-
-    Sem verificação de tamanho próprio para além disso — o limite
-    geral já vem do application.yaml, 100MB.
-*/
 @RestController
 @RequestMapping("/api/uploads")
 public class FileUploadController {
@@ -61,10 +45,6 @@ public class FileUploadController {
         String contentType = file.getContentType();
         boolean optimizable = imageOptimizationService.isOptimizable(contentType);
 
-        // Se a imagem for optimizada, o formato de saída é sempre
-        // PNG ou JPG (ver ImageOptimizationService) — a extensão
-        // tem de acompanhar, senão o ficheiro fica com um nome que
-        // não bate certo com o conteúdo real lá dentro.
         if (optimizable) {
             extension = contentType.equals("image/png") ? ".png" : ".jpg";
         }

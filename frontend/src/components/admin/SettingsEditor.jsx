@@ -59,7 +59,6 @@ export default function SettingsEditor({ activeTab }) {
     return <SecurityEditor />;
   }
 
-  // activeTab === 1 -> Aparência
   if (status === "loading") {
     return (
       <div className="ibtm-admin-empty">

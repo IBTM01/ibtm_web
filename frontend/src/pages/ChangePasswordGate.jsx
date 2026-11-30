@@ -7,10 +7,6 @@ import { useAuth } from "../context/AuthContext";
 import { changePassword } from "../api/auth";
 import AuthLayout from "../components/AuthLayout";
 
-// Aparece em vez da Administração sempre que "mustChangePassword"
-// estiver ligado (sempre verdade logo após um utilizador ser
-// criado, com a palavra-passe por omissão "123456") — bloqueia até
-// a pessoa escolher uma palavra-passe própria.
 export default function ChangePasswordGate() {
   const { t } = useTranslation();
   const { markPasswordChanged } = useAuth();

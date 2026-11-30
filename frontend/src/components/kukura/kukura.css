@@ -1,13 +1,4 @@
-/* =========================================================
-   KUKURA MICROFINANÇAS — INTRO / LANDING (Intro.jsx)
-   Estilos exclusivos desta página, importados directamente pelo
-   próprio componente (mesmo princípio de WaveCanvas.jsx +
-   WaveCanvas.css) — TODAS as classes daqui têm o prefixo
-   "intro-", de propósito, para nunca colidir com nada do App.css
-   nem de outra página (nomes como .nav, .hero, .btn, .pill,
-   .is-active, .reveal seriam demasiado genéricos e quase de certeza
-   já existem lá — nunca remover este prefixo).
-========================================================= */
+/* KUKURA MICROFINANÇAS — INTRO / LANDING (Intro.jsx) */
 
 .intro-page {
   --navy: #052e5e;
@@ -28,13 +19,6 @@
 
   --shell: 1160px;
 
-  /*
-      Estas propriedades viviam em "body"/"html"/"*" no protótipo
-      standalone (onde esta era a página inteira) — aqui têm de
-      ficar só no próprio .intro-page, nunca em selectores de tag
-      globais (nunca "body {}", "a {}", "img {}", "*{}"), para não
-      afectar o resto da consola quando este ficheiro for importado.
-  */
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
@@ -49,12 +33,6 @@
   box-sizing: border-box;
 }
 
-/*
-    "scroll-behavior: smooth" tinha de ficar em "html {}" no
-    protótipo (só assim os links #âncora fazem scroll suave) — usar
-    ":has()" para só activar isto no <html> quando esta página
-    estiver mesmo montada, nunca globalmente.
-*/
 html:has(.intro-page) {
   scroll-behavior: smooth;
 }
@@ -895,8 +873,6 @@ html:has(.intro-page) {
   height: 24px;
 }
 
-/* Animação de "criação" — as repartições A, B e B.1 nascem uma a
-   seguir à outra (ver script.intro-js), nunca todas ao mesmo tempo. */
 .intro-partition-anim {
   opacity: 0;
   transform: scale(0.55);
@@ -1504,11 +1480,6 @@ html:has(.intro-page) {
 --------------------------------------------------------- */
 
 .intro-footer-sentinel {
-  /*
-      Nunca altura 0 — um alvo de IntersectionObserver com área
-      zero dispara de forma inconsistente entre browsers (bug real
-      já apanhado a testar isto). 1px chega, é invisível na mesma.
-  */
   height: 1px;
 }
 
@@ -1613,10 +1584,7 @@ html:has(.intro-page) {
     font-size: 13.5px;
   }
 }
-/* ---------------------------------------------------------
-   ACTIVIDADE EM TEMPO REAL — animação 3D (ver
-   components/kukura-realtime/)
---------------------------------------------------------- */
+/* ACTIVIDADE EM TEMPO REAL */
 
 .intro-realtime {
   background: #35a3e717;

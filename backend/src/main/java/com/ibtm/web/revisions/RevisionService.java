@@ -7,17 +7,6 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-/*
-    Ponto único para guardar e ler "fotografias" de conteúdo — cada
-    controller (Sobre Nós, Valores, Serviços, Equipa, Contactos,
-    Definições) chama "snapshot" mesmo antes de gravar por cima do
-    que já existia, e usa "restore" para voltar a uma versão
-    anterior.
-
-    Só guarda as últimas 20 versões de cada secção — o suficiente
-    para desfazer um engano recente, sem a tabela crescer para
-    sempre.
-*/
 @Service
 public class RevisionService {
 
@@ -41,9 +30,6 @@ public class RevisionService {
 
             pruneOldRevisions(contentType);
         } catch (Exception e) {
-            // Nunca deve impedir a alteração de ser gravada só
-            // porque a fotografia falhou — na pior das hipóteses,
-            // essa versão em concreto fica sem histórico.
         }
     }
 

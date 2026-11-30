@@ -1,12 +1,5 @@
 import React from "react";
 
-/*
-    Cartão neumórfico — vindo do pacote enviado ("cartões-de-
-    serviço.zip"), adaptado para aceitar qualquer ícone (não só
-    clock/workflow/landmark) ou uma foto enviada pela Administração,
-    já que a lista de cartões do "Sobre Nós" é dinâmica (o admin
-    escolhe o ícone de uma lista grande, ou carrega uma imagem).
-*/
 export const ServiceCard = ({ card, Icon, imageUrl, isActive, onSelect, onHover, onLeave }) => {
   return (
     <div

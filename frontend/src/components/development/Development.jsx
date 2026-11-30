@@ -21,19 +21,7 @@ import heroVideo from "../../assets/Technology_Working.mp4";
 import ibtmLogo from "../../assets/ibtm-logo.png";
 import ctaBackground from "../../assets/tea-cup.jpg";
 
-/*
-    DEV — página de apresentação da vertente de desenvolvimento de
-    software/web/design da IBTM. Standalone (rota "/dev"), sem
-    Header/Footer do site, tal como o Welcome — abre sempre num
-    separador novo (ver o link no Header/Footer). O "X" no canto
-    fecha o separador; se não conseguir (nem todos os browsers
-    deixam script fechar uma aba que não foi aberta por script),
-    volta para o site principal.
-*/
 
-// Secção "O que fazemos" — 6 frentes de trabalho, no mesmo padrão de
-// acordeão + painel fixo usado pela Interprefy (lista de camadas à
-// esquerda, conteúdo em destaque à direita, uma aberta de cada vez).
 function useWorkflowData() {
   const { t } = useTranslation();
   return ["w1", "w2", "w3", "w4", "w5", "w6"].map((key) => ({
@@ -58,9 +46,6 @@ function useProcessData() {
   }));
 }
 
-// Uma linha da timeline de processo — alterna esquerda/direita,
-// tal como em WhyChooseUs.jsx (mesmo padrão, cores adaptadas ao
-// fundo escuro desta secção).
 function ProcessRow({ step, index }) {
   const [ref, visible] = useReveal();
   const Icon = step.icon;
@@ -80,8 +65,6 @@ function ProcessRow({ step, index }) {
   );
 }
 
-// Conteúdo de uma camada — reaproveitado no painel fixo (desktop) e
-// dentro de cada linha do acordeão (mobile).
 function WorkflowPanel({ item, index }) {
   const { t } = useTranslation();
   return (
@@ -99,10 +82,6 @@ function WorkflowPanel({ item, index }) {
   );
 }
 
-// Secção "O que fazemos" — acordeão de camadas à esquerda (uma aberta
-// de cada vez), painel fixo à direita em desktop que troca de
-// conteúdo consoante a camada seleccionada; em mobile o mesmo
-// conteúdo aparece dentro da própria linha, ao abri-la.
 function WorkflowAccordion() {
   const [active, setActive] = useState(0);
   const WORKFLOW = useWorkflowData();
@@ -178,9 +157,6 @@ export default function Development() {
   const handleClose = (event) => {
     event.preventDefault();
     window.close();
-    // Se o separador não foi aberto por script (ex: alguém colou o
-    // link directamente), "window.close()" não faz nada — manda
-    // então para o site principal, em vez de deixar o botão morto.
     window.setTimeout(() => {
       window.location.href = "/home";
     }, 150);
@@ -196,7 +172,7 @@ export default function Development() {
         <img src={ibtmLogo} alt="IBTM" className="ibtm-dev-logo" />
       </div>
 
-      {/* ============ HERO ============ */}
+      {/* HERO */}
       <section className="ibtm-dev-hero">
         <video className="ibtm-dev-hero-video" src={heroVideo} autoPlay loop muted playsInline />
         <div className="ibtm-dev-hero-overlay" aria-hidden="true" />
@@ -219,7 +195,7 @@ export default function Development() {
         </div>
       </section>
 
-      {/* ============ O QUE FAZEMOS ============ */}
+      {/* O QUE FAZEMOS */}
       <section className="ibtm-dev-section ibtm-dev-section-dark ibtm-wf-section">
         <div ref={expertiseRef} className={revealClass("ibtm-dev-section-head", expertiseVisible)}>
           <p className="ibtm-dev-eyebrow ibtm-dev-eyebrow-light">{t("dev.workflow.eyebrow")}</p>
@@ -232,7 +208,7 @@ export default function Development() {
         </div>
       </section>
 
-      {/* ============ PROCESSO ============ */}
+      {/* PROCESSO */}
       <section className="ibtm-dev-section ibtm-dev-section-dark">
         <div ref={processRef} className={revealClass("ibtm-dev-section-head", processVisible)}>
           <p className="ibtm-dev-eyebrow ibtm-dev-eyebrow-light">{t("dev.process.eyebrow")}</p>
@@ -251,7 +227,7 @@ export default function Development() {
 
       <MozambiqueNetworkMap />
 
-      {/* ============ CTA FINAL ============ */}
+      {/* CTA FINAL */}
       <section className="ibtm-dev-cta" style={{ backgroundImage: `url(${ctaBackground})` }}>
         <div className="ibtm-dev-cta-overlay" aria-hidden="true" />
 

@@ -9,10 +9,6 @@ function formatDate(iso) {
   return date.toLocaleString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
-// Botão "Histórico" — abre a lista das últimas versões guardadas
-// desta secção, com "Restaurar" em cada uma. "onRestored" é chamado
-// depois de restaurar com sucesso, para o editor voltar a carregar
-// o conteúdo actual.
 export default function HistoryButton({ contentType, onRestored }) {
   const [open, setOpen] = useState(false);
   const [revisions, setRevisions] = useState(null);

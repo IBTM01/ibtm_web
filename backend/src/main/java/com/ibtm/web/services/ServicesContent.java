@@ -13,11 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Conteúdo editável da secção "Serviços" (Services.jsx) — mesmo
-    padrão do "Sobre Nós": uma linha só (id = 1), com uma lista
-    dinâmica dos serviços (cada um com ícone + rótulo curto).
-*/
 @Entity
 @Table(name = "services_content")
 @Getter

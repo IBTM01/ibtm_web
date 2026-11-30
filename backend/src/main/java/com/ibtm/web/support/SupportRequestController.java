@@ -24,20 +24,6 @@ import jakarta.validation.Valid;
 import com.ibtm.web.export.ExportService;
 import com.ibtm.web.notifications.EmailService;
 
-/*
-    Endpoints dos pedidos de suporte — mesmo formato das mensagens
-    de contacto:
-      POST   /api/support-requests              -> formulário público
-      GET    /api/support-requests               -> Administração lista tudo
-      PATCH  /api/support-requests/{id}/status    -> Nova/Lida/Arquivada
-      DELETE /api/support-requests/{id}           -> apagar
-
-    "status" e "createdAt" são sempre definidos pelo servidor no
-    POST, nunca aceites do cliente.
-
-    Ao criar, avisa a equipa por e-mail e confirma ao remetente —
-    ver EmailService.
-*/
 @RestController
 @RequestMapping("/api/support-requests")
 public class SupportRequestController {
@@ -97,8 +83,6 @@ public class SupportRequestController {
         return ResponseEntity.noContent().build();
     }
 
-    // Exporta a lista toda — "formato" aceita "csv", "excel", "word"
-    // ou "pdf".
     @GetMapping("/export")
     public ResponseEntity<byte[]> export(@RequestParam(defaultValue = "csv") String format) {
         List<String> headers = List.of(

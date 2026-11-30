@@ -1,8 +1,5 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 
-// Configuração por defeito — standalone, não depende de nenhum ficheiro
-// types.js externo. Pode passar `config` como prop para sobrepor total
-// ou parcialmente estes valores, ex: <WaveCanvas config={{ speed: 1.4 }} />
 export const WAVE_CANVAS_DEFAULT_CONFIG = {
   speed: 1.0,
   amplitude: 1.0,
@@ -13,22 +10,11 @@ export const WAVE_CANVAS_DEFAULT_CONFIG = {
   baseDotSize: 1.6,
   glowIntensity: 1.0,
   perspective: 700,
-  colorScheme: 'cyan', // 'cyan' | 'emerald' | 'electric' | 'violet'
+  colorScheme: 'cyan',
   mouseInteraction: true,
   paused: false,
 };
 
-// Fundo animado de partículas em forma de onda 3D (canvas 2D, sem
-// dependências externas além do React). Uso:
-//
-//   <div style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
-//     <WaveCanvas />
-//     ...restante conteúdo por cima (position: relative; z-index: 1)...
-//   </div>
-//
-// O canvas preenche 100% do contentor pai (position: absolute; inset: 0),
-// desenha o seu próprio fundo escuro (gradiente radial) e não bloqueia
-// cliques nem precisa de nenhuma classe/estilo externo.
 export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
   const canvasRef = useRef(null);
   const animFrameId = useRef(null);
@@ -40,13 +26,9 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
     targetY: 0,
   });
 
-  // Color schemes configuration
   const getColorPalette = useCallback(
     (normalizedDepth, ribbonV, u, time) => {
-      // normalizedDepth: 0 (far away) to 1 (closest to camera)
-      // ribbonV: -1 (one edge) to 1 (other edge)
 
-      // Crest brightness boost
       const crestFactor = Math.pow(Math.max(0, Math.sin(u * Math.PI * 2.2 - time * 0.7)), 2);
 
       switch (config.colorScheme) {
@@ -109,7 +91,6 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
     });
     resizeObserver.observe(canvas);
 
-    // Floating ambient background particles
     const ambientCount = 28;
     const ambientParticles = [];
 
@@ -187,7 +168,6 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // 1. Fundo
       ctx.fillStyle = '#010a12';
       ctx.fillRect(0, 0, width, height);
 
@@ -212,7 +192,6 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Partículas da onda 3D
       const strands = config.strandsCount;
       const points = config.pointsPerStrand;
       const particles = [];
@@ -303,10 +282,8 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
         }
       }
 
-      // 3. Ordenar por profundidade (pintor: trás -> frente)
       particles.sort((a, b) => a.z - b.z);
 
-      // 4. Partículas ambiente flutuantes
       for (const ap of ambientParticles) {
         ap.xRatio += ap.speedX;
         ap.yRatio += ap.speedY;
@@ -340,7 +317,6 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
         ctx.fill();
       }
 
-      // 5. Partículas da onda
       const particleLen = particles.length;
       for (let idx = 0; idx < particleLen; idx++) {
         const p = particles[idx];
@@ -358,7 +334,6 @@ export const WaveCanvas = ({ config = WAVE_CANVAS_DEFAULT_CONFIG }) => {
         }
       }
 
-      // 6. 5 pontos centrais inferiores
       const bottomDotsCount = 5;
       const bottomCenterX = width * 0.495;
       const bottomCenterY = height * 0.78;

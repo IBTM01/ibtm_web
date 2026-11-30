@@ -29,10 +29,6 @@ function formatTime(iso) {
   return date.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
-// Aba "Logs de Utilizador" — sempre um único dia de cada vez (nunca
-// uma mistura), com um selector de data para ver dias anteriores, e
-// um filtro opcional por utilizador. Só um ADMIN vê isto (reforçado
-// também no backend).
 export default function UserLogsEditor() {
   const [date, setDate] = useState(todayIsoDate());
   const [userId, setUserId] = useState("");
@@ -44,7 +40,6 @@ export default function UserLogsEditor() {
     getUsers()
       .then(setUsers)
       .catch(() => {
-        // Sem lista de utilizadores, o filtro fica só com "Todos".
       });
   }, []);
 

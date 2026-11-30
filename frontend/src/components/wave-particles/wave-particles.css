@@ -1,7 +1,3 @@
-/* Estilos exclusivos do WaveParticles — importados directamente pelo
-   próprio componente (WaveParticles.jsx), tal como pedido. Prefixo
-   "wp-" para nunca colidir com o wave-canvas (que continua no
-   projecto, só que já não é usado). */
 
 .wp-canvas-container {
   position: absolute;

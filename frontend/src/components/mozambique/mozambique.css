@@ -1,8 +1,5 @@
 
-/* ==========================================================================
-   CSS PURO 100% - REDE NACIONAL DE CONECTIVIDADE DE MOÇAMBIQUE
-   Todas as regras, layouts, tipografia, efeitos e responsividade
-   ========================================================================== */
+/* CSS PURO 100% - REDE NACIONAL DE CONECTIVIDADE DE MOÇAMBIQUE */
 
 /* --------------------------------------------------------------------------
    1. Design Tokens & CSS Variables
@@ -633,9 +630,6 @@ button, input, select {
   background-color: rgba(251, 191, 36, 0.1);
 }
 
-/* --------------------------------------------------------------------------
-   8. Palco do Mapa & Grid de 12 Colunas
-   -------------------------------------------------------------------------- */
 .mz-stage-grid {
   width: 100%;
   max-width: 72rem;
@@ -1036,7 +1030,6 @@ button, input, select {
 /* --------------------------------------------------------------------------
    11. Media Queries e Responsividade 100% CSS Puro
    -------------------------------------------------------------------------- */
-/* Telas Grandes / Desktops (>= 1024px) */
 @media (min-width: 1024px) {
   .mz-stats-grid {
     grid-template-columns: repeat(6, 1fr);
@@ -1058,7 +1051,6 @@ button, input, select {
   }
 }
 
-/* Telas Pequenas / Mobile (<= 640px) */
 @media (max-width: 640px) {
   .mz-main-title {
     font-size: 1.35rem;

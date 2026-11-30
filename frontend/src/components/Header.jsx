@@ -6,10 +6,6 @@ import { Menu, X, ChevronDown, Landmark, LogIn } from "lucide-react";
 import LanguageSwitch from "./LanguageSwitch";
 import ibtmLogo from "../assets/ibtm-logo.png";
 
-// NAV_LINKS fica aqui dentro (não em Home.jsx) — só o Header precisa
-// disto, tanto para o menu normal como para o painel de telemóvel.
-// "labelKey" aponta para header.nav.* no i18n — o texto real só é
-// resolvido dentro do componente, onde já há acesso a "t".
 const NAV_LINKS = [
   { href: "#home", labelKey: "home" },
   { href: "#sobre", labelKey: "about" },
@@ -28,9 +24,6 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState(NAV_LINKS[0].href.slice(1));
   const dropdownRef = useRef(null);
 
-  // Os projectos que aparecem no menu suspenso "Projectos" — por
-  // agora só o Kukura, mas a lista está pronta para crescer. Vive
-  // aqui dentro (não a nível de módulo) só para poder usar "t".
   const PROJECTS = [
     {
       key: "kukura",
@@ -41,8 +34,6 @@ export default function Header() {
     },
   ];
 
-  // Fecha o menu "Projectos" ao clicar fora dele — comportamento
-  // habitual deste tipo de menu (ex: Interprefy).
   useEffect(() => {
     if (!projectsOpen) return undefined;
 
@@ -56,8 +47,6 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [projectsOpen]);
 
-  // Scroll-spy: marca como activo, no menu, o link da secção que
-  // está visível no meio do ecrã enquanto se faz scroll na página.
   useEffect(() => {
     const sections = NAV_LINKS.map((link) => document.getElementById(link.href.slice(1))).filter(
       Boolean
@@ -153,7 +142,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Painel lateral de navegação, só em telemóvel. */}
       <div
         className={`ibtm-nav-drawer-backdrop ${mobileMenuOpen ? "ibtm-is-open" : ""}`}
         onClick={() => setMobileMenuOpen(false)}

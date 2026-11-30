@@ -23,18 +23,6 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
 
-/*
-    Um único sítio para gerar qualquer exportação (Mensagens de
-    Contacto, Pedidos de Suporte, e o que vier a seguir) nos 4
-    formatos pedidos — CSV, Excel, Word, PDF. Recebe sempre a mesma
-    coisa: um título, uma lista de cabeçalhos de coluna, e as linhas
-    (cada linha é uma lista de texto, já formatada como deve
-    aparecer — datas, estados, etc. já traduzidos antes de chegar
-    aqui).
-
-    Ficheiros pequenos/médios (algumas centenas de linhas) — nada
-    disto foi pensado para exportações com milhões de linhas.
-*/
 @Service
 public class ExportService {
 
@@ -44,9 +32,6 @@ public class ExportService {
         for (List<String> row : rows) {
             sb.append(String.join(",", row.stream().map(this::csvEscape).toList())).append("\n");
         }
-        // BOM no início — para o Excel abrir acentos (áéíóúçã) bem
-        // quando alguém faz duplo-clique no ficheiro, sem ter de
-        // escolher a codificação manualmente.
         byte[] bom = new byte[] { (byte) 0xEF, (byte) 0xBB, (byte) 0xBF };
         byte[] content = sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
         byte[] result = new byte[bom.length + content.length];
@@ -132,10 +117,6 @@ public class ExportService {
         }
     }
 
-    // PDF é o único sem uma "tabela" a sério (o PDFBox não tem essa
-    // funcionalidade pronta) — cada linha do ficheiro é uma linha do
-    // PDF, com as colunas separadas por " | ". Simples, mas legível
-    // e imprimível; passa de página quando precisa.
     public byte[] toPdf(String title, List<String> headers, List<List<String>> rows) {
         try (PDDocument document = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             PDType1Font regularFont = PDType1Font.HELVETICA;
@@ -179,8 +160,6 @@ public class ExportService {
     }
 
     private float writeLine(PDPageContentStream content, PDType1Font font, String text, float x, float y, float lineHeight) throws IOException {
-        // Corta o texto em pedaços que cabem na largura da página,
-        // para uma mensagem longa não sair do papel para o lado.
         float maxWidth = PDRectangle.A4.getWidth() - x * 2;
         for (String wrapped : wrapText(text, font, 10, maxWidth)) {
             content.beginText();
@@ -215,10 +194,6 @@ public class ExportService {
         return lines;
     }
 
-    // A fonte base do PDFBox (Helvetica) só tem os caracteres
-    // Latin-1 — troca o que não existir por um equivalente próximo,
-    // para nunca rebentar a gerar o PDF por causa de um carácter
-    // menos comum.
     private String sanitizeForPdf(String text) {
         return text == null ? "" : text.replaceAll("[^\\x00-\\xFF]", "?");
     }

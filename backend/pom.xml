@@ -54,9 +54,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Exportação de listas (Mensagens de Contacto, Pedidos de
-             Suporte) em Excel/Word e PDF — CSV não precisa de
-             nenhuma biblioteca, é só texto. -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
@@ -73,9 +70,6 @@
             <version>2.0.31</version>
         </dependency>
 
-        <!-- Optimização automática de imagens enviadas (fotos,
-             cartões, membros da equipa, etc.) — reduz o tamanho do
-             ficheiro sem se notar a olho nu. -->
         <dependency>
             <groupId>net.coobird</groupId>
             <artifactId>thumbnailator</artifactId>

@@ -12,22 +12,6 @@ import jakarta.validation.Valid;
 
 import com.ibtm.web.revisions.RevisionService;
 
-/*
-    Endpoints da secção "Sobre Nós":
-      GET  /api/about                    -> devolve o conteúdo actual
-      PUT  /api/about                    -> grava as alterações
-      POST /api/about/restore/{id}       -> volta a uma versão
-                                             anterior (ver histórico
-                                             em GET /api/revisions?type=about)
-
-    Antes de qualquer PUT ou restauro substituir o conteúdo, guarda
-    sempre uma "fotografia" do que estava lá, através do
-    RevisionService — é o que dá para desfazer depois.
-
-    Sem autenticação por agora (ainda não existe sessão de
-    administrador). CORS fica tratado de forma central em
-    config/CorsConfig.java, não aqui.
-*/
 @RestController
 @RequestMapping("/api/about")
 public class AboutContentController {
@@ -69,9 +53,6 @@ public class AboutContentController {
         existing.setOverviewEyebrow(incoming.getOverviewEyebrow());
         existing.setOverviewTitle(incoming.getOverviewTitle());
 
-        // Substitui as duas listas por inteiro — o "orphanRemoval"
-        // trata de apagar o que já não vier, o Hibernate insere o
-        // que for novo (sem id).
         existing.getParagraphs().clear();
         int pPosition = 0;
         for (AboutParagraph paragraph : incoming.getParagraphs()) {
@@ -93,10 +74,6 @@ public class AboutContentController {
         return repository.save(existing);
     }
 
-    // O texto que já estava directamente no About.jsx — serve de
-    // ponto de partida na primeira vez que a tabela é criada, para
-    // o site nunca ficar com campos vazios antes de alguém editar
-    // nada na Administração.
     private AboutContent createDefault() {
         AboutContent content = new AboutContent();
         content.setId(SINGLETON_ID);

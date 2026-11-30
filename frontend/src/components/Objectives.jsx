@@ -1,11 +1,6 @@
 import { useTranslation } from "react-i18next";
 import useReveal, { revealClass } from "../hooks/useReveal";
 
-// Os 3 resumos da homepage antiga ("Porquê escolher IBTM?", "Soluções
-// sob medida do seu negócio", "Casos de sucesso!") — condensados,
-// sem repetir o que já é dito noutras secções (a versão detalhada de
-// cada um destes três vem mais à frente, cada um na sua própria
-// secção da página).
 const OBJECTIVE_KEYS = ["o1", "o2", "o3"];
 
 export default function Objectives() {

@@ -9,21 +9,6 @@ import { sendContactMessage } from "../api/contactMessages";
 import { getContactContent } from "../api/contactContent";
 import { resolveContactIcon } from "../config/contactIcons";
 
-/*
-  CONTACTOS — hero (texto + foto) seguido de dois cartões: os dados
-  de contacto (mais pequeno, com botão de ligar directo) e o
-  formulário (maior).
-
-  O texto desta secção (cabeçalho + lista de contactos) já vem do
-  backend (GET /api/contact-content) — os valores aqui em baixo
-  (DEFAULT_CONTENT) servem só de reserva, enquanto o pedido não
-  responde ou se o backend estiver em baixo.
-
-  O formulário grava a sério no backend (POST /api/contact-
-  messages) — cada envio aparece de imediato em "Administração →
-  Mensagens de Contacto". Os "Tipo de Mensagem" continuam fixos
-  aqui por agora.
-*/
 
 const DEFAULT_CONTENT = {
   heroEyebrow: "Contactos",
@@ -59,7 +44,6 @@ export default function Contact() {
     getContactContent()
       .then((data) => setContent(data))
       .catch(() => {
-        // Backend indisponível — fica com o texto por omissão.
       });
   }, []);
 
@@ -92,7 +76,7 @@ export default function Contact() {
 
   return (
     <section className="ibtm-contact" id="contactos">
-      {/* ============ HERO ============ */}
+      {/* HERO */}
       <div ref={heroRef} className={revealClass("ibtm-contact-hero", heroVisible)}>
         <div className="ibtm-contact-hero-text">
           <p className="ibtm-section-eyebrow ibtm-contact-eyebrow">{content.heroEyebrow}</p>
@@ -106,9 +90,8 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* ============ CARTÕES ============ */}
+      {/* CARTÕES */}
       <div ref={cardsRef} className={revealClass("ibtm-contact-cards", cardsVisible)}>
-        {/* cartão pequeno — dados de contacto */}
         <div className="ibtm-contact-info-card">
           <h3>{content.infoCardTitle}</h3>
 
@@ -143,7 +126,6 @@ export default function Contact() {
           )}
         </div>
 
-        {/* cartão grande — formulário */}
         <div className="ibtm-contact-form-card">
           <h3>{content.formCardTitle}</h3>
 

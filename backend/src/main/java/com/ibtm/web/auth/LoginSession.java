@@ -11,12 +11,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Uma sessão de login — criada quando alguém entra com sucesso
-    (POST /api/auth/login), apagada ao sair (POST /api/auth/logout).
-    O frontend guarda o "token" e manda-o em todos os pedidos à
-    Administração, no cabeçalho "Authorization: Bearer <token>".
-*/
 @Entity
 @Table(name = "login_session")
 @Getter

@@ -22,18 +22,6 @@ import com.ibtm.web.auth.AuthService;
 import com.ibtm.web.auth.PasswordUtil;
 import com.ibtm.web.logs.UserLogService;
 
-/*
-    Gestão de utilizadores do sistema — só um ADMIN pode ver, criar,
-    editar ou remover (nunca um EDITOR, mesmo que esteja com sessão
-    válida — ver "requireAdmin" em cada método). O código de acesso
-    ("IBTM01", "IBTM02", ...) é sempre gerado aqui, nunca escolhido;
-    a palavra-passe começa sempre em "123456", forçada a mudar no
-    primeiro login.
-
-    Cada acção aqui (criar, editar, repor palavra-passe, remover)
-    fica registada em UserLogService — Definições -> Logs de
-    Utilizador mostra isto tudo.
-*/
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -51,10 +39,6 @@ public class UserController {
         this.userLogService = userLogService;
     }
 
-    // Endpoint público (sem exigir sessão) — só diz se já existe
-    // pelo menos um utilizador. A página de login usa isto para
-    // saber se deve mostrar "Criar o primeiro administrador" em vez
-    // do formulário de entrar.
     @GetMapping("/exists")
     public ResponseEntity<Boolean> exists() {
         return ResponseEntity.ok(repository.count() > 0);
@@ -71,9 +55,6 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    // Cargos já usados por outros utilizadores — o frontend sugere
-    // estes ao escrever no campo "Cargo", sem obrigar a escolher de
-    // uma lista fechada.
     @GetMapping("/roles")
     public ResponseEntity<List<String>> roles(@RequestHeader(value = "Authorization", required = false) String authorization) {
         if (authService.resolveUser(authorization) == null) {
@@ -90,11 +71,6 @@ public class UserController {
     public ResponseEntity<UserSummary> create(
             @RequestHeader(value = "Authorization", required = false) String authorization,
             @RequestBody CreateUserRequest request) {
-        // Excepção única: se ainda não existir NENHUM utilizador,
-        // deixa criar o primeiro sem sessão — senão ninguém
-        // conseguiria sequer entrar para criar alguém. Esse primeiro
-        // fica sempre ADMIN, para poder gerir tudo desde o início.
-        // A partir do segundo, só um ADMIN pode criar mais.
         boolean isBootstrap = repository.count() == 0;
         if (!isBootstrap && !isAdmin(authorization)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -112,8 +88,6 @@ public class UserController {
 
         User saved = repository.save(user);
 
-        // No arranque (bootstrap), quem criou é o próprio utilizador
-        // criado — não há ninguém com sessão ainda.
         User actingUser = isBootstrap ? saved : authService.resolveUser(authorization);
         userLogService.log(actingUser, "USER_CREATED",
                 "Criou o utilizador " + saved.getFirstName() + " " + saved.getLastName() + " (" + saved.getLoginCode() + ").");
@@ -148,12 +122,6 @@ public class UserController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // A Administração não escolhe uma palavra-passe nova directamente
-    // por esta via — repõe sempre a mesma por omissão ("123456") e
-    // força a pessoa a trocá-la ao entrar outra vez, tal como
-    // aconteceria com um utilizador criado de novo. Mais simples e
-    // mais seguro do que deixar escrever uma palavra-passe à mão
-    // aqui (que ficaria visível no ecrã de quem está a repor).
     @PostMapping("/{id}/reset-password")
     public ResponseEntity<UserSummary> resetPassword(
             @RequestHeader(value = "Authorization", required = false) String authorization,
@@ -193,10 +161,6 @@ public class UserController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // Próximo código livre — olha para o maior número já usado nos
-    // códigos existentes (não para a quantidade de utilizadores),
-    // para nunca repetir um código antigo mesmo depois de alguém
-    // ser removido.
     private String nextLoginCode() {
         int max = repository.findAll().stream()
                 .map(User::getLoginCode)

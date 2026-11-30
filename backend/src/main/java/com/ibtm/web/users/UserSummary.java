@@ -1,10 +1,5 @@
 package com.ibtm.web.users;
 
-/*
-    Versão seguro do "User" para devolver ao frontend — nunca inclui
-    "passwordHash". Usado tanto pelo UserController (lista de
-    utilizadores) como pelo AuthController (quem entrou/quem sou eu).
-*/
 public record UserSummary(
         Long id,
         String firstName,

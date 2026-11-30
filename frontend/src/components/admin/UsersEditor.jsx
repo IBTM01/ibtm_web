@@ -20,8 +20,6 @@ function AccessLevelToggle({ value, onChange }) {
   );
 }
 
-// Uma linha da lista — normalmente só mostra os dados; ao clicar em
-// "Editar" vira um formulário inline, no próprio lugar da linha.
 function UserRow({ user, roles, onSave, onResetPassword, onDelete }) {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ firstName: user.firstName, lastName: user.lastName, role: user.role, accessLevel: user.accessLevel });
@@ -147,7 +145,6 @@ export default function UsersEditor() {
         setJustCreated(created);
       })
       .catch(() => {
-        // deixa o formulário como estava, para tentar outra vez
       })
       .finally(() => setCreating(false));
   };

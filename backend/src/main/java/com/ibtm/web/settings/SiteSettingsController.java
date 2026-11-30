@@ -40,9 +40,6 @@ public class SiteSettingsController {
         return repository.save(existing);
     }
 
-    // Restaura só a opção da onda — nunca a contagem de visitas
-    // (isso é um contador à parte, voltar atrás no tempo não faz
-    // sentido para ele).
     @PostMapping("/restore/{revisionId}")
     public SiteSettings restore(@PathVariable Long revisionId) throws Exception {
         SiteSettings existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
@@ -52,10 +49,6 @@ public class SiteSettingsController {
         return repository.save(existing);
     }
 
-    // Chamado uma vez pela página principal do site público, a cada
-    // carregamento — sem exigir sessão (ver excepção própria em
-    // SecurityInterceptor). Só soma 1; não guarda nada sobre quem
-    // visitou.
     @PostMapping("/track-visit")
     public void trackVisit() {
         SiteSettings existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
@@ -66,8 +59,6 @@ public class SiteSettingsController {
     private SiteSettings createDefault() {
         SiteSettings settings = new SiteSettings();
         settings.setId(SINGLETON_ID);
-        // Mesmo estado que já tínhamos posto directamente no
-        // Home.jsx — a onda desligada, só as partículas soltas.
         settings.setHeroShowWave(false);
         return repository.save(settings);
     }

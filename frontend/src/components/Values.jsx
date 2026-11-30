@@ -4,8 +4,6 @@ import useReveal, { revealClass } from "../hooks/useReveal";
 import { getValuesContent } from "../api/values";
 import valuesBackground from "../assets/grow.jpg";
 
-// Mesmo texto que estava directamente aqui antes — serve de valor
-// por omissão enquanto o backend não responde (ou se falhar).
 const DEFAULT_CONTENT = {
   visionText:
     "Ser a referência em soluções tecnológicas para o sector financeiro em Moçambique e " +
@@ -34,7 +32,6 @@ export default function Values() {
     getValuesContent()
       .then((data) => setContent(data))
       .catch(() => {
-        // Backend indisponível — fica com o texto por omissão.
       });
   }, []);
 

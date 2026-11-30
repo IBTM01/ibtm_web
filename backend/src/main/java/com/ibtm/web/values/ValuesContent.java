@@ -13,11 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Conteúdo editável da secção "Valores" (Values.jsx) — mesmo
-    padrão do "Sobre Nós": uma linha só (id = 1), com uma lista
-    dinâmica de palavras (a faixa em movimento no site).
-*/
 @Entity
 @Table(name = "values_content")
 @Getter

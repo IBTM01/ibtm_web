@@ -205,7 +205,7 @@ export default function Kukura() {
 
   return (
     <div className="intro-page">
-      {/* ============ NAV ============ */}
+      {/* NAV */}
       <header className="intro-nav">
         <div className="intro-nav-inner">
           <div className="intro-nav-brand">
@@ -260,7 +260,7 @@ export default function Kukura() {
         </nav>
       </aside>
 
-      {/* ============ HERO ============ */}
+      {/* HERO */}
       <section className="intro-hero">
         <WaveCanvas />
 
@@ -295,7 +295,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ VALUE STRIP ============ */}
+      {/* VALUE STRIP */}
       <section className="intro-value-strip">
         <div className="intro-value-strip-inner">
           <div className="intro-value-item">
@@ -315,7 +315,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ INTRODUÇÃO ============ */}
+      {/* INTRODUÇÃO */}
       <section className="intro-intro">
         <div ref={introTextRef} className={revealClass("intro-intro-inner", introTextVisible)}>
           <p className="intro-section-eyebrow">{t("kukura.intro.eyebrow")}</p>
@@ -329,7 +329,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ OBJECTIVOS ============ */}
+      {/* OBJECTIVOS */}
       <section className="intro-objectives" id="objectivos">
         <div ref={objectivesHeadRef} className={revealClass("intro-objectives-head", objectivesHeadVisible)}>
           <p className="intro-section-eyebrow">{t("kukura.objectives.eyebrow")}</p>
@@ -372,7 +372,7 @@ export default function Kukura() {
         )}
       </section>
 
-      {/* ============ ARQUITECTURA ============ */}
+      {/* ARQUITECTURA */}
       <section className="intro-architecture">
         <div ref={architectureHeadRef} className={revealClass("intro-architecture-head", architectureHeadVisible)}>
           <p className="intro-section-eyebrow">{t("kukura.architecture.eyebrow")}</p>
@@ -473,7 +473,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ MÓDULOS (órbita) ============ */}
+      {/* MÓDULOS (órbita) */}
       <section className="intro-modules" id="modulos">
         <div className="intro-modules-hero">
           <div ref={modulesHeadRef} className={revealClass("intro-modules-head", modulesHeadVisible)}>
@@ -530,7 +530,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ SEGURANÇA ============ */}
+      {/* SEGURANÇA */}
       <section className="intro-security" id="seguranca">
         <div ref={securityRef} className={revealClass("intro-security-inner", securityVisible)}>
           <div className="intro-security-copy">
@@ -547,7 +547,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ PORTAL DO CLIENTE ============ */}
+      {/* PORTAL DO CLIENTE */}
       <section className="intro-portal" id="portal">
         <div ref={portalRef} className={revealClass("intro-portal-inner", portalVisible)}>
           <div className="intro-portal-copy">
@@ -574,7 +574,7 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ HISTÓRICO / EQUIPA ============ */}
+      {/* HISTÓRICO / EQUIPA */}
       <section className="intro-history">
         <div ref={historyRef} className={revealClass("intro-history-inner", historyVisible)}>
           <p className="intro-section-eyebrow">{t("kukura.history.eyebrow")}</p>
@@ -586,7 +586,7 @@ export default function Kukura() {
 
       <MozambiqueNetworkMap />
 
-      {/* ============ FOOTER ============ */}
+      {/* FOOTER */}
       <footer className="intro-footer" id="contacto">
         <div className="intro-footer-inner">
           <div className="intro-footer-brand">

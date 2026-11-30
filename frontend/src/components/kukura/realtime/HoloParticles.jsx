@@ -1,14 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
-/*
-    Feixe de partículas holográficas que sobe do ecrã até aos
-    cartões — portado do protótipo standalone (Google AI Studio).
-    Convertido de Tailwind para classes próprias, prefixadas "kr-"
-    (ver kukura-realtime.css), porque este projecto nunca usou
-    Tailwind — nunca instalado só para isto, mesmo princípio de
-    isolamento já usado no resto do sistema (ex: Intro.jsx).
-*/
 export default function HoloParticles({
   glowEnabled = true,
   intensity = 1,

@@ -3,9 +3,6 @@ import { Upload, X, Loader2 } from "lucide-react";
 
 import { uploadFile, resolveUploadUrl } from "../../api/uploads";
 
-// Botão + pré-visualização, para carregar uma imagem (ou vídeo,
-// consoante "accept") e guardar o URL devolvido pelo backend.
-// Usado tanto pelos cartões (Sobre Nós) como pela Galeria.
 export default function FileUploadField({ label, value, onChange, accept = "image/*" }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);

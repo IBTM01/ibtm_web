@@ -6,13 +6,6 @@ import KukuraMonitor from './KukuraMonitor';
 
 import './kukura-realtime.css';
 
-/*
-    KUKURA REALTIME — animação 3D do terminal holográfico, portada
-    do protótipo standalone (Google AI Studio) para dentro do
-    próprio sistema, para a secção "Actividade em Tempo Real" da
-    Página de Introdução (ver Intro.jsx). Só a animação, sem nenhum
-    controlo — decisão já tomada antes de aqui chegar.
-*/
 
 const INITIAL_AUDIT_EVENTS = [
   { id: 'evt-1', dotColor: 'emerald', actor: '(System) - Kukura Microfinanças', action: 'gerou', target: 'Relatório Mensal', relativeTime: 'há 18 min' },
@@ -116,7 +109,6 @@ export default function KukuraRealtime() {
       try {
         confetti({ particleCount: 40, spread: 70, origin: { y: 0.6 }, colors: ['#22d3ee', '#38bdf8', '#10b981', '#f59e0b'] });
       } catch {
-        // sem confetti, sem problema nenhum
       }
     } else if (type === 'view') {
       const clientNumber = Math.floor(Math.random() * 900) + 100;

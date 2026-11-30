@@ -1,5 +1,3 @@
-// Cartografia e Rede Nacional de Conectividade Total de Moçambique
-// 11 Províncias Oficiais e 159 Distritos 100% Interconectados
 
 export const svgViewBox = '0 0 720 960';
 

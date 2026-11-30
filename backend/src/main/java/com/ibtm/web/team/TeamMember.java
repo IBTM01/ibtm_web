@@ -13,13 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Um perfil da equipa — quantos a Administração quiser. Tal como
-    os cartões do "Sobre Nós", pode ter um ícone OU uma foto/imagem
-    (imageUrl tem prioridade sobre o ícone, se ambos vierem
-    preenchidos — decisão tomada no frontend, aqui guardam-se os
-    dois campos livremente).
-*/
 @Entity
 @Table(name = "team_member")
 @Getter

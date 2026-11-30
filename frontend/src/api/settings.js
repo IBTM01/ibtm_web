@@ -10,6 +10,5 @@ export function updateSiteSettings(settings) {
 
 export function trackVisit() {
   return api.post("/settings/track-visit").catch(() => {
-    // Nunca deve impedir a página de carregar — se falhar, esquece.
   });
 }

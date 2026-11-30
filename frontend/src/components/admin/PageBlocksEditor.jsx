@@ -217,7 +217,7 @@ function BlockForm({ block, onChange, onCancel, onSave, saving }) {
 export default function PageBlocksEditor() {
   const [blocks, setBlocks] = useState(null);
   const [status, setStatus] = useState("loading");
-  const [editing, setEditing] = useState(null); // null | block being created/edited
+  const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
   const dragIndex = useRef(null);
 
@@ -268,7 +268,6 @@ export default function PageBlocksEditor() {
         setEditing(null);
       })
       .catch(() => {
-        // Deixa o formulário aberto para tentar outra vez.
       })
       .finally(() => setSaving(false));
   };

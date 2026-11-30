@@ -4,9 +4,6 @@ import { initReactI18next } from "react-i18next";
 import pt from "./locales/pt.json";
 import en from "./locales/en.json";
 
-// Guarda a escolha de idioma no browser — assim, ao mudar de
-// página (ou recarregar), o site continua no idioma escolhido em
-// vez de voltar sempre a português.
 const STORAGE_KEY = "ibtm_language";
 const savedLanguage = localStorage.getItem(STORAGE_KEY);
 

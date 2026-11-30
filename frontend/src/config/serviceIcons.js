@@ -1,8 +1,5 @@
 import { Users, MonitorCog, Database, Headset, ShieldCheck, Workflow, Landmark, Network, CalendarCheck, Wrench } from "lucide-react";
 
-// Os ícones que já eram usados nos 10 serviços originais — mantidos
-// aqui como opções fixas, para poderes escolher o mesmo estilo em
-// qualquer serviço novo que adicionares.
 export const SERVICE_ICONS = [
   { value: "users", label: "Pessoas", Icon: Users },
   { value: "monitor-cog", label: "Aplicação", Icon: MonitorCog },

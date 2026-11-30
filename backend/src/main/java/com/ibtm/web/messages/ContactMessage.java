@@ -13,15 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Uma mensagem enviada através do formulário de contacto do site
-    (Contact.jsx). Cada envio cria uma linha nova — tal como a
-    Galeria, não é um "conteúdo" único a editar, é uma lista real.
-
-    "status" começa sempre em NOVA; a Administração passa para LIDA
-    ao abrir, ou ARQUIVADA quando já não precisa de aparecer na
-    lista principal.
-*/
 @Entity
 @Table(name = "contact_message")
 @Getter

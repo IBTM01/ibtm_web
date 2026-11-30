@@ -11,11 +11,8 @@ function blankItem(type) {
   return { tempKey: `new-${nextTempKey++}`, id: null, type, title: "", description: "", mediaUrl: "", position: 0 };
 }
 
-// Um cartão do item da galeria — cada um grava-se e apaga-se sozinho
-// (ao contrário do "Sobre Nós", que é sempre um único bloco). Faz
-// mais sentido assim aqui: cada foto/vídeo é o seu próprio registo.
 function GalleryItemCard({ item, isVideo, onChange, onSave, onDelete }) {
-  const [saveState, setSaveState] = useState("idle"); // idle | saving | saved | error
+  const [saveState, setSaveState] = useState("idle");
 
   const handleSave = () => {
     setSaveState("saving");

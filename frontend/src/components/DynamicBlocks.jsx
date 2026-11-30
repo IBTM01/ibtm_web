@@ -83,10 +83,6 @@ function DynamicBlock({ block }) {
   );
 }
 
-// Secções criadas pelo administrador (Definições -> Geral) — nenhuma
-// delas tem um componente próprio; este é que desenha qualquer uma,
-// consoante o "layout" e o "background" escolhidos. Se não houver
-// nenhuma, não desenha nada (sem espaço vazio no meio da página).
 export default function DynamicBlocks() {
   const [blocks, setBlocks] = useState([]);
 
@@ -94,7 +90,6 @@ export default function DynamicBlocks() {
     getPageBlocks()
       .then(setBlocks)
       .catch(() => {
-        // Backend indisponível — simplesmente não mostra secções extra.
       });
   }, []);
 

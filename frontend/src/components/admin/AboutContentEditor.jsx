@@ -8,9 +8,6 @@ import FileUploadField from "./FileUploadField";
 import TabbedListEditor from "./TabbedListEditor";
 import HistoryButton from "./HistoryButton";
 
-// Um parágrafo/cartão novo, em branco. O "tempKey" é só para o
-// React distinguir os itens na lista antes de irem para o backend
-// (que lhes dá o id a sério).
 let nextTempKey = 1;
 function blankParagraph() {
   return { tempKey: `new-p-${nextTempKey++}`, text: "" };
@@ -23,7 +20,7 @@ export default function AboutContentEditor({ activeTab }) {
   const [form, setForm] = useState(null);
   const [activeParagraph, setActiveParagraph] = useState(0);
   const [activeCard, setActiveCard] = useState(0);
-  const [status, setStatus] = useState("loading"); // loading | ready | saving | saved | error
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     getAboutContent()
@@ -42,7 +39,7 @@ export default function AboutContentEditor({ activeTab }) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
   };
 
-  // --- parágrafos ---
+  // parágrafos
 
   const handleParagraphChange = (tempKey, field, value) => {
     setForm((current) => ({
@@ -71,7 +68,7 @@ export default function AboutContentEditor({ activeTab }) {
     });
   };
 
-  // --- cartões ---
+  // cartões
 
   const handleCardChange = (tempKey, field, value) => {
     setForm((current) => ({
@@ -104,7 +101,6 @@ export default function AboutContentEditor({ activeTab }) {
     event.preventDefault();
     setStatus("saving");
 
-    // O backend não conhece "tempKey" — é só para as listas na tela.
     const payload = {
       ...form,
       paragraphs: form.paragraphs.map(({ tempKey, ...p }) => p),
@@ -124,9 +120,6 @@ export default function AboutContentEditor({ activeTab }) {
       .catch(() => setStatus("error"));
   };
 
-  // Depois de restaurar uma versão anterior (ver HistoryButton), o
-  // backend já devolve o conteúdo restaurado — só é preciso pôr no
-  // mesmo formato que o resto do formulário espera.
   const handleRestored = (data) => {
     setForm({
       ...data,

@@ -3,25 +3,7 @@ import { useEffect, useRef, useMemo } from "react";
 import { COLOR_THEMES } from "./presets";
 import "./wave-particles.css";
 
-/*
-    WAVE PARTICLES — extraído do projecto "Ondas de Partículas
-    Fluídas" (ficheiro original: ParticleCanvas.jsx), adaptado para
-    correr sozinho como fundo de secção, sem a barra de controlos
-    nem o painel de estatísticas da demonstração original (essas
-    partes ficaram para trás, só o motor de desenho é que veio).
 
-    Substitui o WaveCanvas (esse continua no projecto, para usar
-    noutro sítio se for preciso — nunca mais é usado aqui).
-
-    Uso: <WaveParticles /> — já vem com uma configuração e paleta
-    de cor (as próprias cores da marca IBTM: #35A3E7 / #052E5E)
-    prontas, sem precisar de nenhuma prop.
-*/
-
-// Configuração por omissão — mistura dos presets "Fita Harmónica"
-// (para o movimento, mais suave e "achatado", parecido a uma fita)
-// com a paleta de cor "user-cyan-blue" do projecto original, que já
-// usa exactamente as cores da IBTM.
 const DEFAULT_CONFIG = {
   speed: 0.4,
   amplitude: 75,
@@ -37,9 +19,6 @@ const DEFAULT_CONFIG = {
   themeId: "user-cyan-blue",
   isPaused: false,
   dispersion: 1.0,
-  // Quando a false, a "fita" organizada (o desenho da onda em si)
-  // não chega a desenhar-se — ficam só as partículas soltas
-  // (ambient) a flutuar, sem forma nenhuma.
   showWave: true,
 };
 

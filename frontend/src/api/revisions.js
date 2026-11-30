@@ -1,9 +1,5 @@
 import api from "./api";
 
-// Cada tipo de conteúdo vive num caminho diferente — o histórico é
-// genérico (GET /api/revisions?type=X), mas restaurar tem de ir ao
-// controller certo, porque só ele sabe reconstruir tudo bem
-// (cartões, parágrafos, membros, etc.).
 const RESTORE_PATHS = {
   about: "/about",
   values: "/values",

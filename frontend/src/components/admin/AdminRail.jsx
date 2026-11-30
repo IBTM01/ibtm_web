@@ -4,9 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import ibtmLogo from "../../assets/ibtm-logo.png";
 
-// A barra fina de ícones, à esquerda de tudo — só isto decide qual
-// secção está activa (a barra lateral branca, ao lado, mostra o
-// contexto dessa secção).
 const RAIL_ITEMS = [
   { key: "overview", icon: LayoutDashboard, label: "Visão Geral" },
   { key: "content", icon: FileText, label: "Conteúdo do Site" },

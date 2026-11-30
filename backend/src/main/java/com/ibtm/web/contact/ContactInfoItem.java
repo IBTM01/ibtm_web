@@ -32,8 +32,6 @@ public class ContactInfoItem {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String value;
 
-    // Opcional — só faz sentido para telefone/e-mail (ex:
-    // "tel:+258...", "mailto:..."). Em branco para o endereço.
     @Column
     private String href;
 

@@ -13,7 +13,7 @@ function formatDate(iso) {
 function ChangeOwnPassword() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | saving | saved | error
+  const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
   const handleSubmit = (event) => {
@@ -173,11 +173,6 @@ function ActiveSessions() {
   );
 }
 
-// A aba "Segurança" das Definições — trocar a própria palavra-passe
-// a qualquer momento (não só quando forçado), e ver/terminar
-// sessões activas de qualquer utilizador. Sem palavra-passes
-// visíveis nem histórico de tentativas por agora — fica para uma
-// fase mais avançada, se vier a ser preciso.
 export default function SecurityEditor() {
   return (
     <div className="ibtm-security-editor">

@@ -1,17 +1,12 @@
 import { useMemo, useState } from "react";
 import { Popover, ToggleButtonGroup, ToggleButton, Slider, TextField } from "@mui/material";
 
-// Converte #RRGGBB (+ opacidade 0-100) num hex de 8 dígitos
-// (#RRGGBBAA), que é o que guardamos como valor CSS.
 function toHex8(hex6, opacityPercent) {
   const alpha = Math.round((opacityPercent / 100) * 255);
   const alphaHex = alpha.toString(16).padStart(2, "0");
   return `${hex6}${alphaHex}`;
 }
 
-// Lê um hex de 8 dígitos (ou 6, sem transparência) e devolve
-// {hex6, opacityPercent} — usado para pré-preencher o selector a
-// partir do valor já guardado.
 function parseHex(value) {
   const match = /^#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/.exec(value || "");
   if (!match) return { hex6: "#052e5e", opacityPercent: 100 };
@@ -20,8 +15,6 @@ function parseHex(value) {
   return { hex6, opacityPercent };
 }
 
-// Tentativa simples de ler um "linear-gradient(ANGdeg, COR1, COR2)"
-// já guardado — se não conseguir, usa valores por omissão.
 function parseGradient(value) {
   const match = /^linear-gradient\((\d+)deg,\s*(#[0-9a-fA-F]{6,8}),\s*(#[0-9a-fA-F]{6,8})\)$/.exec(value || "");
   if (!match) return { angle: 135, from: "#052e5e", to: "#1f7fbf" };

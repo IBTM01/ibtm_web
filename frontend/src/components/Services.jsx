@@ -6,8 +6,6 @@ import useReveal, { revealClass } from "../hooks/useReveal";
 import { getServicesContent } from "../api/services";
 import { resolveServiceIcon } from "../config/serviceIcons";
 
-// Mesmo texto/lista que estavam directamente aqui antes — serve de
-// valor por omissão enquanto o backend não responde (ou se falhar).
 const DEFAULT_CONTENT = {
   eyebrow: "O que fazemos",
   title: "Nossos Serviços",
@@ -38,7 +36,6 @@ export default function Services() {
     getServicesContent()
       .then((data) => setContent(data))
       .catch(() => {
-        // Backend indisponível — fica com a lista por omissão.
       });
   }, []);
 

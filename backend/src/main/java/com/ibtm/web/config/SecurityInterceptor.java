@@ -8,36 +8,6 @@ import com.ibtm.web.users.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/*
-    Regra única para proteger a Administração, sem ter de repetir a
-    verificação em cada controller:
-
-    - "/api/auth/**" e "/api/users/**" ficam de fora — já tratam da
-      sua própria autenticação (o login tem de ficar público, e a
-      criação do primeiro utilizador tem uma excepção própria);
-      "/api/auth/sessions" é a única excepção — precisa mesmo de ser
-      ADMIN, tratado aqui em baixo.
-    - "/api/uploads" fica sempre público — é usado tanto pela
-      Administração como pelo formulário de Suporte, que é público.
-    - "/api/contact-messages" e "/api/support-requests": o envio
-      (POST) é público — é assim que o site recebe pedidos de
-      visitantes; tudo o resto (listar, mudar estado, apagar) exige
-      sessão, porque é a Administração a gerir esses pedidos.
-    - "/api/settings" e "/api/page-blocks" (Definições -> Geral e
-      Aparência): exigem ADMIN especificamente — um EDITOR não deve
-      mexer nisto. Excepção: "/api/settings/track-visit" é sempre
-      público — é chamado pela página principal do site a cada
-      visita, para contar visitas na Visão Geral.
-    - "/api/revisions" (histórico de versões): exige sessão (ADMIN
-      ou EDITOR) para tudo, incluindo GET — não é conteúdo público,
-      é só para a Administração consultar/restaurar.
-    - "/api/user-logs" (Definições -> Logs de Utilizador): exige
-      ADMIN especificamente, tudo, incluindo GET.
-    - Todos os outros "/api/**" (Sobre Nós, Galeria, Serviços,
-      Contactos, etc.): a LEITURA (GET) fica pública, porque é o que
-      o site mostra aos visitantes; criar/editar/apagar exige sessão
-      (ADMIN ou EDITOR, qualquer um dos dois).
-*/
 public class SecurityInterceptor implements HandlerInterceptor {
 
     private final AuthService authService;
@@ -51,12 +21,6 @@ public class SecurityInterceptor implements HandlerInterceptor {
         String path = request.getRequestURI();
         String method = request.getMethod();
 
-        // Pedidos "preflight" do CORS (OPTIONS) nunca trazem o
-        // cabeçalho Authorization — o browser manda-os antes do
-        // pedido real, só para confirmar que é permitido. Se caírem
-        // nas verificações de sessão/admin em baixo, levam sempre
-        // 401, e o browser bloqueia o pedido real por CORS antes de
-        // este sequer chegar ao backend. Têm de passar sempre.
         if ("OPTIONS".equals(method)) {
             return true;
         }

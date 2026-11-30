@@ -9,9 +9,6 @@ const FORMATS = [
   { value: "pdf", label: "PDF", Icon: FileType },
 ];
 
-// Botão "Exportar" com um menu de 4 formatos — usado tanto nas
-// Mensagens de Contacto como nos Pedidos de Suporte. "onExport"
-// recebe o formato escolhido e trata do pedido/download.
 export default function ExportMenu({ onExport }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [downloading, setDownloading] = useState(false);

@@ -29,7 +29,7 @@
   transform: scale(1.06);
 }
 
-/* ============ HERO ============ */
+/* HERO */
 
 .ibtm-dev-hero {
   position: relative;
@@ -161,7 +161,7 @@
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-/* ============ SECÇÕES GERAIS ============ */
+/* SECÇÕES GERAIS */
 
 .ibtm-dev-section {
   max-width: var(--shell);
@@ -217,10 +217,7 @@
   color: rgba(255, 255, 255, 0.62);
 }
 
-/* ============ O QUE FAZEMOS — acordeão de camadas
-   (mesmo padrão de interacção da secção "How it works" da
-   Interprefy: lista de camadas à esquerda, uma aberta de cada vez,
-   painel fixo à direita com o conteúdo da camada activa) ============ */
+/* ============ O QUE FAZEMOS — acordeão de camadas */
 
 .ibtm-wf-section {
   position: relative;
@@ -236,7 +233,7 @@
   align-items: start;
 }
 
-/* --- lista de camadas (esquerda) --- */
+/* lista de camadas (esquerda) */
 
 .ibtm-wf-list {
   display: flex;
@@ -325,15 +322,12 @@
   transform: rotate(180deg);
 }
 
-/* painel embutido em cada linha — só visível em mobile (ver media
-   query abaixo), animado com a técnica de grid-template-rows para
-   não precisar de medir altura em JS */
 
 .ibtm-wf-mobile-outer {
   display: none;
 }
 
-/* --- painel fixo (direita, desktop) --- */
+/* painel fixo (direita, desktop) */
 
 .ibtm-wf-desktop-panel {
   position: sticky;
@@ -418,8 +412,7 @@
   }
 }
 
-/* ============ PROCESSO — timeline (mesmo padrão do "Porquê
-   Escolher a IBTM?" do site principal, cores para fundo escuro) ============ */
+/* PROCESSO */
 
 .ibtm-dev-timeline-track {
   position: relative;
@@ -527,7 +520,7 @@
   }
 }
 
-/* ============ CTA FINAL ============ */
+/* CTA FINAL */
 
 .ibtm-dev-cta {
   position: relative;

@@ -16,19 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ibtm.web.export.ExportService;
 
-/*
-    GET /api/user-logs?date=2026-09-07&userId=3   -> lista os
-        registos desse dia (só desse dia — nunca uma mistura de
-        vários dias). "date" por omissão é hoje; "userId" é opcional
-        (sem ele, mostra todos os utilizadores misturados nesse dia).
-
-    GET /api/user-logs/export?date=...&userId=...&format=...
-        -> exporta a mesma lista, nos 4 formatos habituais.
-
-    Protegido por SecurityInterceptor como qualquer outro "/api/**"
-    sem regra própria — exige sessão para tudo (por não ser GET
-    "conteúdo público").
-*/
 @RestController
 @RequestMapping("/api/user-logs")
 public class UserLogController {

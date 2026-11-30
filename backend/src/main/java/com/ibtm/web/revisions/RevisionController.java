@@ -8,15 +8,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/*
-    GET /api/revisions?type=about  -> lista o histórico dessa secção
-    (id + data, sem o conteúdo completo — isso só é lido no
-    momento de restaurar, dentro do controller de cada secção,
-    porque só ele sabe reconstruir tudo correctamente, incluindo
-    listas de cartões/parágrafos/etc.)
-
-    "type" aceita: about, values, services, team, contact, settings.
-*/
 @RestController
 @RequestMapping("/api/revisions")
 public class RevisionController {

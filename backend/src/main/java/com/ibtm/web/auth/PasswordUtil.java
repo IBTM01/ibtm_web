@@ -5,14 +5,6 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/*
-    Encriptação simples da palavra-passe — SHA-256 com "sal"
-    (salt) próprio por utilizador, sem precisar de trazer o Spring
-    Security só para isto (que bloquearia todos os endpoints
-    públicos do site por omissão, exigindo reconfigurar tudo).
-
-    Formato guardado na base de dados: "sal:hash", ambos em Base64.
-*/
 public final class PasswordUtil {
 
     private static final SecureRandom RANDOM = new SecureRandom();

@@ -11,9 +11,6 @@ function blankItem() {
   return { tempKey: `new-${nextTempKey++}`, label: "", icon: SERVICE_ICONS[0].value };
 }
 
-// Sem abas de topo aqui (só há uma "página" de conteúdo, não duas
-// como o Sobre Nós) — os campos gerais e a lista de serviços
-// aparecem todos juntos.
 export default function ServicesContentEditor() {
   const [form, setForm] = useState(null);
   const [status, setStatus] = useState("loading");

@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 
-// Número que conta de 0 até "to", pára um bocado no valor final, e
-// recomeça — em loop, sempre. Usado no "10+" da tira de valores.
-// Respeita "prefers-reduced-motion" (mostra logo o valor final,
-// sem animar, para quem tem essa preferência activada).
 export default function CountUp({ to = 10, suffix = "", duration = 1600, hold = 2200 }) {
   const [value, setValue] = useState(0);
 

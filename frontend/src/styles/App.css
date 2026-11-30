@@ -1,9 +1,4 @@
-/* =========================================================
-   IBTM — FOLHA DE ESTILOS ÚNICA DO SITE
-   Tudo vive aqui, num ficheiro só — nunca um CSS por página ou por
-   componente. As classes específicas da página principal levam o
-   prefixo "ibtm-" só para não colidir com nada que venha a seguir.
-========================================================= */
+/* IBTM — FOLHA DE ESTILOS ÚNICA DO SITE */
 
 * {
   box-sizing: border-box;
@@ -14,9 +9,7 @@ body {
   font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-/* ---------------------------------------------------------
-   WAVE CANVAS — fundo animado de partículas usado no hero
---------------------------------------------------------- */
+/* WAVE CANVAS */
 
 .wave-particle-canvas {
   position: absolute;
@@ -90,10 +83,6 @@ html:has(.ibtm-page) {
   list-style: none;
 }
 
-/* Nota: sem regra global "svg { width/height: 100% }" — cada ícone
-   já vem com o seu tamanho definido (prop "size" do lucide-react,
-   ou o próprio MUI); uma regra global rebentava com o ícone interno
-   do <Select> do MUI (esticava-o para ocupar o campo inteiro). */
 
 @media (prefers-reduced-motion: reduce) {
   .ibtm-page,
@@ -104,7 +93,7 @@ html:has(.ibtm-page) {
   }
 }
 
-/* --- scroll reveal --- */
+/* scroll reveal */
 
 .ibtm-reveal {
   opacity: 0;
@@ -117,7 +106,7 @@ html:has(.ibtm-page) {
   transform: translateY(0);
 }
 
-/* --- nav --- */
+/* nav */
 
 .ibtm-nav {
   position: fixed;
@@ -148,9 +137,6 @@ html:has(.ibtm-page) {
   border-radius: 8px;
 }
 
-/* Logótipo único do projecto (assets/ibtm-logo.png) — nunca criar
-   variações/recortes deste ficheiro; o tamanho ajusta-se só aqui,
-   por CSS. */
 .ibtm-nav-logo {
   height: 50px;
   width: auto;
@@ -195,7 +181,7 @@ html:has(.ibtm-page) {
   transform: scaleX(1);
 }
 
-/* --- "Projectos" — menu suspenso no cabeçalho --- */
+/* "Projectos" — menu suspenso no cabeçalho */
 
 .ibtm-nav-dropdown {
   position: relative;
@@ -284,9 +270,6 @@ html:has(.ibtm-page) {
   color: var(--blue);
 }
 
-/* versão do menu suspenso dentro do painel de telemóvel — mais
-   simples, sempre aberta por baixo do botão "Projectos" em vez de
-   flutuar, já que no telemóvel não há espaço para um painel a mais */
 
 .ibtm-nav-drawer-dropdown-trigger {
   display: flex;
@@ -453,7 +436,7 @@ html:has(.ibtm-page) {
   color: var(--sky);
 }
 
-/* --- selector de idioma (visual por agora, sem i18n ligado) --- */
+/* selector de idioma (visual por agora, sem i18n ligado) */
 
 .ibtm-lang-switch {
   display: flex;
@@ -488,7 +471,7 @@ html:has(.ibtm-page) {
   color: var(--navy-deep, #031f42);
 }
 
-/* --- hero --- */
+/* hero */
 
 .ibtm-hero {
   position: relative;
@@ -615,7 +598,7 @@ html:has(.ibtm-page) {
   border-color: var(--blue);
 }
 
-/* --- tira de valores --- */
+/* tira de valores */
 
 .ibtm-value-strip {
   background: var(--navy-deep);
@@ -673,7 +656,7 @@ html:has(.ibtm-page) {
   }
 }
 
-/* --- cabeçalhos de secção (partilhado pelas próximas secções) --- */
+/* cabeçalhos de secção (partilhado pelas próximas secções) */
 
 .ibtm-section-eyebrow {
   margin: 0 0 12px;
@@ -693,7 +676,7 @@ html:has(.ibtm-page) {
   letter-spacing: -0.01em;
 }
 
-/* --- sobre a IBTM (Quem Somos + Visão Geral) --- */
+/* sobre a IBTM (Quem Somos + Visão Geral) */
 
 .ibtm-about {
   padding: 88px 28px;
@@ -841,7 +824,7 @@ html:has(.ibtm-page) {
   color: var(--slate);
 }
 
-/* --- valores, visão e missão --- */
+/* valores, visão e missão */
 
 .ibtm-values {
   position: relative;
@@ -939,7 +922,6 @@ html:has(.ibtm-page) {
   }
 }
 
-/* visão / missão — duas colunas lado a lado */
 
 .ibtm-values-body {
   position: relative;
@@ -984,7 +966,7 @@ html:has(.ibtm-page) {
   }
 }
 
-/* --- objectivos --- */
+/* objectivos */
 
 .ibtm-objectives {
   padding: 88px 28px;
@@ -1042,7 +1024,7 @@ html:has(.ibtm-page) {
   color: var(--slate);
 }
 
-/* --- porquê escolher / soluções sob medida / casos de sucesso (timeline com scroll) --- */
+/* porquê escolher / soluções sob medida / casos de sucesso (timeline com scroll) */
 
 .ibtm-wct {
   background: #ffffff;
@@ -1195,7 +1177,7 @@ html:has(.ibtm-page) {
   }
 }
 
-/* --- serviços (cartões com ícone, 2x2, paginados) --- */
+/* serviços (cartões com ícone, 2x2, paginados) */
 
 .ibtm-services {
   padding: 96px 28px;
@@ -1326,7 +1308,7 @@ html:has(.ibtm-page) {
   }
 }
 
-/* --- nossa equipa (cartões numerados, ligados por uma linha) --- */
+/* nossa equipa (cartões numerados, ligados por uma linha) */
 
 .ibtm-team {
   padding: 96px 28px;
@@ -1364,10 +1346,6 @@ html:has(.ibtm-page) {
   gap: 26px;
 }
 
-/* loop de entrada: os 4 cartões aparecem um a um, seguram 3s todos
-   visíveis, desaparecem em conjunto e o ciclo recomeça — em pausa
-   sempre que o cursor estiver sobre a fila de cartões. Duração
-   total do ciclo: 4.95s (≈1.95s a aparecer + 3s em espera). */
 
 @keyframes ibtm-team-pop-1 {
   0% {
@@ -1493,7 +1471,6 @@ html:has(.ibtm-page) {
   box-shadow: 0 18px 34px rgba(5, 46, 94, 0.12);
 }
 
-/* pequena "aba" a apontar para o número, por baixo do cartão */
 .ibtm-team-card::after {
   content: "";
   position: absolute;
@@ -1568,7 +1545,6 @@ html:has(.ibtm-page) {
   color: var(--slate);
 }
 
-/* número + linha de ligação (cada coluna desenha o seu troço; unidos, formam uma linha só) */
 
 .ibtm-team-node-wrap {
   position: relative;
@@ -1653,7 +1629,7 @@ html:has(.ibtm-page) {
   }
 }
 
-/* --- contactos --- */
+/* contactos */
 
 .ibtm-contact {
   position: relative;
@@ -1703,7 +1679,6 @@ html:has(.ibtm-page) {
   z-index: 0;
 }
 
-/* cartões — puxados por cima do hero, com uma leve sobreposição */
 
 .ibtm-contact-cards {
   position: relative;
@@ -1890,7 +1865,7 @@ a.ibtm-contact-info-value:hover {
   }
 }
 
-/* --- galeria (fotos + vídeos) --- */
+/* galeria (fotos + vídeos) */
 
 .ibtm-gallery {
   padding: 96px 28px;
@@ -1931,7 +1906,7 @@ a.ibtm-contact-info-value:hover {
   color: #ffffff;
 }
 
-/* --- carrossel 3D (efeito enviado pelo utilizador) --- */
+/* carrossel 3D (efeito enviado pelo utilizador) */
 
 .ibtm-carousel-wrap {
   max-width: 900px;
@@ -1967,8 +1942,6 @@ a.ibtm-contact-info-value:hover {
   transition: 0.5s;
 }
 
-/* posição 0 — por trás, escondida (serve só de fundo enquanto o
-   carrossel roda) */
 .ibtm-carousel-item.ibtm-carousel-pos0,
 .ibtm-carousel-item.ibtm-carousel-pos1 {
   top: 0;
@@ -1980,23 +1953,16 @@ a.ibtm-contact-info-value:hover {
   z-index: 1;
 }
 
-/* o item que entra na posição escondida (pos0) nunca deve ser visto
-   a percorrer o ecrã — sem isto, ao clicar em "<" o item que vem de
-   "rest" (invisível, ao fundo) salta/pisca ao atravessar a tela até
-   ao tamanho total. Aqui ele aparece instantâneo, já escondido. */
 .ibtm-carousel-item.ibtm-carousel-pos0 {
   transition: none;
 }
 
-/* ao passar o cursor sobre a imagem principal (pos1), ela sobe acima
-   dos cartões de preview, ficando todos eles por trás */
 .ibtm-carousel-item.ibtm-carousel-pos1:hover {
   z-index: 20;
   transform: scale(1.03);
   cursor: pointer;
 }
 
-/* posição 1 — a imagem grande, com o texto por cima */
 .ibtm-carousel-item.ibtm-carousel-pos2 {
   left: 50%;
   z-index: 2;
@@ -2017,9 +1983,6 @@ a.ibtm-contact-info-value:hover {
   opacity: 0;
 }
 
-/* ao passar o cursor sobre um dos cartões de preview (pos2/pos3/pos4),
-   esse cartão sobe para a frente por completo, ficando os outros
-   dois para trás */
 .ibtm-carousel-item.ibtm-carousel-pos2:hover,
 .ibtm-carousel-item.ibtm-carousel-pos3:hover,
 .ibtm-carousel-item.ibtm-carousel-pos4:hover {
@@ -2092,7 +2055,7 @@ a.ibtm-contact-info-value:hover {
   }
 }
 
-/* --- rodapé --- */
+/* rodapé */
 
 .ibtm-footer {
   position: relative;
@@ -2198,12 +2161,7 @@ a.ibtm-contact-info-value:hover {
   }
 }
 
-/* =========================================================
-   ADMINISTRAÇÃO — layout (Admin.jsx)
-   Paleta própria, monocromática (cinzas/preto/branco) — diferente
-   de propósito da paleta azul do site público, para a Administração
-   parecer uma ferramenta de trabalho, não uma página de marketing.
-========================================================= */
+/* ADMINISTRAÇÃO — layout (Admin.jsx) */
 
 .ibtm-admin {
   --adm-bg: #000000;
@@ -2240,7 +2198,7 @@ a.ibtm-contact-info-value:hover {
   font-family: inherit;
 }
 
-/* --- barra de ícones (mais à esquerda) --- */
+/* barra de ícones (mais à esquerda) */
 
 .ibtm-admin-rail {
   flex: none;
@@ -2337,7 +2295,7 @@ a.ibtm-contact-info-value:hover {
   color: #ffffff;
 }
 
-/* --- barra lateral branca (contexto da secção) --- */
+/* barra lateral branca (contexto da secção) */
 
 .ibtm-admin-sidebar {
   flex: none;
@@ -2535,7 +2493,7 @@ a.ibtm-contact-info-value:hover {
   color: var(--adm-slate);
 }
 
-/* --- coluna principal --- */
+/* coluna principal */
 
 .ibtm-admin-main {
   flex: 1;
@@ -2549,8 +2507,6 @@ a.ibtm-contact-info-value:hover {
   border-radius: 12px;
 }
 
-/* Título + abas de topo — nunca fazem scroll, sejam elas de que
-   página de conteúdo forem (Sobre Nós, e as que vierem a seguir). */
 .ibtm-admin-main-sticky {
   flex: none;
   padding: 32px 36px 0;
@@ -2560,7 +2516,6 @@ a.ibtm-contact-info-value:hover {
   margin-bottom: 22px;
 }
 
-/* Só esta zona é que desliza. */
 .ibtm-admin-main-scroll {
   flex: 1;
   min-height: 0;
@@ -2640,7 +2595,7 @@ a.ibtm-contact-info-value:hover {
   opacity: 0.6;
 }
 
-/* --- painel vazio (placeholder, antes de ligarmos dados a sério) --- */
+/* painel vazio (placeholder, antes de ligarmos dados a sério) */
 
 .ibtm-admin-empty {
   display: flex;
@@ -2687,7 +2642,7 @@ a.ibtm-contact-info-value:hover {
   }
 }
 
-/* --- formulário de edição de conteúdo (Admin > Conteúdo do Site) --- */
+/* formulário de edição de conteúdo (Admin > Conteúdo do Site) */
 
 .ibtm-admin-form {
   display: flex;
@@ -2734,7 +2689,7 @@ a.ibtm-contact-info-value:hover {
   }
 }
 
-/* --- editor de cartões dinâmicos (Admin > Conteúdo > Sobre Nós > Visão Geral) --- */
+/* editor de cartões dinâmicos (Admin > Conteúdo > Sobre Nós > Visão Geral) */
 
 .ibtm-admin-cards-editor {
   border: 1px solid #e4e4e7;
@@ -2822,7 +2777,7 @@ a.ibtm-contact-info-value:hover {
   gap: 8px;
 }
 
-/* --- upload de ficheiro (imagens de cartões, fotos/vídeos da galeria) --- */
+/* upload de ficheiro (imagens de cartões, fotos/vídeos da galeria) */
 
 .ibtm-admin-upload {
   display: flex;
@@ -2942,7 +2897,7 @@ a.ibtm-contact-info-value:hover {
   padding-bottom: 10px;
 }
 
-/* --- editor da galeria (Admin > Conteúdo > Galeria) --- */
+/* editor da galeria (Admin > Conteúdo > Galeria) */
 
 .ibtm-gallery-editor-grid {
   display: grid;
@@ -2973,7 +2928,7 @@ a.ibtm-contact-info-value:hover {
   color: #a1a1aa;
 }
 
-/* --- lista simples de palavras (Admin > Conteúdo > Valores) --- */
+/* lista simples de palavras (Admin > Conteúdo > Valores) */
 
 .ibtm-admin-word-list {
   display: grid;
@@ -3007,7 +2962,7 @@ a.ibtm-contact-info-value:hover {
   background: #fef2f2;
 }
 
-/* --- lista de serviços (Admin > Conteúdo > Serviços) --- */
+/* lista de serviços (Admin > Conteúdo > Serviços) */
 
 .ibtm-admin-service-list {
   display: flex;
@@ -3042,7 +2997,7 @@ a.ibtm-contact-info-value:hover {
   color: var(--slate);
   font-size: 14px;
 }
-/* --- caixa de mensagens (Admin > Mensagens de Contacto) --- */
+/* caixa de mensagens (Admin > Mensagens de Contacto) */
 
 .ibtm-messages-list {
   display: flex;
@@ -3162,7 +3117,7 @@ a.ibtm-contact-info-value:hover {
   background: #fef2f2;
 }
 
-/* --- linha de definição (Admin > Definições > Aparência) --- */
+/* linha de definição (Admin > Definições > Aparência) */
 
 .ibtm-admin-setting-row {
   display: flex;
@@ -3190,7 +3145,7 @@ a.ibtm-contact-info-value:hover {
   color: #71717a;
 }
 
-/* --- construtor de secções (Admin > Definições > Geral) --- */
+/* construtor de secções (Admin > Definições > Geral) */
 
 .ibtm-block-form-wrapper {
   margin-top: 16px;
@@ -3334,7 +3289,7 @@ a.ibtm-contact-info-value:hover {
   color: #a1a1aa;
 }
 
-/* --- secções personalizadas (DynamicBlocks.jsx) --- */
+/* secções personalizadas (DynamicBlocks.jsx) */
 
 .ibtm-dynblock {
   padding: 88px 28px;
@@ -3435,7 +3390,7 @@ a.ibtm-contact-info-value:hover {
   color: var(--slate);
 }
 
-/* --- selector de cor/gradiente (Admin > Definições > Geral > nova secção) --- */
+/* selector de cor/gradiente (Admin > Definições > Geral > nova secção) */
 
 .ibtm-color-field {
   display: flex;
@@ -3521,7 +3476,7 @@ a.ibtm-contact-info-value:hover {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-/* --- lista de informações de contacto (Admin > Conteúdo > Contactos) --- */
+/* lista de informações de contacto (Admin > Conteúdo > Contactos) */
 
 .ibtm-contact-item-list {
   display: flex;
@@ -3578,7 +3533,7 @@ a.ibtm-contact-info-value:hover {
   background: #fef2f2;
 }
 
-/* --- ecrã de carregamento antes de saber se há sessão --- */
+/* ecrã de carregamento antes de saber se há sessão */
 
 .ibtm-admin-loading {
   display: flex;
@@ -3587,7 +3542,7 @@ a.ibtm-contact-info-value:hover {
   height: 100vh;
 }
 
-/* --- login / trocar palavra-passe --- */
+/* login / trocar palavra-passe */
 
 .ibtm-login {
   position: relative;
@@ -3620,7 +3575,7 @@ a.ibtm-contact-info-value:hover {
   box-shadow: 0 30px 60px rgba(5, 46, 94, 0.16);
 }
 
-/* --- painel esquerdo — logótipo, nome, introdução, sobre o fundo de partículas --- */
+/* painel esquerdo — logótipo, nome, introdução, sobre o fundo de partículas */
 
 .ibtm-login-brand {
   position: relative;
@@ -3684,7 +3639,7 @@ a.ibtm-contact-info-value:hover {
   text-align: center;
 }
 
-/* --- painel direito — o formulário em si --- */
+/* painel direito — o formulário em si */
 
 .ibtm-login-form-panel {
   flex: 1;
@@ -3800,7 +3755,7 @@ a.ibtm-contact-info-value:hover {
   text-align: left;
 }
 
-/* --- edição inline de utilizador (Admin > Definições > Utilizadores) --- */
+/* edição inline de utilizador (Admin > Definições > Utilizadores) */
 
 .ibtm-user-row-editing {
   align-items: flex-start;
@@ -3822,7 +3777,7 @@ a.ibtm-contact-info-value:hover {
   font-weight: 600;
 }
 
-/* --- acesso à Administração, no cabeçalho do site público --- */
+/* acesso à Administração, no cabeçalho do site público */
 
 .ibtm-nav-login {
   display: flex;
@@ -3863,7 +3818,7 @@ a.ibtm-contact-info-value:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* --- página pública de Pedidos de Suporte (/suporte) --- */
+/* página pública de Pedidos de Suporte (/suporte) */
 
 .ibtm-support-card {
   margin: 0 auto;
@@ -3949,7 +3904,7 @@ a.ibtm-contact-info-value:hover {
   color: #1f7fbf;
 }
 
-/* --- Definições > Segurança --- */
+/* Definições > Segurança */
 
 .ibtm-security-editor {
   display: flex;
@@ -4016,7 +3971,7 @@ a.ibtm-contact-info-value:hover {
   color: #71717a;
 }
 
-/* --- resumo de conteúdo (Visão Geral) --- */
+/* resumo de conteúdo (Visão Geral) */
 
 .ibtm-admin-content-summary {
   margin-top: 24px;
@@ -4122,7 +4077,7 @@ a.ibtm-contact-info-value:hover {
   color: #3f3f46;
 }
 
-/* --- Definições > Logs de Utilizador --- */
+/* Definições > Logs de Utilizador */
 
 .ibtm-user-logs-filters {
   display: flex;

@@ -1,10 +1,6 @@
 import { TextField, Button } from "@mui/material";
 import { Plus, Trash2 } from "lucide-react";
 
-// Divide uma lista em filas — usado tanto pelas abas dos parágrafos
-// (4 por fila) como pelas abas dos cartões/membros da equipa (3 por
-// fila). Sempre que a lista crescer além do tamanho da fila, começa
-// uma fila nova por baixo, sozinho.
 export function chunk(list, size) {
   const rows = [];
   for (let i = 0; i < list.length; i += size) {
@@ -13,11 +9,6 @@ export function chunk(list, size) {
   return rows;
 }
 
-// Uma lista de abas genérica — usada para "Aba 1, Aba 2..."
-// (parágrafos do Sobre Nós), "Cartão 1, Cartão 2..." (cartões do
-// Sobre Nós) e "Membro 1, Membro 2..." (Nossa Equipa). Cada item só
-// precisa do campo de texto principal; "renderExtraFields" acrescenta
-// o que for preciso a mais (ícone, imagem, título...).
 export default function TabbedListEditor({ label, itemLabel, items, perRow, active, onSelectActive, onChange, onRemove, onAdd, renderExtraFields }) {
   return (
     <div className="ibtm-admin-cards-editor">

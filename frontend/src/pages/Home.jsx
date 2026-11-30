@@ -17,18 +17,6 @@ import { useTranslation } from "react-i18next";
 import { getSiteSettings, trackVisit } from "../api/settings";
 import heroBackground from "../assets/tea-cup.jpg";
 
-/*
-    PÁGINA PRINCIPAL DO SITE — IBTM (Infobanking Tecnologia
-    Moçambique). Estrutura e animações portadas do Intro.jsx do
-    Microcrédito — só o conteúdo é que é novo, extraído do site
-    institucional antigo (WordPress) e condensado para não ficar
-    repetitivo.
-
-    - Cabeçalho, rodapé e cada secção grande vivem no seu próprio
-      componente (components/) — Home.jsx só os encadeia por ordem.
-    - Sem tradução por agora (i18next fica para o fim do projecto,
-      combinado) — todo o texto está directo, em português.
-*/
 export default function Home() {
   const { t } = useTranslation();
   const [heroRef] = useReveal();
@@ -38,14 +26,9 @@ export default function Home() {
     getSiteSettings()
       .then((data) => setShowWave(data.heroShowWave))
       .catch(() => {
-        // Backend indisponível — fica desligada, tal como estava
-        // antes desta definição existir.
       });
   }, []);
 
-  // Uma vez por carregamento da página — soma 1 à contagem de
-  // visitas que aparece na Visão Geral da Administração. Não
-  // bloqueia nada nem mostra erro se falhar.
   useEffect(() => {
     trackVisit();
   }, []);
@@ -54,7 +37,7 @@ export default function Home() {
     <div className="ibtm-page" id="home">
       <Header />
 
-      {/* ============ HERO ============ */}
+      {/* HERO */}
       <section className="ibtm-hero" ref={heroRef} style={{ backgroundImage: `url(${heroBackground})` }}>
         <div className="ibtm-hero-overlay" aria-hidden="true" />
 
@@ -78,7 +61,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ TIRA DE VALORES ============ */}
+      {/* TIRA DE VALORES */}
       <section className="ibtm-value-strip">
         <div className="ibtm-value-strip-inner">
           <div className="ibtm-value-item">
@@ -112,10 +95,6 @@ export default function Home() {
 
       <Team />
 
-      {/* Secções personalizadas, criadas pela Administração
-          (Definições -> Geral) — entram sempre aqui, depois da
-          Equipa e antes dos Contactos; se não houver nenhuma, este
-          componente não desenha nada. */}
       <DynamicBlocks />
 
       <Gallery />

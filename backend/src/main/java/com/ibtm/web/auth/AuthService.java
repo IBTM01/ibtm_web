@@ -8,15 +8,6 @@ import org.springframework.stereotype.Service;
 import com.ibtm.web.users.User;
 import com.ibtm.web.users.UserRepository;
 
-/*
-    Ponto único para validar sessões — usado pelo AuthController
-    (login/logout/trocar palavra-passe) e por qualquer outro
-    controller que precise de exigir sessão (ex: UserController, o
-    de gerir os utilizadores).
-
-    Nada de expirar sessões por agora (fica para mais tarde, junto
-    com "lembrar-me"/"sair de todos os dispositivos" — combinado).
-*/
 @Service
 public class AuthService {
 
@@ -40,9 +31,6 @@ public class AuthService {
         sessionRepository.deleteByToken(token);
     }
 
-    // Devolve o utilizador da sessão, ou null se o token não for
-    // válido (em falta, expirado, etc.) — quem chama decide o que
-    // fazer (normalmente devolver 401).
     public User resolveUser(String authorizationHeader) {
         String token = extractToken(authorizationHeader);
         if (token == null) return null;

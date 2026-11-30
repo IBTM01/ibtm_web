@@ -1,9 +1,4 @@
-/* =========================================================
-   WELCOME — página de boas-vindas
-   Ficheiro auto-contido (variáveis próprias, prefixo
-   "ibtm-welcome-") para poder viver isolado da restante folha de
-   estilos do site.
-========================================================= */
+/* WELCOME — página de boas-vindas */
 
 .ibtm-welcome {
   --w-bg: #052e5e;
@@ -63,8 +58,6 @@
   letter-spacing: 0.01em;
 }
 
-/* Logo — fica fora do fluxo do texto, "encostado" ao canto
-   superior esquerdo do ecrã, como se fosse um cabeçalho. */
 .ibtm-welcome-logo-badge {
   position: absolute;
   top: 40px;
@@ -130,7 +123,6 @@
   transform: translateY(-1px);
 }
 
-/* Nota / agradecimento --------------------------------- */
 
 .ibtm-welcome-note {
   position: relative;
@@ -231,9 +223,6 @@
   object-fit: cover;
 }
 
-/* ---------------------------------------------------------
-   TIRA "Tecnologia · Inovação · Banca" — em baixo, centrada
---------------------------------------------------------- */
 
 .ibtm-welcome-tags {
   position: absolute;
@@ -341,24 +330,14 @@
   }
 }
 
-/* ---------------------------------------------------------
-   ANIMAÇÕES DE ENTRADA
-   Uma única vez, ao carregar a página (sem loop). Tudo dentro do
-   "prefers-reduced-motion: no-preference" para que quem pediu menos
-   animações ao sistema veja o conteúdo já pronto, sem efeitos.
---------------------------------------------------------- */
+/* ANIMAÇÕES DE ENTRADA */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Logo, no canto superior esquerdo — um simples desvanecer, mal a
-     página carrega, antes de tudo o resto começar a entrar. */
   .ibtm-welcome-logo-badge {
     opacity: 0;
     animation: ibtm-fade-in 0.6s ease 0.05s 1 forwards;
   }
 
-  /* "Welcome" entra letra a letra, cada uma a subir e a
-     desvanecer, com um pequeno atraso entre elas (definido no JSX,
-     por letter). Uma única vez, sem loop. */
   .ibtm-welcome-title-letter {
     opacity: 0;
     transform: translateY(28px);
@@ -372,8 +351,6 @@
     }
   }
 
-  /* Botão "Explore" — entra deslizando a partir da esquerda, assim
-     que o título acaba de ser escrito. */
   .ibtm-welcome-btn {
     opacity: 0;
     transform: translateX(-56px);
@@ -387,8 +364,6 @@
     }
   }
 
-  /* Cartão de nota, logo abaixo do botão — entra de baixo para
-     cima, um pouco depois do botão. */
   .ibtm-welcome-note {
     opacity: 0;
     transform: translateY(40px);
@@ -402,8 +377,6 @@
     }
   }
 
-  /* Coluna do vídeo/foto — entra de cima para baixo, em paralelo
-     com o texto (não precisa de esperar pela escrita do título). */
   .ibtm-welcome-media {
     opacity: 0;
     transform: translateY(-64px);
@@ -417,8 +390,6 @@
     }
   }
 
-  /* Tira "Tecnologia · Inovação · Banca" — última a entrar, um
-     simples desvanecer subtil, fechando a sequência. */
   .ibtm-welcome-tags {
     opacity: 0;
     animation: ibtm-fade-in 0.6s ease 1.9s 1 forwards;
@@ -431,13 +402,7 @@
   }
 }
 
-/* ---------------------------------------------------------
-   TRANSIÇÃO DE SAÍDA — clique em "Explore"
-   Em vez de saltar logo para "/home", um wipe circular nasce no
-   próprio botão e cresce até cobrir o ecrã; o conteúdo desvanece
-   por trás. Só depois do wipe cobrir tudo é que a navegação
-   acontece (ver WIPE_DURATION_MS em Welcome.jsx).
---------------------------------------------------------- */
+/* TRANSIÇÃO DE SAÍDA — clique em "Explore" */
 
 .ibtm-welcome-wipe {
   position: fixed;
@@ -475,8 +440,6 @@
   }
 }
 
-/* O resto do conteúdo desvanece e encolhe ligeiramente, para o
-   wipe não parecer sobreposto a um ecrã "congelado". */
 .ibtm-welcome.is-leaving .ibtm-welcome-inner,
 .ibtm-welcome.is-leaving .ibtm-welcome-tags {
   animation: ibtm-content-out 380ms ease forwards;

@@ -4,11 +4,6 @@ import { CircularProgress } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
 import ChangePasswordGate from "../pages/ChangePasswordGate";
 
-// Envolve a página /admin — três estados possíveis:
-//   loading         -> ainda a verificar se o token guardado é válido
-//   unauthenticated -> manda para /login
-//   authenticated   -> mostra a Administração, a não ser que a
-//                       pessoa ainda tenha de trocar a palavra-passe
 export default function RequireAuth({ children }) {
   const { user, status } = useAuth();
 

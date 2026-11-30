@@ -20,30 +20,6 @@ import com.ibtm.web.users.UserRepository;
 import com.ibtm.web.users.UserSummary;
 import com.ibtm.web.logs.UserLogService;
 
-/*
-    Entrar/sair da Administração:
-      POST   /api/auth/login            -> {loginCode, password} ->
-                                            {token, user}
-      GET    /api/auth/me               -> devolve o utilizador da
-                                            sessão actual (o frontend
-                                            usa isto ao abrir a app,
-                                            para saber se o token
-                                            guardado ainda é válido)
-      POST   /api/auth/change-password  -> {newPassword} -> troca a
-                                            palavra-passe e desliga
-                                            "mustChangePassword"
-      POST   /api/auth/logout           -> apaga a sessão actual
-      GET    /api/auth/sessions          -> lista todas as sessões
-                                            activas (Definições ->
-                                            Segurança)
-      DELETE /api/auth/sessions/{id}     -> termina uma sessão
-                                            específica (obrigar
-                                            alguém a voltar a entrar)
-
-    Sem limite de tentativas nem bloqueio automático por agora —
-    fica para uma fase de segurança mais avançada, se vier a ser
-    precisa.
-*/
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {

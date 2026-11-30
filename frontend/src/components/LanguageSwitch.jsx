@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-// Selector de idioma — liga a sério ao i18next (index.js trata de
-// guardar a escolha, para persistir entre páginas/recarregamentos).
 export default function LanguageSwitch({ className }) {
   const { i18n } = useTranslation();
   const language = i18n.language;

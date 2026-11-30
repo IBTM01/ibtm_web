@@ -5,8 +5,6 @@ import { getTeamContent } from "../api/team";
 import { resolveUploadUrl } from "../api/uploads";
 import { resolveAboutCardIcon } from "../config/aboutCardIcons";
 
-// Mesmo texto/lista que estavam directamente aqui antes — serve de
-// valor por omissão enquanto o backend não responde (ou se falhar).
 const DEFAULT_CONTENT = {
   eyebrow: "Nossa equipa, seu sucesso!",
   title: "Equipa da IBTM",
@@ -51,7 +49,6 @@ export default function Team() {
     getTeamContent()
       .then((data) => setContent(data))
       .catch(() => {
-        // Backend indisponível — fica com a lista por omissão.
       });
   }, []);
 

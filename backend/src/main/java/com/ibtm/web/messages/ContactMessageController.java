@@ -25,26 +25,6 @@ import jakarta.validation.Valid;
 import com.ibtm.web.export.ExportService;
 import com.ibtm.web.notifications.EmailService;
 
-/*
-    Endpoints das mensagens de contacto:
-      POST   /api/contact-messages              -> o formulário do
-                                                     site (público)
-                                                     usa este, sem
-                                                     autenticação
-      GET    /api/contact-messages               -> a Administração
-                                                     lista tudo
-      PATCH  /api/contact-messages/{id}/status    -> marcar como
-                                                     Lida/Arquivada/Nova
-      DELETE /api/contact-messages/{id}           -> apagar
-
-    "status" e "createdAt" são sempre definidos pelo servidor no
-    POST — o que vier do cliente nesses dois campos é ignorado, para
-    ninguém conseguir criar uma mensagem já "Lida" ou com data falsa.
-
-    Ao criar, avisa a equipa por e-mail e confirma ao remetente —
-    ver EmailService (nunca impede a mensagem de ser guardada, mesmo
-    que o envio falhe).
-*/
 @RestController
 @RequestMapping("/api/contact-messages")
 public class ContactMessageController {
@@ -103,9 +83,6 @@ public class ContactMessageController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
-    // Exporta a lista toda (não só a página/filtro que a
-    // Administração está a ver de momento) — "formato" aceita
-    // "csv", "excel", "word" ou "pdf".
     @GetMapping("/export")
     public ResponseEntity<byte[]> export(@RequestParam(defaultValue = "csv") String format) {
         List<String> headers = List.of("Nome", "E-mail", "Assunto", "Tipo", "Mensagem", "Estado", "Data");

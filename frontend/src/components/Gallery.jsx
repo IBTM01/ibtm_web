@@ -6,12 +6,6 @@ import useReveal, { revealClass } from "../hooks/useReveal";
 import { getGalleryItems } from "../api/gallery";
 import { resolveUploadUrl } from "../api/uploads";
 
-/*
-    Carrossel 3D — a ordem que já tínhamos, agora a ler os itens do
-    backend (getGalleryItems) em vez de listas fixas no código.
-    Fotos usam imagem de fundo; vídeos usam mesmo um <video>, que só
-    se reproduz enquanto estiver na posição em destaque (pos1).
-*/
 function GalleryCarousel({ items, isVideo }) {
   const { t } = useTranslation();
   const [order, setOrder] = useState(() => items.map((_, index) => index));
@@ -24,8 +18,6 @@ function GalleryCarousel({ items, isVideo }) {
   const next = () => setOrder((current) => [...current.slice(1), current[0]]);
   const prev = () => setOrder((current) => [current[current.length - 1], ...current.slice(0, -1)]);
 
-  // Auto-animação: avança sozinho a cada 4s, e pausa enquanto o
-  // cursor estiver em cima do carrossel (para dar tempo de ver/ler).
   useEffect(() => {
     if (isPaused || items.length < 2) return undefined;
 
@@ -84,8 +76,6 @@ function GalleryCarousel({ items, isVideo }) {
         </div>
       </div>
 
-      {/* botões fora da caixa das imagens — assim o hover das imagens
-          nunca os cobre */}
       <div className="ibtm-carousel-buttons">
         <button type="button" className="ibtm-carousel-btn" onClick={prev} aria-label={t("gallery.prevAria")}>
           <ChevronLeft size={17} />
@@ -109,8 +99,6 @@ export default function Gallery() {
     getGalleryItems()
       .then((data) => setItems(data))
       .catch(() => {
-        // Backend indisponível — a galeria fica vazia (com a
-        // mensagem de "ainda sem fotos/vídeos"), sem rebentar.
       });
   }, []);
 

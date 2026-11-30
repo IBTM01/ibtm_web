@@ -15,19 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
-/*
-    Endpoints da Galeria — ao contrário do "Sobre Nós", aqui cada
-    foto/vídeo é a sua própria linha, por isso é um CRUD a sério:
-      GET    /api/gallery      -> lista tudo (fotos e vídeos juntos,
-                                   ordenados por tipo e posição —
-                                   o frontend é que separa por
-                                   separador)
-      POST   /api/gallery      -> cria um item novo
-      PUT    /api/gallery/{id} -> actualiza um item existente
-      DELETE /api/gallery/{id} -> remove um item
-
-    Sem autenticação por agora, tal como o resto da Administração.
-*/
 @RestController
 @RequestMapping("/api/gallery")
 public class GalleryItemController {

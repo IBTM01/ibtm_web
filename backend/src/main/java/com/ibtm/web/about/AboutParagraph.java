@@ -13,12 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-/*
-    Um bloco de texto da secção "Quem Somos" — quantos a
-    Administração quiser, nenhum limite fixo (antes eram só
-    "paragraph1"/"paragraph2", campos fixos). "position" guarda a
-    ordem em que aparecem no site.
-*/
 @Entity
 @Table(name = "about_paragraph")
 @Getter

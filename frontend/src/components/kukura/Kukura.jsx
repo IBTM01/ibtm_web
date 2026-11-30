@@ -574,15 +574,6 @@ export default function Kukura() {
         </div>
       </section>
 
-      {/* ============ ACTIVIDADE EM TEMPO REAL ============ */}
-      <section className="intro-realtime">
-        <div ref={realtimeRef} className={revealClass("intro-realtime-inner", realtimeVisible)}>
-          <p className="intro-section-eyebrow intro-section-eyebrow-light">{t("kukura.realtime.eyebrow")}</p>
-          <h2 className="intro-section-title intro-section-title-light">{t("kukura.realtime.title")}</h2>
-
-        </div>
-      </section>
-
       {/* ============ HISTÓRICO / EQUIPA ============ */}
       <section className="intro-history">
         <div ref={historyRef} className={revealClass("intro-history-inner", historyVisible)}>

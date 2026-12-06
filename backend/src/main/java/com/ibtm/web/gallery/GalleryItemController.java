@@ -45,6 +45,8 @@ public class GalleryItemController {
                 .map(existing -> {
                     existing.setTitle(incoming.getTitle());
                     existing.setDescription(incoming.getDescription());
+                    existing.setTitleEn(incoming.getTitleEn());
+                    existing.setDescriptionEn(incoming.getDescriptionEn());
                     existing.setMediaUrl(incoming.getMediaUrl());
                     existing.setType(incoming.getType());
                     if (incoming.getPosition() != null) {

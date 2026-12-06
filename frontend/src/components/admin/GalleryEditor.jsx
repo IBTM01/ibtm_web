@@ -4,11 +4,13 @@ import { TextField, Button, CircularProgress } from "@mui/material";
 
 import { getGalleryItems, createGalleryItem, updateGalleryItem, deleteGalleryItem } from "../../api/gallery";
 import FileUploadField from "./FileUploadField";
+import EnTextField from "./EnTextField";
+import { isExternalEmbed } from "../../utils/video";
 
 let nextTempKey = 1;
 
 function blankItem(type) {
-  return { tempKey: `new-${nextTempKey++}`, id: null, type, title: "", description: "", mediaUrl: "", position: 0 };
+  return { tempKey: `new-${nextTempKey++}`, id: null, type, title: "", description: "", titleEn: "", descriptionEn: "", mediaUrl: "", position: 0 };
 }
 
 function GalleryItemCard({ item, isVideo, onChange, onSave, onDelete }) {
@@ -26,11 +28,29 @@ function GalleryItemCard({ item, isVideo, onChange, onSave, onDelete }) {
 
   return (
     <div className="ibtm-gallery-item-card">
-      <FileUploadField
-        value={item.mediaUrl}
-        onChange={(url) => onChange(item.tempKey, "mediaUrl", url)}
-        accept={isVideo ? "video/*" : "image/*"}
-      />
+      {isVideo && isExternalEmbed(item.mediaUrl) ? (
+        <div className="ibtm-admin-upload">
+          <div className="ibtm-admin-upload-empty">Vídeo ligado por link (YouTube/Vimeo)</div>
+        </div>
+      ) : (
+        <FileUploadField
+          value={item.mediaUrl}
+          onChange={(url) => onChange(item.tempKey, "mediaUrl", url)}
+          accept={isVideo ? "video/*" : "image/*"}
+        />
+      )}
+
+      {isVideo && (
+        <TextField
+          label="…ou cola um link de vídeo (YouTube, Vimeo ou .mp4)"
+          value={item.mediaUrl && item.mediaUrl.startsWith("http") ? item.mediaUrl : ""}
+          onChange={(event) => onChange(item.tempKey, "mediaUrl", event.target.value.trim())}
+          placeholder="https://www.youtube.com/watch?v=…"
+          helperText="Recomendado: os vídeos carregados ficam no disco do servidor gratuito e podem desaparecer num reinício."
+          fullWidth
+          size="small"
+        />
+      )}
 
       <TextField
         label="Título"
@@ -38,6 +58,11 @@ function GalleryItemCard({ item, isVideo, onChange, onSave, onDelete }) {
         onChange={(event) => onChange(item.tempKey, "title", event.target.value)}
         fullWidth
         size="small"
+      />
+      <EnTextField
+        label="Título"
+        value={item.titleEn || ""}
+        onChange={(event) => onChange(item.tempKey, "titleEn", event.target.value)}
       />
       <TextField
         label="Descrição"
@@ -47,6 +72,13 @@ function GalleryItemCard({ item, isVideo, onChange, onSave, onDelete }) {
         minRows={2}
         fullWidth
         size="small"
+      />
+      <EnTextField
+        label="Descrição"
+        value={item.descriptionEn || ""}
+        onChange={(event) => onChange(item.tempKey, "descriptionEn", event.target.value)}
+        multiline
+        minRows={2}
       />
 
       <div className="ibtm-gallery-item-actions">
@@ -129,7 +161,7 @@ export default function GalleryEditor({ activeTab }) {
   };
 
   const handleSave = (item) => {
-    const payload = { title: item.title, description: item.description, mediaUrl: item.mediaUrl, type: item.type, position: item.position };
+    const payload = { title: item.title, description: item.description, titleEn: item.titleEn, descriptionEn: item.descriptionEn, mediaUrl: item.mediaUrl, type: item.type, position: item.position };
 
     const request = item.id ? updateGalleryItem(item.id, payload) : createGalleryItem(payload);
 

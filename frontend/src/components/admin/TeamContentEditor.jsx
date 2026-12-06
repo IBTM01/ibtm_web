@@ -7,6 +7,7 @@ import { ABOUT_CARD_ICONS } from "../../config/aboutCardIcons";
 import FileUploadField from "./FileUploadField";
 import TabbedListEditor from "./TabbedListEditor";
 import HistoryButton from "./HistoryButton";
+import EnTextField from "./EnTextField";
 
 let nextTempKey = 1;
 function blankMember() {
@@ -118,6 +119,8 @@ export default function TeamContentEditor() {
           fullWidth
           size="small"
         />
+        <EnTextField name="eyebrowEn" label="Etiqueta (eyebrow)" value={form.eyebrowEn || ""} onChange={handleFieldChange} />
+        <EnTextField name="titleEn" label="Título" value={form.titleEn || ""} onChange={handleFieldChange} />
         <TextField
           name="intro"
           label="Texto de introdução"
@@ -127,6 +130,15 @@ export default function TeamContentEditor() {
           minRows={3}
           fullWidth
           size="small"
+          className="ibtm-admin-form-field-wide"
+        />
+        <EnTextField
+          name="introEn"
+          label="Texto de introdução"
+          value={form.introEn || ""}
+          onChange={handleFieldChange}
+          multiline
+          minRows={3}
           className="ibtm-admin-form-field-wide"
         />
 
@@ -183,6 +195,12 @@ export default function TeamContentEditor() {
                   onChange={(event) => handleMemberChange(member.tempKey, "title", event.target.value)}
                   fullWidth
                   size="small"
+                />
+
+                <EnTextField
+                  label="Título/Função"
+                  value={member.titleEn || ""}
+                  onChange={(event) => handleMemberChange(member.tempKey, "titleEn", event.target.value)}
                 />
               </>
             )}

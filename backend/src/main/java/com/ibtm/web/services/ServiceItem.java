@@ -36,4 +36,8 @@ public class ServiceItem {
     @JoinColumn(name = "services_content_id")
     @JsonIgnore
     private ServicesContent servicesContent;
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String labelEn;
 }

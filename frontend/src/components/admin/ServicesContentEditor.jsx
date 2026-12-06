@@ -5,6 +5,7 @@ import { TextField, Button, CircularProgress, MenuItem } from "@mui/material";
 import { getServicesContent, updateServicesContent } from "../../api/services";
 import { SERVICE_ICONS } from "../../config/serviceIcons";
 import HistoryButton from "./HistoryButton";
+import EnTextField from "./EnTextField";
 
 let nextTempKey = 1;
 function blankItem() {
@@ -103,6 +104,8 @@ export default function ServicesContentEditor() {
           fullWidth
           size="small"
         />
+        <EnTextField name="eyebrowEn" label="Etiqueta (eyebrow)" value={form.eyebrowEn || ""} onChange={handleFieldChange} />
+        <EnTextField name="titleEn" label="Título" value={form.titleEn || ""} onChange={handleFieldChange} />
       </div>
 
       <div className="ibtm-admin-cards-editor">
@@ -151,6 +154,12 @@ export default function ServicesContentEditor() {
                 size="small"
                 fullWidth
                 placeholder="Nome do serviço"
+              />
+
+              <EnTextField
+                label="Serviço"
+                value={item.labelEn || ""}
+                onChange={(event) => handleItemChange(item.tempKey, "labelEn", event.target.value)}
               />
 
               <button type="button" className="ibtm-admin-word-remove" onClick={() => removeItem(item.tempKey)} aria-label="Remover">

@@ -42,4 +42,11 @@ public class AboutCard {
     @JoinColumn(name = "about_content_id")
     @JsonIgnore
     private AboutContent aboutContent;
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String titleEn;
+
+    @Column(columnDefinition = "TEXT")
+    private String textEn;
 }

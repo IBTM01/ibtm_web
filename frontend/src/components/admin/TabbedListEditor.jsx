@@ -1,6 +1,8 @@
 import { TextField, Button } from "@mui/material";
 import { Plus, Trash2 } from "lucide-react";
 
+import EnTextField from "./EnTextField";
+
 export function chunk(list, size) {
   const rows = [];
   for (let i = 0; i < list.length; i += size) {
@@ -60,6 +62,14 @@ export default function TabbedListEditor({ label, itemLabel, items, perRow, acti
                 minRows={3}
                 fullWidth
                 size="small"
+              />
+
+              <EnTextField
+                label="Texto"
+                value={items[active].textEn || ""}
+                onChange={(event) => onChange(items[active].tempKey, "textEn", event.target.value)}
+                multiline
+                minRows={3}
               />
 
               <button type="button" className="ibtm-admin-card-panel-remove" onClick={() => onRemove(items[active].tempKey)}>

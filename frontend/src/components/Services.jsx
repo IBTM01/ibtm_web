@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import useReveal, { revealClass } from "../hooks/useReveal";
 import { getServicesContent } from "../api/services";
+import { useLocalized } from "../i18n/localized";
 import { resolveServiceIcon } from "../config/serviceIcons";
 
 const DEFAULT_CONTENT = {
@@ -27,6 +28,7 @@ const PAGE_SIZE = 4;
 
 export default function Services() {
   const { t } = useTranslation();
+  const L = useLocalized();
   const [headRef, headVisible] = useReveal();
   const [gridRef, gridVisible] = useReveal();
   const [content, setContent] = useState(DEFAULT_CONTENT);
@@ -50,8 +52,8 @@ export default function Services() {
     <section className="ibtm-services" id="servicos">
       <div className="ibtm-services-hero">
         <div ref={headRef} className={revealClass("ibtm-services-head", headVisible)}>
-          <p className="ibtm-section-eyebrow">{content.eyebrow}</p>
-          <h2 className="ibtm-section-title">{content.title}</h2>
+          <p className="ibtm-section-eyebrow">{L(content, "eyebrow")}</p>
+          <h2 className="ibtm-section-title">{L(content, "title")}</h2>
         </div>
 
         <div ref={gridRef} className={revealClass("ibtm-services-carousel", gridVisible)}>
@@ -72,7 +74,7 @@ export default function Services() {
                   <span className="ibtm-service-icon">
                     <Icon size={18} />
                   </span>
-                  <p>{service.label}</p>
+                  <p>{L(service, "label")}</p>
                 </div>
               );
             })}

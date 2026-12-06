@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Save, CheckCircle2, AlertCircle, Plus, Trash2 } from "lucide-react";
 import { TextField, Button, CircularProgress, MenuItem } from "@mui/material";
 
 import { getContactContent, updateContactContent } from "../../api/contactContent";
 import { CONTACT_ICONS } from "../../config/contactIcons";
 import HistoryButton from "./HistoryButton";
+import EnTextField from "./EnTextField";
 
 let nextTempKey = 1;
 function blankItem() {
@@ -89,6 +90,8 @@ export default function ContactContentEditor() {
       <div className="ibtm-admin-form-grid">
         <TextField name="heroEyebrow" label="Etiqueta (eyebrow)" value={form.heroEyebrow} onChange={handleFieldChange} fullWidth size="small" />
         <TextField name="heroTitle" label="Título" value={form.heroTitle} onChange={handleFieldChange} fullWidth size="small" />
+        <EnTextField name="heroEyebrowEn" label="Etiqueta (eyebrow)" value={form.heroEyebrowEn || ""} onChange={handleFieldChange} />
+        <EnTextField name="heroTitleEn" label="Título" value={form.heroTitleEn || ""} onChange={handleFieldChange} />
         <TextField
           name="heroSubtitle"
           label="Subtítulo"
@@ -100,8 +103,19 @@ export default function ContactContentEditor() {
           size="small"
           className="ibtm-admin-form-field-wide"
         />
+        <EnTextField
+          name="heroSubtitleEn"
+          label="Subtítulo"
+          value={form.heroSubtitleEn || ""}
+          onChange={handleFieldChange}
+          multiline
+          minRows={2}
+          className="ibtm-admin-form-field-wide"
+        />
         <TextField name="infoCardTitle" label="Título do cartão de contactos" value={form.infoCardTitle} onChange={handleFieldChange} fullWidth size="small" />
         <TextField name="formCardTitle" label="Título do cartão do formulário" value={form.formCardTitle} onChange={handleFieldChange} fullWidth size="small" />
+        <EnTextField name="infoCardTitleEn" label="Título do cartão de contactos" value={form.infoCardTitleEn || ""} onChange={handleFieldChange} />
+        <EnTextField name="formCardTitleEn" label="Título do cartão do formulário" value={form.formCardTitleEn || ""} onChange={handleFieldChange} />
       </div>
 
       <div className="ibtm-admin-cards-editor">
@@ -123,7 +137,8 @@ export default function ContactContentEditor() {
 
         <div className="ibtm-contact-item-list">
           {form.items.map((item) => (
-            <div className="ibtm-contact-item-row" key={item.tempKey}>
+            <Fragment key={item.tempKey}>
+            <div className="ibtm-contact-item-row">
               <TextField
                 select
                 label="Ícone"
@@ -160,6 +175,12 @@ export default function ContactContentEditor() {
                 <Trash2 size={14} />
               </button>
             </div>
+
+            <div className="ibtm-contact-item-row">
+              <EnTextField label="Rótulo" value={item.labelEn || ""} onChange={(e) => handleItemChange(item.tempKey, "labelEn", e.target.value)} sx={{ minWidth: 220 }} />
+              <EnTextField label="Valor" value={item.valueEn || ""} onChange={(e) => handleItemChange(item.tempKey, "valueEn", e.target.value)} />
+            </div>
+            </Fragment>
           ))}
         </div>
       </div>

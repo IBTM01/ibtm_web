@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import useReveal, { revealClass } from "../hooks/useReveal";
 import { getTeamContent } from "../api/team";
+import { useLocalized } from "../i18n/localized";
 import { resolveUploadUrl } from "../api/uploads";
 import { resolveAboutCardIcon } from "../config/aboutCardIcons";
 
@@ -41,6 +42,7 @@ const DEFAULT_CONTENT = {
 };
 
 export default function Team() {
+  const L = useLocalized();
   const [headRef, headVisible] = useReveal();
   const [trackRef, trackVisible] = useReveal();
   const [content, setContent] = useState(DEFAULT_CONTENT);
@@ -55,9 +57,9 @@ export default function Team() {
   return (
     <section className="ibtm-team" id="equipa">
       <div ref={headRef} className={revealClass("ibtm-team-head", headVisible)}>
-        <p className="ibtm-section-eyebrow">{content.eyebrow}</p>
-        <h2 className="ibtm-section-title">{content.title}</h2>
-        <p className="ibtm-team-intro">{content.intro}</p>
+        <p className="ibtm-section-eyebrow">{L(content, "eyebrow")}</p>
+        <h2 className="ibtm-section-title">{L(content, "title")}</h2>
+        <p className="ibtm-team-intro">{L(content, "intro")}</p>
       </div>
 
       <div ref={trackRef} className={revealClass("ibtm-team-track", trackVisible)}>
@@ -78,8 +80,8 @@ export default function Team() {
                   )}
                 </div>
                 <div className="ibtm-team-card-body">
-                  <h4>{member.title}</h4>
-                  <p>{member.text}</p>
+                  <h4>{L(member, "title")}</h4>
+                  <p>{L(member, "text")}</p>
                 </div>
               </div>
 

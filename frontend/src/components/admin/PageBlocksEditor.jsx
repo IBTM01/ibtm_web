@@ -19,6 +19,7 @@ import { getPageBlocks, createPageBlock, updatePageBlock, deletePageBlock, reord
 import { ABOUT_CARD_ICONS } from "../../config/aboutCardIcons";
 import FileUploadField from "./FileUploadField";
 import TabbedListEditor from "./TabbedListEditor";
+import EnTextField from "./EnTextField";
 import ColorPickerField from "./ColorPickerField";
 
 const LAYOUT_OPTIONS = [
@@ -107,6 +108,8 @@ function BlockForm({ block, onChange, onCancel, onSave, saving }) {
       <div className="ibtm-admin-form-grid">
         <TextField label="Etiqueta (eyebrow)" value={block.eyebrow} onChange={(e) => set("eyebrow", e.target.value)} fullWidth size="small" />
         <TextField label="Título" value={block.title} onChange={(e) => set("title", e.target.value)} fullWidth size="small" />
+        <EnTextField label="Etiqueta (eyebrow)" value={block.eyebrowEn || ""} onChange={(e) => set("eyebrowEn", e.target.value)} />
+        <EnTextField label="Título" value={block.titleEn || ""} onChange={(e) => set("titleEn", e.target.value)} />
         <TextField
           label="Texto"
           value={block.text}
@@ -115,6 +118,14 @@ function BlockForm({ block, onChange, onCancel, onSave, saving }) {
           minRows={3}
           fullWidth
           size="small"
+          className="ibtm-admin-form-field-wide"
+        />
+        <EnTextField
+          label="Texto"
+          value={block.textEn || ""}
+          onChange={(e) => set("textEn", e.target.value)}
+          multiline
+          minRows={3}
           className="ibtm-admin-form-field-wide"
         />
       </div>
@@ -188,6 +199,7 @@ function BlockForm({ block, onChange, onCancel, onSave, saving }) {
                 </div>
 
                 <TextField label="Título" value={card.title} onChange={(e) => handleCardChange(card.tempKey, "title", e.target.value)} fullWidth size="small" />
+                <EnTextField label="Título" value={card.titleEn || ""} onChange={(e) => handleCardChange(card.tempKey, "titleEn", e.target.value)} />
               </>
             )}
           />

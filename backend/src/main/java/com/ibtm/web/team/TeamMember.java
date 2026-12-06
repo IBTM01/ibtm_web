@@ -42,4 +42,11 @@ public class TeamMember {
     @JoinColumn(name = "team_content_id")
     @JsonIgnore
     private TeamContent teamContent;
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String titleEn;
+
+    @Column(columnDefinition = "TEXT")
+    private String textEn;
 }

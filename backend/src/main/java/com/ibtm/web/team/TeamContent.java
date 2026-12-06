@@ -34,4 +34,14 @@ public class TeamContent {
     @OneToMany(mappedBy = "teamContent", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position ASC")
     private List<TeamMember> members = new ArrayList<>();
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String eyebrowEn;
+
+    @Column
+    private String titleEn;
+
+    @Column(columnDefinition = "TEXT")
+    private String introEn;
 }

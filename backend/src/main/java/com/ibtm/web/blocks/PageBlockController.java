@@ -51,6 +51,9 @@ public class PageBlockController {
                     existing.setEyebrow(incoming.getEyebrow());
                     existing.setTitle(incoming.getTitle());
                     existing.setText(incoming.getText());
+                    existing.setEyebrowEn(incoming.getEyebrowEn());
+                    existing.setTitleEn(incoming.getTitleEn());
+                    existing.setTextEn(incoming.getTextEn());
                     existing.setMediaType(incoming.getMediaType());
                     existing.setMediaUrl(incoming.getMediaUrl());
 

@@ -7,6 +7,7 @@ import useReveal, { revealClass } from "../hooks/useReveal";
 import contactPhoto from "../assets/contacto-atendimento.png";
 import { sendContactMessage } from "../api/contactMessages";
 import { getContactContent } from "../api/contactContent";
+import { useLocalized } from "../i18n/localized";
 import { resolveContactIcon } from "../config/contactIcons";
 
 
@@ -30,6 +31,7 @@ const INITIAL_FORM = { nome: "", email: "", assunto: "", tipo: "", mensagem: "" 
 
 export default function Contact() {
   const { t } = useTranslation();
+  const L = useLocalized();
   const MESSAGE_TYPES = MESSAGE_TYPE_KEYS.map((value) => ({ value, label: t(`contact.messageTypes.${value}`) }));
   const [heroRef, heroVisible] = useReveal();
   const [cardsRef, cardsVisible] = useReveal();
@@ -79,9 +81,9 @@ export default function Contact() {
       {/* HERO */}
       <div ref={heroRef} className={revealClass("ibtm-contact-hero", heroVisible)}>
         <div className="ibtm-contact-hero-text">
-          <p className="ibtm-section-eyebrow ibtm-contact-eyebrow">{content.heroEyebrow}</p>
-          <h2 className="ibtm-hero-title ibtm-contact-hero-title">{content.heroTitle}</h2>
-          <p className="ibtm-hero-sub">{content.heroSubtitle}</p>
+          <p className="ibtm-section-eyebrow ibtm-contact-eyebrow">{L(content, "heroEyebrow")}</p>
+          <h2 className="ibtm-hero-title ibtm-contact-hero-title">{L(content, "heroTitle")}</h2>
+          <p className="ibtm-hero-sub">{L(content, "heroSubtitle")}</p>
         </div>
 
         <div className="ibtm-contact-hero-photo">
@@ -93,7 +95,7 @@ export default function Contact() {
       {/* CARTÕES */}
       <div ref={cardsRef} className={revealClass("ibtm-contact-cards", cardsVisible)}>
         <div className="ibtm-contact-info-card">
-          <h3>{content.infoCardTitle}</h3>
+          <h3>{L(content, "infoCardTitle")}</h3>
 
           <ul className="ibtm-contact-info-list">
             {content.items.map((item, index) => {
@@ -104,13 +106,13 @@ export default function Contact() {
                     <Icon size={17} />
                   </span>
                   <div>
-                    <span className="ibtm-contact-info-label">{item.label}</span>
+                    <span className="ibtm-contact-info-label">{L(item, "label")}</span>
                     {item.href ? (
                       <a href={item.href} className="ibtm-contact-info-value">
-                        {item.value}
+                        {L(item, "value")}
                       </a>
                     ) : (
-                      <span className="ibtm-contact-info-value">{item.value}</span>
+                      <span className="ibtm-contact-info-value">{L(item, "value")}</span>
                     )}
                   </div>
                 </li>
@@ -127,7 +129,7 @@ export default function Contact() {
         </div>
 
         <div className="ibtm-contact-form-card">
-          <h3>{content.formCardTitle}</h3>
+          <h3>{L(content, "formCardTitle")}</h3>
 
           {sent && (
             <p className="ibtm-contact-form-success">

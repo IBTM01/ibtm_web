@@ -51,6 +51,9 @@ public class TeamContentController {
         existing.setEyebrow(incoming.getEyebrow());
         existing.setTitle(incoming.getTitle());
         existing.setIntro(incoming.getIntro());
+        existing.setEyebrowEn(incoming.getEyebrowEn());
+        existing.setTitleEn(incoming.getTitleEn());
+        existing.setIntroEn(incoming.getIntroEn());
 
         existing.getMembers().clear();
         int position = 0;

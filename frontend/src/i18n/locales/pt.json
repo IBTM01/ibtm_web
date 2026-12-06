@@ -523,7 +523,8 @@
     "prevAria": "Anterior",
     "nextAria": "Seguinte",
     "emptyPhotos": "Ainda sem fotos — a Administração pode carregar a primeira em \"Conteúdo do Site → Galeria\".",
-    "emptyVideos": "Ainda sem vídeos — a Administração pode carregar o primeiro em \"Conteúdo do Site → Galeria\"."
+    "emptyVideos": "Ainda sem vídeos — a Administração pode carregar o primeiro em \"Conteúdo do Site → Galeria\".",
+    "videoError": "Não foi possível reproduzir este vídeo."
   },
   "kukuraRealtime": {
     "cards": {
@@ -546,5 +547,9 @@
         "badge": "Concluído"
       }
     }
+  },
+  "values": {
+    "vision": "Visão",
+    "mission": "Missão"
   }
 }

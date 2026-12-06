@@ -523,7 +523,8 @@
     "prevAria": "Previous",
     "nextAria": "Next",
     "emptyPhotos": "No photos yet — the Admin can upload the first one under \"Site Content → Gallery\".",
-    "emptyVideos": "No videos yet — the Admin can upload the first one under \"Site Content → Gallery\"."
+    "emptyVideos": "No videos yet — the Admin can upload the first one under \"Site Content → Gallery\".",
+    "videoError": "This video could not be played."
   },
   "kukuraRealtime": {
     "cards": {
@@ -546,5 +547,9 @@
         "badge": "Completed"
       }
     }
+  },
+  "values": {
+    "vision": "Vision",
+    "mission": "Mission"
   }
 }

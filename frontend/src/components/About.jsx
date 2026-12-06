@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import useReveal, { revealClass } from "../hooks/useReveal";
 import { getAboutContent } from "../api/about";
+import { useLocalized } from "../i18n/localized";
 import { resolveUploadUrl } from "../api/uploads";
 import { resolveAboutCardIcon } from "../config/aboutCardIcons";
 import { ServiceCard } from "./cards/ServiceCard";
@@ -57,6 +58,7 @@ const DEFAULT_CONTENT = {
 };
 
 export default function About() {
+  const L = useLocalized();
   const [headRef, headVisible] = useReveal();
   const [overviewRef, overviewVisible] = useReveal();
   const [content, setContent] = useState(DEFAULT_CONTENT);
@@ -78,19 +80,19 @@ export default function About() {
   return (
     <section className="ibtm-about" id="sobre">
       <div ref={headRef} className={revealClass("ibtm-about-head", headVisible)}>
-        <p className="ibtm-section-eyebrow">{content.eyebrow}</p>
-        <h2 className="ibtm-section-title">{content.title}</h2>
+        <p className="ibtm-section-eyebrow">{L(content, "eyebrow")}</p>
+        <h2 className="ibtm-section-title">{L(content, "title")}</h2>
 
         {content.paragraphs.map((paragraph) => (
           <p key={paragraph.id} className="ibtm-about-text">
-            {paragraph.text}
+            {L(paragraph, "text")}
           </p>
         ))}
       </div>
 
       <div className="ibtm-about-overview">
-        <p className="ibtm-about-overview-eyebrow">{content.overviewEyebrow}</p>
-        <h3 className="ibtm-about-overview-title">{content.overviewTitle}</h3>
+        <p className="ibtm-about-overview-eyebrow">{L(content, "overviewEyebrow")}</p>
+        <h3 className="ibtm-about-overview-title">{L(content, "overviewTitle")}</h3>
       </div>
 
       <div ref={overviewRef} className={revealClass("cards-wrapper", overviewVisible)}>
@@ -100,7 +102,7 @@ export default function About() {
             return (
               <ServiceCard
                 key={item.id}
-                card={{ id: item.id, title: item.title, description: item.text }}
+                card={{ id: item.id, title: L(item, "title"), description: L(item, "text") }}
                 Icon={Icon}
                 imageUrl={item.imageUrl ? resolveUploadUrl(item.imageUrl) : null}
                 isActive={selectedId === item.id}

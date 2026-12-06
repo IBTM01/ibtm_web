@@ -33,4 +33,8 @@ public class ValueWord {
     @JoinColumn(name = "values_content_id")
     @JsonIgnore
     private ValuesContent valuesContent;
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String wordEn;
 }

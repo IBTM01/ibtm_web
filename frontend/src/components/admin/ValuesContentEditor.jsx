@@ -4,6 +4,7 @@ import { TextField, Button, CircularProgress } from "@mui/material";
 
 import { getValuesContent, updateValuesContent } from "../../api/values";
 import HistoryButton from "./HistoryButton";
+import EnTextField from "./EnTextField";
 
 let nextTempKey = 1;
 function blankWord() {
@@ -27,10 +28,10 @@ export default function ValuesContentEditor({ activeTab }) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
   };
 
-  const handleWordChange = (tempKey, value) => {
+  const handleWordChange = (tempKey, value, field = "word") => {
     setForm((current) => ({
       ...current,
-      words: current.words.map((w) => (w.tempKey === tempKey ? { ...w, word: value } : w)),
+      words: current.words.map((w) => (w.tempKey === tempKey ? { ...w, [field]: value } : w)),
     }));
   };
 
@@ -98,6 +99,15 @@ export default function ValuesContentEditor({ activeTab }) {
             size="small"
             className="ibtm-admin-form-field-wide"
           />
+          <EnTextField
+            name="visionTextEn"
+            label="Visão"
+            value={form.visionTextEn || ""}
+            onChange={handleFieldChange}
+            multiline
+            minRows={3}
+            className="ibtm-admin-form-field-wide"
+          />
           <TextField
             name="missionText"
             label="Missão"
@@ -107,6 +117,15 @@ export default function ValuesContentEditor({ activeTab }) {
             minRows={3}
             fullWidth
             size="small"
+            className="ibtm-admin-form-field-wide"
+          />
+          <EnTextField
+            name="missionTextEn"
+            label="Missão"
+            value={form.missionTextEn || ""}
+            onChange={handleFieldChange}
+            multiline
+            minRows={3}
             className="ibtm-admin-form-field-wide"
           />
         </div>
@@ -138,6 +157,11 @@ export default function ValuesContentEditor({ activeTab }) {
                   onChange={(event) => handleWordChange(word.tempKey, event.target.value)}
                   size="small"
                   fullWidth
+                />
+                <EnTextField
+                  label="Palavra"
+                  value={word.wordEn || ""}
+                  onChange={(event) => handleWordChange(word.tempKey, event.target.value, "wordEn")}
                 />
                 <button type="button" className="ibtm-admin-word-remove" onClick={() => removeWord(word.tempKey)} aria-label="Remover">
                   <Trash2 size={14} />

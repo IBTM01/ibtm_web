@@ -45,4 +45,17 @@ public class AboutContent {
     @OneToMany(mappedBy = "aboutContent", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position ASC")
     private List<AboutCard> cards = new ArrayList<>();
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String eyebrowEn;
+
+    @Column
+    private String titleEn;
+
+    @Column
+    private String overviewEyebrowEn;
+
+    @Column
+    private String overviewTitleEn;
 }

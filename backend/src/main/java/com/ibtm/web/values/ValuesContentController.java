@@ -50,6 +50,8 @@ public class ValuesContentController {
     private ValuesContent applyUpdate(ValuesContent existing, ValuesContent incoming) {
         existing.setVisionText(incoming.getVisionText());
         existing.setMissionText(incoming.getMissionText());
+        existing.setVisionTextEn(incoming.getVisionTextEn());
+        existing.setMissionTextEn(incoming.getMissionTextEn());
 
         existing.getWords().clear();
         int position = 0;

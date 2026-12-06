@@ -7,6 +7,7 @@ import { ABOUT_CARD_ICONS } from "../../config/aboutCardIcons";
 import FileUploadField from "./FileUploadField";
 import TabbedListEditor from "./TabbedListEditor";
 import HistoryButton from "./HistoryButton";
+import EnTextField from "./EnTextField";
 
 let nextTempKey = 1;
 function blankParagraph() {
@@ -173,6 +174,8 @@ export default function AboutContentEditor({ activeTab }) {
             fullWidth
             size="small"
           />
+          <EnTextField name="eyebrowEn" label="Etiqueta (eyebrow)" value={form.eyebrowEn || ""} onChange={handleFieldChange} />
+          <EnTextField name="titleEn" label="Título" value={form.titleEn || ""} onChange={handleFieldChange} />
 
           <div className="ibtm-admin-form-field-wide">
             <TabbedListEditor
@@ -208,6 +211,8 @@ export default function AboutContentEditor({ activeTab }) {
             fullWidth
             size="small"
           />
+          <EnTextField name="overviewEyebrowEn" label="Etiqueta da Visão Geral" value={form.overviewEyebrowEn || ""} onChange={handleFieldChange} />
+          <EnTextField name="overviewTitleEn" label="Título da Visão Geral" value={form.overviewTitleEn || ""} onChange={handleFieldChange} />
 
           <div className="ibtm-admin-form-field-wide">
             <TabbedListEditor
@@ -262,6 +267,12 @@ export default function AboutContentEditor({ activeTab }) {
                     onChange={(event) => handleCardChange(card.tempKey, "title", event.target.value)}
                     fullWidth
                     size="small"
+                  />
+
+                  <EnTextField
+                    label="Título"
+                    value={card.titleEn || ""}
+                    onChange={(event) => handleCardChange(card.tempKey, "titleEn", event.target.value)}
                   />
                 </>
               )}

@@ -31,4 +31,11 @@ public class ValuesContent {
     @OneToMany(mappedBy = "valuesContent", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position ASC")
     private List<ValueWord> words = new ArrayList<>();
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column(columnDefinition = "TEXT")
+    private String visionTextEn;
+
+    @Column(columnDefinition = "TEXT")
+    private String missionTextEn;
 }

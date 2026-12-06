@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import useReveal, { revealClass } from "../hooks/useReveal";
 import { getValuesContent } from "../api/values";
+import { useLocalized } from "../i18n/localized";
 import valuesBackground from "../assets/grow.jpg";
 
 const DEFAULT_CONTENT = {
@@ -24,6 +26,8 @@ const DEFAULT_CONTENT = {
 };
 
 export default function Values() {
+  const { t } = useTranslation();
+  const L = useLocalized();
   const [visionRef, visionVisible] = useReveal();
   const [missionRef, missionVisible] = useReveal();
   const [content, setContent] = useState(DEFAULT_CONTENT);
@@ -35,7 +39,7 @@ export default function Values() {
       });
   }, []);
 
-  const words = content.words.map((item) => item.word);
+  const words = content.words.map((item) => L(item, "word"));
 
   return (
     <section className="ibtm-values" id="valores" style={{ backgroundImage: `url(${valuesBackground})` }}>
@@ -55,13 +59,13 @@ export default function Values() {
 
       <div className="ibtm-values-body">
         <div ref={visionRef} className={revealClass("ibtm-values-block", visionVisible)}>
-          <h3 className="ibtm-values-title">Visão</h3>
-          <p>{content.visionText}</p>
+          <h3 className="ibtm-values-title">{t("values.vision")}</h3>
+          <p>{L(content, "visionText")}</p>
         </div>
 
         <div ref={missionRef} className={revealClass("ibtm-values-block", missionVisible)}>
-          <h3 className="ibtm-values-title">Missão</h3>
-          <p>{content.missionText}</p>
+          <h3 className="ibtm-values-title">{t("values.mission")}</h3>
+          <p>{L(content, "missionText")}</p>
         </div>
       </div>
     </section>

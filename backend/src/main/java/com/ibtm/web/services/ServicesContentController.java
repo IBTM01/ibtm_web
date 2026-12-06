@@ -50,6 +50,8 @@ public class ServicesContentController {
     private ServicesContent applyUpdate(ServicesContent existing, ServicesContent incoming) {
         existing.setEyebrow(incoming.getEyebrow());
         existing.setTitle(incoming.getTitle());
+        existing.setEyebrowEn(incoming.getEyebrowEn());
+        existing.setTitleEn(incoming.getTitleEn());
 
         existing.getItems().clear();
         int position = 0;

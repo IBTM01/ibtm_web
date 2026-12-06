@@ -46,4 +46,20 @@ public class ContactContent {
     @OneToMany(mappedBy = "contactContent", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position ASC")
     private List<ContactInfoItem> items = new ArrayList<>();
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column
+    private String heroEyebrowEn;
+
+    @Column
+    private String heroTitleEn;
+
+    @Column(columnDefinition = "TEXT")
+    private String heroSubtitleEn;
+
+    @Column
+    private String infoCardTitleEn;
+
+    @Column
+    private String formCardTitleEn;
 }

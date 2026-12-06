@@ -53,6 +53,11 @@ public class ContactContentController {
         existing.setHeroSubtitle(incoming.getHeroSubtitle());
         existing.setInfoCardTitle(incoming.getInfoCardTitle());
         existing.setFormCardTitle(incoming.getFormCardTitle());
+        existing.setHeroEyebrowEn(incoming.getHeroEyebrowEn());
+        existing.setHeroTitleEn(incoming.getHeroTitleEn());
+        existing.setHeroSubtitleEn(incoming.getHeroSubtitleEn());
+        existing.setInfoCardTitleEn(incoming.getInfoCardTitleEn());
+        existing.setFormCardTitleEn(incoming.getFormCardTitleEn());
 
         existing.getItems().clear();
         int position = 0;

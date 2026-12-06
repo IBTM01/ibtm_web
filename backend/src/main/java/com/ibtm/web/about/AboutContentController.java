@@ -50,8 +50,12 @@ public class AboutContentController {
     private AboutContent applyUpdate(AboutContent existing, AboutContent incoming) {
         existing.setEyebrow(incoming.getEyebrow());
         existing.setTitle(incoming.getTitle());
+        existing.setEyebrowEn(incoming.getEyebrowEn());
+        existing.setTitleEn(incoming.getTitleEn());
         existing.setOverviewEyebrow(incoming.getOverviewEyebrow());
         existing.setOverviewTitle(incoming.getOverviewTitle());
+        existing.setOverviewEyebrowEn(incoming.getOverviewEyebrowEn());
+        existing.setOverviewTitleEn(incoming.getOverviewTitleEn());
 
         existing.getParagraphs().clear();
         int pPosition = 0;

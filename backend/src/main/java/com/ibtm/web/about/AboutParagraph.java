@@ -33,4 +33,8 @@ public class AboutParagraph {
     @JoinColumn(name = "about_content_id")
     @JsonIgnore
     private AboutContent aboutContent;
+
+    // Tradução em inglês (opcional) — se vazio, o site mostra o texto em português
+    @Column(columnDefinition = "TEXT")
+    private String textEn;
 }

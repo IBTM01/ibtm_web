@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import useReveal, { revealClass } from "../hooks/useReveal";
 import { getPageBlocks } from "../api/pageBlocks";
+import { useLocalized } from "../i18n/localized";
 import { resolveUploadUrl } from "../api/uploads";
 import { resolveAboutCardIcon } from "../config/aboutCardIcons";
 
@@ -21,16 +22,22 @@ function BlockMedia({ block }) {
 }
 
 function BlockText({ block }) {
+  const L = useLocalized();
+  const eyebrow = L(block, "eyebrow");
+  const title = L(block, "title");
+  const text = L(block, "text");
+
   return (
     <div className="ibtm-dynblock-text">
-      {block.eyebrow && <p className="ibtm-section-eyebrow">{block.eyebrow}</p>}
-      {block.title && <h2 className="ibtm-section-title">{block.title}</h2>}
-      {block.text && <p className="ibtm-dynblock-body">{block.text}</p>}
+      {eyebrow && <p className="ibtm-section-eyebrow">{eyebrow}</p>}
+      {title && <h2 className="ibtm-section-title">{title}</h2>}
+      {text && <p className="ibtm-dynblock-body">{text}</p>}
     </div>
   );
 }
 
 function DynamicBlock({ block }) {
+  const L = useLocalized();
   const [ref, visible] = useReveal();
 
   return (
@@ -71,8 +78,8 @@ function DynamicBlock({ block }) {
                       })()}
                     </span>
                   )}
-                  <h4>{card.title}</h4>
-                  <p>{card.text}</p>
+                  <h4>{L(card, "title")}</h4>
+                  <p>{L(card, "text")}</p>
                 </div>
               ))}
             </div>

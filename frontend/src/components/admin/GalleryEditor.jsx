@@ -46,7 +46,6 @@ function GalleryItemCard({ item, isVideo, onChange, onSave, onDelete }) {
           value={item.mediaUrl && item.mediaUrl.startsWith("http") ? item.mediaUrl : ""}
           onChange={(event) => onChange(item.tempKey, "mediaUrl", event.target.value.trim())}
           placeholder="https://www.youtube.com/watch?v=…"
-          helperText="Recomendado: os vídeos carregados ficam no disco do servidor gratuito e podem desaparecer num reinício."
           fullWidth
           size="small"
         />

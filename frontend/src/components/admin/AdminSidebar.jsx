@@ -23,6 +23,7 @@ import {
   Globe,
   LifeBuoy,
   PlayCircle,
+  FolderOpen,
 } from "lucide-react";
 import { Dialog, DialogTitle, DialogContent, DialogActions, TextField, Button, CircularProgress } from "@mui/material";
 
@@ -55,6 +56,7 @@ const SIDEBAR_CONTENT = {
           { key: "servicos", icon: Layers, label: "Serviços", count: null, clickable: true },
           { key: "equipa", icon: Users2, label: "Nossa Equipa", count: null, clickable: true },
           { key: "galeria", icon: Image, label: "Galeria", count: null, clickable: true },
+          { key: "ficheiros", icon: FolderOpen, label: "Gestão de Ficheiros", count: null, clickable: true },
           { key: "contactos", icon: Mail, label: "Contactos", count: null, clickable: true },
         ],
       },

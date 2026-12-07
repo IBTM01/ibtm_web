@@ -9,6 +9,7 @@ import ValuesContentEditor from "../components/admin/ValuesContentEditor";
 import ServicesContentEditor from "../components/admin/ServicesContentEditor";
 import TeamContentEditor from "../components/admin/TeamContentEditor";
 import GalleryEditor from "../components/admin/GalleryEditor";
+import FilesEditor from "../components/admin/FilesEditor";
 import ContactMessagesEditor from "../components/admin/ContactMessagesEditor";
 import ContactContentEditor from "../components/admin/ContactContentEditor";
 import SupportRequestsEditor from "../components/admin/SupportRequestsEditor";
@@ -50,6 +51,7 @@ const CONTENT_PAGE_META = {
   servicos: { title: "Serviços" },
   equipa: { title: "Nossa Equipa" },
   galeria: { title: "Galeria" },
+  ficheiros: { title: "Gestão de Ficheiros" },
   contactos: { title: "Contactos" },
 };
 
@@ -265,6 +267,7 @@ export default function Admin() {
           {section === "content" && contentPage === "servicos" && <ServicesContentEditor />}
           {section === "content" && contentPage === "equipa" && <TeamContentEditor />}
           {section === "content" && contentPage === "galeria" && <GalleryEditor activeTab={pageTab} />}
+          {section === "content" && contentPage === "ficheiros" && <FilesEditor />}
           {section === "content" && contentPage === "contactos" && <ContactContentEditor />}
 
           {section === "messages" && (

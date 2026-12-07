@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: "#valores", labelKey: "values" },
   { href: "#servicos", labelKey: "services" },
   { href: "#equipa", labelKey: "team" },
+  { href: "/ficheiros", labelKey: "files", newTab: true },
   { href: "#galeria", labelKey: "gallery" },
   { href: "#contactos", labelKey: "contact" },
 ];
@@ -83,6 +84,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={activeSection === link.href.slice(1) ? "ibtm-is-active" : ""}
+                {...(link.newTab ? { target: "_blank", rel: "noreferrer" } : {})}
               >
                 {t(`header.nav.${link.labelKey}`)}
               </a>
@@ -169,6 +171,7 @@ export default function Header() {
               href={link.href}
               className={activeSection === link.href.slice(1) ? "ibtm-is-active" : ""}
               onClick={() => setMobileMenuOpen(false)}
+              {...(link.newTab ? { target: "_blank", rel: "noreferrer" } : {})}
             >
               {t(`header.nav.${link.labelKey}`)}
             </a>

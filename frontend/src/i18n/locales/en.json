@@ -10,6 +10,7 @@
       "values": "Values",
       "services": "Services",
       "team": "Our Team",
+      "files": "Files",
       "gallery": "Gallery",
       "contact": "Contact"
     },
@@ -515,6 +516,12 @@
   "services": {
     "prevAria": "Previous services",
     "nextAria": "Next services"
+  },
+  "files": {
+    "eyebrow": "Documents",
+    "title": "Files",
+    "download": "Download",
+    "empty": "No files available"
   },
   "gallery": {
     "eyebrow": "Gallery",

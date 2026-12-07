@@ -14,6 +14,7 @@ export default function Footer({ showWave }) {
     { href: "#valores", label: t("header.nav.values") },
     { href: "#servicos", label: t("header.nav.services") },
     { href: "#equipa", label: t("header.nav.team") },
+    { href: "/ficheiros", label: t("header.nav.files"), external: true },
     { href: "#galeria", label: t("header.nav.gallery") },
     { href: "#contactos", label: t("header.nav.contact") },
     { href: "/suporte", label: t("footer.supportRequest") },

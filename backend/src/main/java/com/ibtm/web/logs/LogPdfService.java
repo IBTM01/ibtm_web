@@ -35,7 +35,7 @@ public class LogPdfService {
     private static final ZoneId ZONE = ZoneId.of("Africa/Maputo");
 
     private static final String ORGANIZATION_NAME = "Infobanking Tecnologia Moçambique";
-    private static final String SLOGAN = "Combinando conhecimentos particulares tecnologicos e da banca local";
+    private static final String SLOGAN = "Combinando conhecimentos particulares tecnológicos e da banca local";
 
     private static final String DEFAULT_ADDRESS = "Avenida Kenneth Kaunda, N.1202, Bairro da Sommershield, Maputo – Moçambique";
     private static final String DEFAULT_PHONES = "+258 82 5310 347 / +258 82 0728 316";

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogIn, LogOut, KeyRound, UserPlus, UserCog, UserX, ShieldAlert, AlertCircle } from "lucide-react";
+import { LogIn, LogOut, KeyRound, UserPlus, UserCog, UserX, ShieldAlert, AlertCircle, Pencil, PlusCircle, Trash2 } from "lucide-react";
 import { TextField, MenuItem, CircularProgress } from "@mui/material";
 
 import { getUserLogs, exportUserLogs } from "../../api/userLogs";
@@ -15,6 +15,9 @@ const ACTION_META = {
   USER_CREATED: { label: "Utilizador criado", Icon: UserPlus, className: "ibtm-log-tag-info" },
   USER_UPDATED: { label: "Utilizador editado", Icon: UserCog, className: "ibtm-log-tag-info" },
   USER_DELETED: { label: "Utilizador removido", Icon: UserX, className: "ibtm-log-tag-danger" },
+  CONTENT_UPDATED: { label: "Conteúdo actualizado", Icon: Pencil, className: "ibtm-log-tag-info" },
+  CONTENT_CREATED: { label: "Conteúdo adicionado", Icon: PlusCircle, className: "ibtm-log-tag-success" },
+  CONTENT_DELETED: { label: "Conteúdo removido", Icon: Trash2, className: "ibtm-log-tag-danger" },
 };
 
 function todayIsoDate() {
@@ -22,6 +25,10 @@ function todayIsoDate() {
   const offset = now.getTimezoneOffset();
   const local = new Date(now.getTime() - offset * 60000);
   return local.toISOString().slice(0, 10);
+}
+
+function formatDate(iso) {
+  return new Date(iso).toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 function formatTime(iso) {
@@ -106,24 +113,54 @@ export default function UserLogsEditor() {
       )}
 
       {status === "ready" && logs.length > 0 && (
-        <div className="ibtm-block-list">
-          {logs.map((entry) => {
-            const meta = ACTION_META[entry.action] || { label: entry.action, Icon: ShieldAlert, className: "ibtm-log-tag-neutral" };
-            const Icon = meta.Icon;
-            return (
-              <div key={entry.id} className="ibtm-block-list-item" style={{ cursor: "default" }}>
-                <span className={`ibtm-log-tag ${meta.className}`}>
-                  <Icon size={13} />
-                  {meta.label}
-                </span>
-                <div className="ibtm-block-list-info">
-                  <strong>{entry.userName || `Código tentado: ${entry.loginCodeAttempted}`}</strong>
-                  <small>{entry.description}</small>
-                </div>
-                <span className="ibtm-log-time">{formatTime(entry.createdAt)}</span>
-              </div>
-            );
-          })}
+        <div className="ibtm-log-table-wrap">
+          <table className="ibtm-log-table">
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Utilizador</th>
+                <th>Acção</th>
+                <th>Mudanças</th>
+              </tr>
+            </thead>
+            <tbody>
+              {logs.map((entry) => {
+                const meta = ACTION_META[entry.action] || { label: entry.action, Icon: ShieldAlert, className: "ibtm-log-tag-neutral" };
+                const Icon = meta.Icon;
+                const hasChange = entry.changeBefore != null && entry.changeAfter != null;
+                return (
+                  <tr key={entry.id}>
+                    <td className="ibtm-log-cell-time">
+                      <strong>{formatTime(entry.createdAt)}</strong>
+                      <small>{formatDate(entry.createdAt)}</small>
+                    </td>
+                    <td className="ibtm-log-cell-user">{entry.userName || `Código tentado: ${entry.loginCodeAttempted}`}</td>
+                    <td>
+                      <span className={`ibtm-log-tag ${meta.className}`}>
+                        <Icon size={13} />
+                        {meta.label}
+                      </span>
+                      {hasChange && <small className="ibtm-log-cell-what">{entry.description}</small>}
+                    </td>
+                    <td className="ibtm-log-cell-changes">
+                      {hasChange ? (
+                        <>
+                          <div className="ibtm-log-change ibtm-log-change-before">
+                            <b>Histórico:</b> {entry.changeBefore}
+                          </div>
+                          <div className="ibtm-log-change ibtm-log-change-after">
+                            <b>Informação Actual:</b> {entry.changeAfter}
+                          </div>
+                        </>
+                      ) : (
+                        <span className="ibtm-log-plain">{entry.description}</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

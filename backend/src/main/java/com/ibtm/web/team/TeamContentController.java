@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import com.ibtm.web.revisions.RevisionService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.ibtm.web.logs.UserLogService;
 
 @RestController
 @RequestMapping("/api/team")
@@ -21,10 +23,12 @@ public class TeamContentController {
 
     private final TeamContentRepository repository;
     private final RevisionService revisionService;
+    private final UserLogService userLogService;
 
-    public TeamContentController(TeamContentRepository repository, RevisionService revisionService) {
+    public TeamContentController(TeamContentRepository repository, RevisionService revisionService, UserLogService userLogService) {
         this.repository = repository;
         this.revisionService = revisionService;
+        this.userLogService = userLogService;
     }
 
     @GetMapping
@@ -36,7 +40,10 @@ public class TeamContentController {
     public TeamContent update(@Valid @RequestBody TeamContent incoming) {
         TeamContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
-        return applyUpdate(existing, incoming);
+        JsonNode before = userLogService.snapshotOf(existing);
+        TeamContent saved = applyUpdate(existing, incoming);
+        userLogService.logContentChange("Actualizou o conteúdo de «Equipa»", before, saved);
+        return saved;
     }
 
     @PostMapping("/restore/{revisionId}")
@@ -44,7 +51,10 @@ public class TeamContentController {
         TeamContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
         TeamContent snapshot = revisionService.read(revisionId, TeamContent.class);
-        return applyUpdate(existing, snapshot);
+        JsonNode before = userLogService.snapshotOf(existing);
+        TeamContent restored = applyUpdate(existing, snapshot);
+        userLogService.logContentChange("Restaurou uma versão anterior de «Equipa»", before, restored);
+        return restored;
     }
 
     private TeamContent applyUpdate(TeamContent existing, TeamContent incoming) {

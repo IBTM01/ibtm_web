@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import com.ibtm.web.revisions.RevisionService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.ibtm.web.logs.UserLogService;
 
 @RestController
 @RequestMapping("/api/about")
@@ -21,10 +23,12 @@ public class AboutContentController {
 
     private final AboutContentRepository repository;
     private final RevisionService revisionService;
+    private final UserLogService userLogService;
 
-    public AboutContentController(AboutContentRepository repository, RevisionService revisionService) {
+    public AboutContentController(AboutContentRepository repository, RevisionService revisionService, UserLogService userLogService) {
         this.repository = repository;
         this.revisionService = revisionService;
+        this.userLogService = userLogService;
     }
 
     @GetMapping
@@ -36,7 +40,10 @@ public class AboutContentController {
     public AboutContent update(@Valid @RequestBody AboutContent incoming) {
         AboutContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
-        return applyUpdate(existing, incoming);
+        JsonNode before = userLogService.snapshotOf(existing);
+        AboutContent saved = applyUpdate(existing, incoming);
+        userLogService.logContentChange("Actualizou o conteúdo de «Sobre»", before, saved);
+        return saved;
     }
 
     @PostMapping("/restore/{revisionId}")
@@ -44,7 +51,10 @@ public class AboutContentController {
         AboutContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
         AboutContent snapshot = revisionService.read(revisionId, AboutContent.class);
-        return applyUpdate(existing, snapshot);
+        JsonNode before = userLogService.snapshotOf(existing);
+        AboutContent restored = applyUpdate(existing, snapshot);
+        userLogService.logContentChange("Restaurou uma versão anterior de «Sobre»", before, restored);
+        return restored;
     }
 
     private AboutContent applyUpdate(AboutContent existing, AboutContent incoming) {

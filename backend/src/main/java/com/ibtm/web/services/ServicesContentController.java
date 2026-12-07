@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import com.ibtm.web.revisions.RevisionService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.ibtm.web.logs.UserLogService;
 
 @RestController
 @RequestMapping("/api/services")
@@ -21,10 +23,12 @@ public class ServicesContentController {
 
     private final ServicesContentRepository repository;
     private final RevisionService revisionService;
+    private final UserLogService userLogService;
 
-    public ServicesContentController(ServicesContentRepository repository, RevisionService revisionService) {
+    public ServicesContentController(ServicesContentRepository repository, RevisionService revisionService, UserLogService userLogService) {
         this.repository = repository;
         this.revisionService = revisionService;
+        this.userLogService = userLogService;
     }
 
     @GetMapping
@@ -36,7 +40,10 @@ public class ServicesContentController {
     public ServicesContent update(@Valid @RequestBody ServicesContent incoming) {
         ServicesContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
-        return applyUpdate(existing, incoming);
+        JsonNode before = userLogService.snapshotOf(existing);
+        ServicesContent saved = applyUpdate(existing, incoming);
+        userLogService.logContentChange("Actualizou o conteúdo de «Serviços»", before, saved);
+        return saved;
     }
 
     @PostMapping("/restore/{revisionId}")
@@ -44,7 +51,10 @@ public class ServicesContentController {
         ServicesContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
         ServicesContent snapshot = revisionService.read(revisionId, ServicesContent.class);
-        return applyUpdate(existing, snapshot);
+        JsonNode before = userLogService.snapshotOf(existing);
+        ServicesContent restored = applyUpdate(existing, snapshot);
+        userLogService.logContentChange("Restaurou uma versão anterior de «Serviços»", before, restored);
+        return restored;
     }
 
     private ServicesContent applyUpdate(ServicesContent existing, ServicesContent incoming) {

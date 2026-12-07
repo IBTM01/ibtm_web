@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.ibtm.web.logs.UserLogService;
+
 import jakarta.validation.Valid;
 
 @RestController
@@ -21,9 +24,11 @@ import jakarta.validation.Valid;
 public class PageBlockController {
 
     private final PageBlockRepository repository;
+    private final UserLogService userLogService;
 
-    public PageBlockController(PageBlockRepository repository) {
+    public PageBlockController(PageBlockRepository repository, UserLogService userLogService) {
         this.repository = repository;
+        this.userLogService = userLogService;
     }
 
     @GetMapping
@@ -38,13 +43,16 @@ public class PageBlockController {
             incoming.setPosition((int) repository.count());
         }
         wireCards(incoming);
-        return repository.save(incoming);
+        PageBlock created = repository.save(incoming);
+        userLogService.logContentCreated("Adicionou um bloco de página", userLogService.snapshotOf(created));
+        return created;
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PageBlock> update(@PathVariable Long id, @Valid @RequestBody PageBlock incoming) {
         return repository.findById(id)
                 .map(existing -> {
+                    JsonNode before = userLogService.snapshotOf(existing);
                     existing.setLayout(incoming.getLayout());
                     existing.setBackground(incoming.getBackground());
                     existing.setLightText(incoming.isLightText());
@@ -66,7 +74,9 @@ public class PageBlockController {
                         existing.getCards().add(card);
                     }
 
-                    return ResponseEntity.ok(repository.save(existing));
+                    PageBlock saved = repository.save(existing);
+                    userLogService.logContentChange("Actualizou um bloco de página", before, saved);
+                    return ResponseEntity.ok(saved);
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -76,6 +86,8 @@ public class PageBlockController {
         if (!repository.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
+        repository.findById(id).ifPresent(block ->
+                userLogService.logContentDeleted("Removeu um bloco de página", userLogService.snapshotOf(block)));
         repository.deleteById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }

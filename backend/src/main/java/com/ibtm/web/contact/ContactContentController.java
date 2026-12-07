@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import com.ibtm.web.revisions.RevisionService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.ibtm.web.logs.UserLogService;
 
 @RestController
 @RequestMapping("/api/contact-content")
@@ -21,10 +23,12 @@ public class ContactContentController {
 
     private final ContactContentRepository repository;
     private final RevisionService revisionService;
+    private final UserLogService userLogService;
 
-    public ContactContentController(ContactContentRepository repository, RevisionService revisionService) {
+    public ContactContentController(ContactContentRepository repository, RevisionService revisionService, UserLogService userLogService) {
         this.repository = repository;
         this.revisionService = revisionService;
+        this.userLogService = userLogService;
     }
 
     @GetMapping
@@ -36,7 +40,10 @@ public class ContactContentController {
     public ContactContent update(@Valid @RequestBody ContactContent incoming) {
         ContactContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
-        return applyUpdate(existing, incoming);
+        JsonNode before = userLogService.snapshotOf(existing);
+        ContactContent saved = applyUpdate(existing, incoming);
+        userLogService.logContentChange("Actualizou o conteúdo de «Contactos»", before, saved);
+        return saved;
     }
 
     @PostMapping("/restore/{revisionId}")
@@ -44,7 +51,10 @@ public class ContactContentController {
         ContactContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
         ContactContent snapshot = revisionService.read(revisionId, ContactContent.class);
-        return applyUpdate(existing, snapshot);
+        JsonNode before = userLogService.snapshotOf(existing);
+        ContactContent restored = applyUpdate(existing, snapshot);
+        userLogService.logContentChange("Restaurou uma versão anterior de «Contactos»", before, restored);
+        return restored;
     }
 
     private ContactContent applyUpdate(ContactContent existing, ContactContent incoming) {

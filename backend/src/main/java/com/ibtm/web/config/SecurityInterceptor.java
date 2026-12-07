@@ -10,6 +10,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 public class SecurityInterceptor implements HandlerInterceptor {
 
+    /** Utilizador da sessão, guardado no pedido para os logs saberem quem fez a alteração. */
+    public static final String CURRENT_USER_ATTRIBUTE = "ibtm.currentUser";
+
     private final AuthService authService;
 
     public SecurityInterceptor(AuthService authService) {
@@ -69,6 +72,7 @@ public class SecurityInterceptor implements HandlerInterceptor {
             unauthorized(response, "Sessão necessária.");
             return false;
         }
+        request.setAttribute(CURRENT_USER_ATTRIBUTE, user);
         return true;
     }
 
@@ -78,6 +82,7 @@ public class SecurityInterceptor implements HandlerInterceptor {
             unauthorized(response, "Sessão necessária.");
             return false;
         }
+        request.setAttribute(CURRENT_USER_ATTRIBUTE, user);
         if (user.getAccessLevel() != User.AccessLevel.ADMIN) {
             unauthorized(response, "Só um administrador pode fazer isto.");
             return false;

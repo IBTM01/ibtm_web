@@ -36,6 +36,13 @@ public class UserLog {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
 
+    // Para edições de conteúdo: o que estava antes e o que ficou (só os campos que mudaram)
+    @Column(columnDefinition = "TEXT")
+    private String changeBefore;
+
+    @Column(columnDefinition = "TEXT")
+    private String changeAfter;
+
     @Column(nullable = false)
     private Instant createdAt;
 }

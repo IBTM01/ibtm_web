@@ -106,6 +106,7 @@ public class UserController {
 
         return repository.findById(id)
                 .map(existing -> {
+                    String before = describe(existing);
                     existing.setFirstName(request.firstName());
                     existing.setLastName(request.lastName());
                     existing.setRole(request.role());
@@ -115,7 +116,8 @@ public class UserController {
                     User saved = repository.save(existing);
 
                     userLogService.log(authService.resolveUser(authorization), "USER_UPDATED",
-                            "Editou o utilizador " + saved.getFirstName() + " " + saved.getLastName() + " (" + saved.getLoginCode() + ").");
+                            "Editou o utilizador " + saved.getFirstName() + " " + saved.getLastName() + " (" + saved.getLoginCode() + ").",
+                            before, describe(saved));
 
                     return ResponseEntity.ok(UserSummary.from(saved));
                 })
@@ -186,5 +188,11 @@ public class UserController {
     }
 
     public record CreateUserRequest(String firstName, String lastName, String role, String accessLevel) {
+    }
+
+    private String describe(User user) {
+        return "Nome: " + user.getFirstName() + " " + user.getLastName()
+                + "  |  Função: " + user.getRole()
+                + "  |  Nível de acesso: " + user.getAccessLevel();
     }
 }

@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import com.ibtm.web.revisions.RevisionService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.ibtm.web.logs.UserLogService;
 
 @RestController
 @RequestMapping("/api/values")
@@ -21,10 +23,12 @@ public class ValuesContentController {
 
     private final ValuesContentRepository repository;
     private final RevisionService revisionService;
+    private final UserLogService userLogService;
 
-    public ValuesContentController(ValuesContentRepository repository, RevisionService revisionService) {
+    public ValuesContentController(ValuesContentRepository repository, RevisionService revisionService, UserLogService userLogService) {
         this.repository = repository;
         this.revisionService = revisionService;
+        this.userLogService = userLogService;
     }
 
     @GetMapping
@@ -36,7 +40,10 @@ public class ValuesContentController {
     public ValuesContent update(@Valid @RequestBody ValuesContent incoming) {
         ValuesContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
-        return applyUpdate(existing, incoming);
+        JsonNode before = userLogService.snapshotOf(existing);
+        ValuesContent saved = applyUpdate(existing, incoming);
+        userLogService.logContentChange("Actualizou o conteúdo de «Valores»", before, saved);
+        return saved;
     }
 
     @PostMapping("/restore/{revisionId}")
@@ -44,7 +51,10 @@ public class ValuesContentController {
         ValuesContent existing = repository.findById(SINGLETON_ID).orElseGet(this::createDefault);
         revisionService.snapshot(CONTENT_TYPE, existing);
         ValuesContent snapshot = revisionService.read(revisionId, ValuesContent.class);
-        return applyUpdate(existing, snapshot);
+        JsonNode before = userLogService.snapshotOf(existing);
+        ValuesContent restored = applyUpdate(existing, snapshot);
+        userLogService.logContentChange("Restaurou uma versão anterior de «Valores»", before, restored);
+        return restored;
     }
 
     private ValuesContent applyUpdate(ValuesContent existing, ValuesContent incoming) {

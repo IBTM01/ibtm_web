@@ -4168,3 +4168,81 @@ a.ibtm-contact-info-value:hover {
   font-size: 13px;
   text-align: center;
 }
+
+/* tabela de logs (Administração) */
+.ibtm-log-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e3e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ibtm-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ibtm-log-table th {
+  position: sticky;
+  top: 0;
+  padding: 11px 14px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ibtm-log-table td {
+  padding: 11px 14px;
+  border-top: 1px solid #edf0f5;
+  vertical-align: top;
+  color: #1e232d;
+}
+
+.ibtm-log-table tbody tr:nth-child(even) {
+  background: #f6f8fc;
+}
+
+.ibtm-log-cell-time,
+.ibtm-log-cell-user {
+  white-space: nowrap;
+}
+
+.ibtm-log-cell-time strong,
+.ibtm-log-cell-time small,
+.ibtm-log-cell-what {
+  display: block;
+}
+
+.ibtm-log-cell-time small,
+.ibtm-log-cell-what {
+  margin-top: 3px;
+  color: #6b7686;
+  font-size: 11.5px;
+}
+
+.ibtm-log-cell-changes {
+  min-width: 320px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.ibtm-log-change b {
+  font-weight: 800;
+}
+
+.ibtm-log-change-before b {
+  color: #a02323;
+}
+
+.ibtm-log-change-after b {
+  color: #146e3c;
+}
+
+.ibtm-log-plain {
+  color: #3b4452;
+}

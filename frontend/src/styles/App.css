@@ -134,11 +134,11 @@ html:has(.ibtm-page) {
   align-items: center;
   background: #ffffff;
   padding: 5px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 .ibtm-nav-logo {
-  height: 50px;
+  height: 40px;
   width: auto;
 }
 

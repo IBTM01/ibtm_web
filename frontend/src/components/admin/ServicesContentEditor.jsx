@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Save, CheckCircle2, AlertCircle, Plus, Trash2 } from "lucide-react";
-import { TextField, Button, CircularProgress, MenuItem } from "@mui/material";
+import { Button, CircularProgress, MenuItem } from "@mui/material";
+import TextField from "./LockedTextField";
 
 import { getServicesContent, updateServicesContent } from "../../api/services";
 import { SERVICE_ICONS } from "../../config/serviceIcons";

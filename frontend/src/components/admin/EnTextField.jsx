@@ -1,4 +1,4 @@
-import { TextField, InputAdornment } from "@mui/material";
+import TextField from "./LockedTextField";
 
 /**
  * Campo para a versão em inglês de um texto. Fica logo a seguir ao campo em português.
@@ -12,14 +12,6 @@ export default function EnTextField({ label, ...props }) {
       placeholder="English version"
       fullWidth
       size="small"
-      InputProps={{
-        ...(props.InputProps || {}),
-        startAdornment: (
-          <InputAdornment position="start">
-            <span className="ibtm-admin-en-badge">EN</span>
-          </InputAdornment>
-        ),
-      }}
     />
   );
 }

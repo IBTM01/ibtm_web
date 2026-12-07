@@ -1,4 +1,5 @@
-import { TextField, Button } from "@mui/material";
+import { Button } from "@mui/material";
+import TextField from "./LockedTextField";
 import { Plus, Trash2 } from "lucide-react";
 
 import EnTextField from "./EnTextField";
@@ -51,7 +52,7 @@ export default function TabbedListEditor({ label, itemLabel, items, perRow, acti
           ))}
 
           {items[active] && (
-            <div className="ibtm-admin-card-panel">
+            <div className="ibtm-admin-card-panel" key={items[active].tempKey}>
               {renderExtraFields && renderExtraFields(items[active], active)}
 
               <TextField

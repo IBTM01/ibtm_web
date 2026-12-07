@@ -1,12 +1,14 @@
 import { useRef, useState } from "react";
-import { Upload, X, Loader2 } from "lucide-react";
+import { Upload, X, Loader2, Pencil } from "lucide-react";
 
 import { uploadFile, resolveUploadUrl } from "../../api/uploads";
+import { useFieldLock } from "./fieldLock";
 
 export default function FileUploadField({ label, value, onChange, accept = "image/*" }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(false);
+  const { locked, startEditing } = useFieldLock(value);
 
   const handlePick = () => inputRef.current?.click();
 
@@ -38,18 +40,27 @@ export default function FileUploadField({ label, value, onChange, accept = "imag
             ) : (
               <img src={resolveUploadUrl(value)} alt="" />
             )}
-            <button type="button" className="ibtm-admin-upload-remove" onClick={() => onChange("")} aria-label="Remover ficheiro">
-              <X size={13} />
-            </button>
+            {!locked && (
+              <button type="button" className="ibtm-admin-upload-remove" onClick={() => onChange("")} aria-label="Remover ficheiro">
+                <X size={13} />
+              </button>
+            )}
           </div>
         ) : (
           <div className="ibtm-admin-upload-empty">{isVideo ? "Sem vídeo" : "Sem imagem"}</div>
         )}
 
-        <button type="button" className="ibtm-admin-upload-btn" onClick={handlePick} disabled={uploading}>
-          {uploading ? <Loader2 size={14} className="ibtm-spin" /> : <Upload size={14} />}
-          {uploading ? "A enviar…" : value ? "Substituir" : "Carregar"}
-        </button>
+        {locked ? (
+          <button type="button" className="ibtm-admin-upload-btn" onClick={startEditing}>
+            <Pencil size={14} />
+            Editar
+          </button>
+        ) : (
+          <button type="button" className="ibtm-admin-upload-btn" onClick={handlePick} disabled={uploading}>
+            {uploading ? <Loader2 size={14} className="ibtm-spin" /> : <Upload size={14} />}
+            {uploading ? "A enviar…" : value ? "Substituir" : "Carregar"}
+          </button>
+        )}
 
         <input ref={inputRef} type="file" accept={accept} hidden onChange={handleFileSelected} />
       </div>

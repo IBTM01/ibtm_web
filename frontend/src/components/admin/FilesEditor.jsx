@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Save, Trash2, Plus, AlertCircle, CheckCircle2, Upload, X, Loader2 } from "lucide-react";
-import { TextField, Button, CircularProgress } from "@mui/material";
+import { Save, Trash2, Plus, AlertCircle, CheckCircle2, Upload, X, Loader2, Pencil } from "lucide-react";
+import { Button, CircularProgress } from "@mui/material";
+import TextField from "./LockedTextField";
 
 import { getFiles, createFile, updateFile, deleteFile, uploadDocument, validateDocument, formatFileSize } from "../../api/files";
 import { resolveFileIcon } from "../../config/fileIcons";
 import EnTextField from "./EnTextField";
+import { useFieldLock } from "./fieldLock";
 import "../files/files.css";
 
 let nextTempKey = 1;
@@ -28,6 +30,7 @@ function DocumentPicker({ item, onChange }) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const { locked, startEditing } = useFieldLock(item.storedName);
 
   const handleSelected = (event) => {
     const file = event.target.files?.[0];
@@ -62,24 +65,33 @@ function DocumentPicker({ item, onChange }) {
               <strong title={item.originalName}>{item.originalName}</strong>
               {item.fileSize != null && <small>{formatFileSize(item.fileSize)}</small>}
             </span>
-            <button
-              type="button"
-              className="ibtm-admin-upload-remove"
-              style={{ position: "static" }}
-              onClick={() => onChange(item.tempKey, { storedName: "", originalName: "", fileSize: null })}
-              aria-label="Remover ficheiro"
-            >
-              <X size={13} />
-            </button>
+            {!locked && (
+              <button
+                type="button"
+                className="ibtm-admin-upload-remove"
+                style={{ position: "static" }}
+                onClick={() => onChange(item.tempKey, { storedName: "", originalName: "", fileSize: null })}
+                aria-label="Remover ficheiro"
+              >
+                <X size={13} />
+              </button>
+            )}
           </div>
         ) : (
           <div className="ibtm-admin-upload-empty">Sem ficheiro</div>
         )}
 
-        <button type="button" className="ibtm-admin-upload-btn" onClick={() => inputRef.current?.click()} disabled={uploading}>
-          {uploading ? <Loader2 size={14} className="ibtm-spin" /> : <Upload size={14} />}
-          {uploading ? "A enviar…" : item.storedName ? "Substituir" : "Carregar"}
-        </button>
+        {locked ? (
+          <button type="button" className="ibtm-admin-upload-btn" onClick={startEditing}>
+            <Pencil size={14} />
+            Editar
+          </button>
+        ) : (
+          <button type="button" className="ibtm-admin-upload-btn" onClick={() => inputRef.current?.click()} disabled={uploading}>
+            {uploading ? <Loader2 size={14} className="ibtm-spin" /> : <Upload size={14} />}
+            {uploading ? "A enviar…" : item.storedName ? "Substituir" : "Carregar"}
+          </button>
+        )}
 
         <input ref={inputRef} type="file" hidden onChange={handleSelected} />
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Save, CheckCircle2, AlertCircle, Plus, Trash2 } from "lucide-react";
-import { TextField, Button, CircularProgress } from "@mui/material";
+import { Button, CircularProgress } from "@mui/material";
+import TextField from "./LockedTextField";
 
 import { getValuesContent, updateValuesContent } from "../../api/values";
 import HistoryButton from "./HistoryButton";

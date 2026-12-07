@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Save, Trash2, Plus, AlertCircle, CheckCircle2 } from "lucide-react";
-import { TextField, Button, CircularProgress } from "@mui/material";
+import { Button, CircularProgress } from "@mui/material";
+import TextField from "./LockedTextField";
 
 import { getGalleryItems, createGalleryItem, updateGalleryItem, deleteGalleryItem } from "../../api/gallery";
 import FileUploadField from "./FileUploadField";

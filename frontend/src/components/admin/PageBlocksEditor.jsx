@@ -13,7 +13,8 @@ import {
   PanelRight,
   LayoutGrid,
 } from "lucide-react";
-import { TextField, Button, CircularProgress, MenuItem, Switch, FormControlLabel } from "@mui/material";
+import { Button, CircularProgress, MenuItem, Switch, FormControlLabel } from "@mui/material";
+import TextField from "./LockedTextField";
 
 import { getPageBlocks, createPageBlock, updatePageBlock, deletePageBlock, reorderPageBlocks } from "../../api/pageBlocks";
 import { ABOUT_CARD_ICONS } from "../../config/aboutCardIcons";

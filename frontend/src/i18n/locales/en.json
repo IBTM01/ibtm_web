@@ -17,6 +17,8 @@
     "projects": "Projects",
     "kukuraName": "Kukura Microfinance",
     "kukuraDesc": "Microcredit Management System",
+    "cloudboxName": "IbtmCloudBox",
+    "cloudboxDesc": "File and text storage",
     "dev": "Dev",
     "loginAria": "Sign in to Admin",
     "openMenu": "Open menu",

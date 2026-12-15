@@ -36,6 +36,15 @@ public class SecurityInterceptor implements HandlerInterceptor {
             return true;
         }
 
+        if (path.startsWith("/api/cloudbox/dl/")) {
+            // ligação assinada e temporária (validada no próprio controlador)
+            return true;
+        }
+
+        if (path.startsWith("/api/cloudbox")) {
+            return requireSession(request, response);
+        }
+
         if (path.equals("/api/settings/track-visit")) {
             return true;
         }

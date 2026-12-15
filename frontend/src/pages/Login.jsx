@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, Navigate } from "react-router-dom";
+import { useNavigate, useLocation, Navigate } from "react-router-dom";
 import { LogIn, AlertCircle, CheckCircle2, UserPlus } from "lucide-react";
 import { TextField, Button, CircularProgress } from "@mui/material";
 
@@ -58,6 +58,8 @@ export default function Login() {
   const { t } = useTranslation();
   const { user, status: authStatus, login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const target = location.state?.from || "/admin";
 
   const [checkingUsers, setCheckingUsers] = useState(true);
   const [needsSetup, setNeedsSetup] = useState(false);
@@ -76,7 +78,7 @@ export default function Login() {
   }, []);
 
   if (authStatus === "authenticated" && user) {
-    return <Navigate to="/admin" replace />;
+    return <Navigate to={target} replace />;
   }
 
   const handleSubmit = (event) => {
@@ -85,7 +87,7 @@ export default function Login() {
     setError("");
 
     login(loginCode.trim(), password)
-      .then(() => navigate("/admin"))
+      .then(() => navigate(target))
       .catch((err) => {
         setError(err?.response?.data?.error || t("auth.login.error"));
       })

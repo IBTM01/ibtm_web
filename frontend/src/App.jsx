@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Kukura from "./pages/Kukura";
 import Support from "./pages/Support";
 import Files from "./pages/Files";
+import CloudBox from "./pages/CloudBox";
 import Admin from "./pages/Admin";
 import Login from "./pages/Login";
 import { AuthProvider } from "./context/AuthContext";
@@ -24,6 +25,14 @@ export default function App() {
           <Route path="/suporte" element={<Support />} />
           <Route path="/ficheiros" element={<Files />} />
           <Route path="/login" element={<Login />} />
+          <Route
+            path="/cloudbox"
+            element={
+              <RequireAuth>
+                <CloudBox />
+              </RequireAuth>
+            }
+          />
           <Route
             path="/admin"
             element={

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Menu, X, ChevronDown, Landmark, LogIn } from "lucide-react";
+import { Menu, X, ChevronDown, Landmark, Cloud, LogIn } from "lucide-react";
 
 import LanguageSwitch from "./LanguageSwitch";
 import ibtmLogo from "../assets/ibtm-logo.png";
@@ -16,6 +16,35 @@ const NAV_LINKS = [
   { href: "#galeria", labelKey: "gallery" },
   { href: "#contactos", labelKey: "contact" },
 ];
+
+function ProjectLink({ project, onNavigate }) {
+  const Icon = project.icon;
+  const content = (
+    <>
+      <span className="ibtm-nav-dropdown-icon">
+        <Icon size={18} />
+      </span>
+      <span>
+        <strong>{project.name}</strong>
+        <small>{project.description}</small>
+      </span>
+    </>
+  );
+
+  if (project.newTab) {
+    return (
+      <a href={project.href} target="_blank" rel="noreferrer" className="ibtm-nav-dropdown-item" onClick={onNavigate}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={project.href} className="ibtm-nav-dropdown-item" onClick={onNavigate}>
+      {content}
+    </Link>
+  );
+}
 
 export default function Header() {
   const { t } = useTranslation();
@@ -32,6 +61,14 @@ export default function Header() {
       icon: Landmark,
       name: t("header.kukuraName"),
       description: t("header.kukuraDesc"),
+    },
+    {
+      key: "cloudbox",
+      href: "/cloudbox",
+      icon: Cloud,
+      newTab: true,
+      name: t("header.cloudboxName"),
+      description: t("header.cloudboxDesc"),
     },
   ];
 
@@ -102,20 +139,9 @@ export default function Header() {
               </button>
 
               <div className={`ibtm-nav-dropdown-panel ${projectsOpen ? "ibtm-is-open" : ""}`}>
-                {PROJECTS.map((project) => {
-                  const Icon = project.icon;
-                  return (
-                    <Link key={project.key} to={project.href} className="ibtm-nav-dropdown-item">
-                      <span className="ibtm-nav-dropdown-icon">
-                        <Icon size={18} />
-                      </span>
-                      <span>
-                        <strong>{project.name}</strong>
-                        <small>{project.description}</small>
-                      </span>
-                    </Link>
-                  );
-                })}
+                {PROJECTS.map((project) => (
+                  <ProjectLink key={project.key} project={project} onNavigate={() => setProjectsOpen(false)} />
+                ))}
               </div>
             </div>
 
@@ -189,25 +215,9 @@ export default function Header() {
 
           {mobileProjectsOpen && (
             <div className="ibtm-nav-drawer-dropdown-panel">
-              {PROJECTS.map((project) => {
-                const Icon = project.icon;
-                return (
-                  <Link
-                    key={project.key}
-                    to={project.href}
-                    className="ibtm-nav-dropdown-item"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <span className="ibtm-nav-dropdown-icon">
-                      <Icon size={18} />
-                    </span>
-                    <span>
-                      <strong>{project.name}</strong>
-                      <small>{project.description}</small>
-                    </span>
-                  </Link>
-                );
-              })}
+              {PROJECTS.map((project) => (
+                <ProjectLink key={project.key} project={project} onNavigate={() => setMobileMenuOpen(false)} />
+              ))}
             </div>
           )}
 

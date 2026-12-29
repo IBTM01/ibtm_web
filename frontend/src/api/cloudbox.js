@@ -1,6 +1,5 @@
 import api, { API_BASE_URL } from "./api";
-
-const TOKEN_KEY = "ibtm_admin_token";
+import { TOKEN_KEY, ACTIVITY_EVENT } from "./session";
 
 export const MAX_FILE_BYTES = 500 * 1024 ** 3;
 
@@ -47,6 +46,8 @@ export function uploadFile(file, folderId, onProgress) {
     xhr.setRequestHeader("Content-Type", "application/octet-stream");
 
     xhr.upload.onprogress = (event) => {
+      // um envio em curso conta como actividade
+      window.dispatchEvent(new Event(ACTIVITY_EVENT));
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
     };
     xhr.onload = () => {

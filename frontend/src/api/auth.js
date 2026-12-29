@@ -1,10 +1,10 @@
 import api from "./api";
-
-const TOKEN_KEY = "ibtm_admin_token";
+import { TOKEN_KEY, clearSession, markActivity } from "./session";
 
 export function login(loginCode, password) {
   return api.post("/auth/login", { loginCode, password }).then((response) => {
     localStorage.setItem(TOKEN_KEY, response.data.token);
+    markActivity();
     return response.data.user;
   });
 }
@@ -18,9 +18,7 @@ export function changePassword(newPassword) {
 }
 
 export function logout() {
-  return api.post("/auth/logout").finally(() => {
-    localStorage.removeItem(TOKEN_KEY);
-  });
+  return api.post("/auth/logout").finally(clearSession);
 }
 
 export function getSessions() {
@@ -36,5 +34,5 @@ export function hasStoredToken() {
 }
 
 export function clearStoredToken() {
-  localStorage.removeItem(TOKEN_KEY);
+  clearSession();
 }

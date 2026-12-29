@@ -29,4 +29,7 @@ public class LoginSession {
 
     @Column(nullable = false)
     private Instant createdAt;
+
+    @Column
+    private Instant lastActivityAt;
 }

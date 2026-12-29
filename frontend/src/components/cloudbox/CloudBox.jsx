@@ -33,6 +33,7 @@ import Folder from "@mui/icons-material/Folder";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
 import ImageOutlined from "@mui/icons-material/ImageOutlined";
 import Logout from "@mui/icons-material/Logout";
+import MenuIcon from "@mui/icons-material/Menu";
 import MovieOutlined from "@mui/icons-material/MovieOutlined";
 import RestoreFromTrash from "@mui/icons-material/RestoreFromTrash";
 import Save from "@mui/icons-material/Save";
@@ -132,6 +133,7 @@ export default function CloudBox() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [err, setErr] = useState("");
+  const [menu, setMenu] = useState(false);
 
   const load = useCallback(async () => {
     const params = {};
@@ -226,6 +228,7 @@ export default function CloudBox() {
     });
 
   const go = (v) => () => {
+    setMenu(false);
     setView(v);
     setType("");
     setFolder("");
@@ -254,112 +257,138 @@ export default function CloudBox() {
             {f.folderId && ` · ${folderName[f.folderId] || ""}`}
           </div>
         </div>
-        {inTrash ? (
-          <>
-            <Button size="small" startIcon={<RestoreFromTrash />} onClick={() => patch("files", f.id, { restore: true })}>
-              Restaurar
-            </Button>
-            <IconButton size="small" color="error" onClick={() => del("files", f.id, true)}>
-              <DeleteForever />
-            </IconButton>
-          </>
-        ) : (
-          <>
-            {starButton(f, "files")}
-            <TextField
-              select
-              size="small"
-              label="Pasta"
-              value={f.folderId || ""}
-              sx={{ minWidth: 130 }}
-              onChange={(e) => patch("files", f.id, { folderId: e.target.value || null })}
-            >
-              <MenuItem value="">Sem pasta</MenuItem>
-              {folders.map((o) => (
-                <MenuItem key={o.id} value={o.id}>
-                  {o.name}
-                </MenuItem>
-              ))}
-            </TextField>
-            <IconButton size="small" onClick={() => download(f)}>
-              <FileDownloadOutlined />
-            </IconButton>
-            <IconButton
-              size="small"
-              onClick={() => {
-                const n = prompt("Novo nome", f.originalName);
-                if (n) patch("files", f.id, { originalName: n });
-              }}
-            >
-              <EditOutlined />
-            </IconButton>
-            <IconButton size="small" onClick={() => del("files", f.id)}>
-              <DeleteOutline />
-            </IconButton>
-          </>
-        )}
+        <div className="cb-actions">
+          {inTrash ? (
+            <>
+              <Button size="small" startIcon={<RestoreFromTrash />} onClick={() => patch("files", f.id, { restore: true })}>
+                Restaurar
+              </Button>
+              <IconButton size="small" color="error" onClick={() => del("files", f.id, true)}>
+                <DeleteForever />
+              </IconButton>
+            </>
+          ) : (
+            <>
+              {starButton(f, "files")}
+              <TextField
+                select
+                size="small"
+                label="Pasta"
+                value={f.folderId || ""}
+                sx={{ minWidth: 130 }}
+                onChange={(e) => patch("files", f.id, { folderId: e.target.value || null })}
+              >
+                <MenuItem value="">Sem pasta</MenuItem>
+                {folders.map((o) => (
+                  <MenuItem key={o.id} value={o.id}>
+                    {o.name}
+                  </MenuItem>
+                ))}
+              </TextField>
+              <IconButton size="small" onClick={() => download(f)}>
+                <FileDownloadOutlined />
+              </IconButton>
+              <IconButton
+                size="small"
+                onClick={() => {
+                  const n = prompt("Novo nome", f.originalName);
+                  if (n) patch("files", f.id, { originalName: n });
+                }}
+              >
+                <EditOutlined />
+              </IconButton>
+              <IconButton size="small" onClick={() => del("files", f.id)}>
+                <DeleteOutline />
+              </IconButton>
+            </>
+          )}
+        </div>
       </div>
     );
   };
 
   const renderText = (t) => (
-    <div className="cb-row" key={t.id} style={{ alignItems: "flex-start" }}>
+    <div className="cb-row cb-row-text" key={t.id}>
       <div className="cb-grow">
         <b>{t.title}</b>
         <pre>{t.content}</pre>
       </div>
-      {view === "trash" ? (
-        <>
-          <Button size="small" startIcon={<RestoreFromTrash />} onClick={() => patch("texts", t.id, { restore: true })}>
-            Restaurar
-          </Button>
-          <IconButton size="small" color="error" onClick={() => del("texts", t.id, true)}>
-            <DeleteForever />
-          </IconButton>
-        </>
-      ) : (
-        <>
-          {starButton(t, "texts")}
-          <IconButton size="small" onClick={() => copy(t.content)}>
-            <ContentCopy />
-          </IconButton>
-          <IconButton size="small" onClick={() => del("texts", t.id)}>
-            <DeleteOutline />
-          </IconButton>
-        </>
-      )}
+      <div className="cb-actions">
+        {view === "trash" ? (
+          <>
+            <Button size="small" startIcon={<RestoreFromTrash />} onClick={() => patch("texts", t.id, { restore: true })}>
+              Restaurar
+            </Button>
+            <IconButton size="small" color="error" onClick={() => del("texts", t.id, true)}>
+              <DeleteForever />
+            </IconButton>
+          </>
+        ) : (
+          <>
+            {starButton(t, "texts")}
+            <IconButton size="small" onClick={() => copy(t.content)}>
+              <ContentCopy />
+            </IconButton>
+            <IconButton size="small" onClick={() => del("texts", t.id)}>
+              <DeleteOutline />
+            </IconButton>
+          </>
+        )}
+      </div>
     </div>
   );
 
   const shown = files.filter((f) => !type || kind(f.mime) === type);
 
+  const searchField = (className) => (
+    <TextField
+      className={className}
+      size="small"
+      fullWidth
+      label="Pesquisar"
+      value={q}
+      onChange={(e) => setQ(e.target.value)}
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <Search fontSize="small" />
+            </InputAdornment>
+          ),
+        },
+      }}
+    />
+  );
+
   return (
     <ThemeProvider theme={theme}>
       <div className="cb-page">
         <div className="cb-app">
-          <aside className="cb-side">
+          <header className="cb-top">
+            <div className="cb-top-bar">
+              <IconButton aria-label="Abrir menu" onClick={() => setMenu(true)}>
+                <MenuIcon />
+              </IconButton>
+              <div className="cb-brand">
+                <CloudQueue />
+                IbtmCloudBox
+              </div>
+            </div>
+            {searchField()}
+          </header>
+
+          <div className={`cb-backdrop${menu ? " cb-open" : ""}`} onClick={() => setMenu(false)} />
+
+          <aside className={`cb-side${menu ? " cb-open" : ""}`}>
             <div className="cb-brand">
               <CloudQueue />
               IbtmCloudBox
+              <IconButton className="cb-close" aria-label="Fechar menu" size="small" onClick={() => setMenu(false)}>
+                <Close fontSize="small" />
+              </IconButton>
             </div>
 
-            <TextField
-              size="small"
-              fullWidth
-              label="Pesquisar"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              sx={{ mb: 1.5 }}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Search fontSize="small" />
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            />
+            {searchField("cb-side-search")}
 
             <List dense disablePadding>
               <Nav icon={<DashboardOutlined />} label="Painel" on={view === "dashboard"} click={go("dashboard")} />
@@ -379,6 +408,7 @@ export default function CloudBox() {
                   label={label}
                   on={type === k}
                   click={() => {
+                    setMenu(false);
                     setView("files");
                     setFolder("");
                     setType(type === k ? "" : k);
@@ -406,6 +436,7 @@ export default function CloudBox() {
                   selected={view === "files" && folder === f.id}
                   sx={{ borderRadius: 2, py: 0.4 }}
                   onClick={() => {
+                    setMenu(false);
                     setView("files");
                     setType("");
                     setFolder(f.id);

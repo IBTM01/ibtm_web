@@ -1610,3 +1610,72 @@ html:has(.intro-page) {
   display: flex;
   justify-content: center;
 }
+
+/* Arquitectura e partições em telemóvel */
+@media (max-width: 600px) {
+  .intro-architecture {
+    padding: 64px 16px;
+  }
+
+  .intro-diagram-card {
+    padding: 16px;
+  }
+
+  .intro-diagram-row-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .intro-diagram-connector {
+    width: 2px;
+    height: 28px;
+    margin: 0 auto;
+    background: #c9d3e2;
+  }
+
+  .intro-diagram-connector svg {
+    display: none;
+  }
+
+  .intro-partitions-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+    max-width: 320px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .intro-partition-node {
+    flex-direction: row;
+    width: 100%;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .intro-partitions-row > .intro-partition-node:not(.intro-partition-node-main),
+  .intro-partition-group {
+    width: calc(100% - 28px);
+    margin-left: 28px;
+  }
+
+  .intro-partition-group {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  .intro-partition-sub-connector {
+    width: 0;
+    height: 14px;
+    align-self: flex-start;
+    margin-left: 44px;
+    border-top: 0;
+    border-left: 1px dashed rgba(5, 46, 94, 0.3);
+  }
+
+  .intro-partition-node-sub {
+    width: calc(100% - 28px);
+    padding: 14px;
+  }
+}

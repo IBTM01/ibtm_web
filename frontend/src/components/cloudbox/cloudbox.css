@@ -160,25 +160,124 @@
   max-height: 130px;
   overflow: auto;
 }
+.cb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.cb-row-text {
+  align-items: flex-start;
+}
+.cb-grow b {
+  overflow-wrap: anywhere;
+}
+.cb-opt > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cb-top,
+.cb-backdrop,
+.cb-brand .cb-close {
+  display: none;
+}
 @media (max-width: 800px) {
   .cb-page {
+    display: block;
     padding: 0;
   }
   .cb-app {
+    display: flex;
+    flex-direction: column;
     max-height: none;
     border-radius: 0;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .cb-top {
+    display: block;
+    flex: none;
+    padding: 8px 12px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e3e5ea;
+  }
+  .cb-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cb-top .cb-brand {
+    margin: 0;
+  }
+  .cb-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: #031f4299;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+  .cb-backdrop.cb-open {
+    opacity: 1;
+    visibility: visible;
   }
   .cb-side {
-    border-right: 0;
-    border-bottom: 1px solid #e3e5ea;
-    max-height: 40vh;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: min(82vw, 300px);
+    background: #f7f8fb;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s, visibility 0.25s;
+  }
+  .cb-side.cb-open {
+    transform: none;
+    visibility: visible;
+  }
+  .cb-side .cb-side-search {
+    display: none;
+  }
+  .cb-brand .cb-close {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .cb-main {
+    flex: 1;
+    padding: 14px 12px;
+  }
+  .cb-card {
+    padding: 12px;
   }
   .cb-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .cb-stats {
+    gap: 8px;
+  }
+  .cb-drop {
+    padding: 24px 14px;
   }
   .cb-row {
     flex-wrap: wrap;
+  }
+  .cb-grow {
+    flex-basis: calc(100% - 48px);
+  }
+  .cb-row-text .cb-grow {
+    flex-basis: 100%;
+  }
+  .cb-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .cb-actions .MuiTextField-root {
+    flex: 1;
+    min-width: 0;
   }
 }

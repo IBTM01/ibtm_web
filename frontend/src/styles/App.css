@@ -183,10 +183,6 @@ html:has(.ibtm-page) {
 
 /* "Projectos" — menu suspenso no cabeçalho */
 
-.ibtm-nav-dropdown {
-  position: relative;
-}
-
 .ibtm-nav-dropdown-trigger {
   display: inline-flex;
   align-items: center;
@@ -211,31 +207,40 @@ html:has(.ibtm-page) {
 
 .ibtm-nav-dropdown-panel {
   position: absolute;
-  top: calc(100% + 18px);
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  min-width: 300px;
-  padding: 10px;
-  border-radius: 16px;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  padding: 24px max(28px, calc((100% - var(--shell)) / 2 + 28px));
+  max-height: calc(100vh - 100%);
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
   background: #ffffff;
+  text-align: left;
+  visibility: hidden;
+  transform: translateY(-8px);
   box-shadow: 0 24px 48px rgba(3, 31, 66, 0.28);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
 
 .ibtm-nav-dropdown-panel.ibtm-is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 
 .ibtm-nav-dropdown-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   transition: background 0.15s ease;
 }
 
@@ -296,7 +301,14 @@ html:has(.ibtm-page) {
 }
 
 .ibtm-nav-drawer-dropdown-panel {
-  padding: 4px 4px 4px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.ibtm-nav-drawer-dropdown-panel .ibtm-nav-dropdown-item {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .ibtm-nav-drawer-dropdown-panel .ibtm-nav-dropdown-item strong {
@@ -412,6 +424,9 @@ html:has(.ibtm-page) {
   display: flex;
   flex-direction: column;
   padding: 12px 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .ibtm-nav-drawer > .ibtm-lang-switch {
@@ -4245,4 +4260,48 @@ a.ibtm-contact-info-value:hover {
 
 .ibtm-log-plain {
   color: #3b4452;
+}
+
+/* Serviços em telemóvel: cartões a toda a largura, setas por baixo */
+@media (max-width: 600px) {
+  .ibtm-services {
+    padding: 64px 16px;
+  }
+
+  .ibtm-services-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ibtm-services-carousel {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 16px 24px;
+  }
+
+  .ibtm-services-grid {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: calc(100vw - 32px);
+    max-width: 420px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .ibtm-services-arrow {
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+  }
+
+  .ibtm-service-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .ibtm-services-dots {
+    margin-top: 20px;
+  }
 }

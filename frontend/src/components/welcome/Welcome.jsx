@@ -13,13 +13,11 @@ const WIPE_DURATION_MS = 700;
 export default function Welcome({
   mediaType = "video",
   mediaSrc = typingVideo,
-  eyebrow,
   title,
   note,
   exploreTo = "/home",
 }) {
   const { t } = useTranslation();
-  const resolvedEyebrow = eyebrow ?? t("welcome.eyebrow");
   const resolvedTitle = title ?? t("welcome.title");
   const resolvedNote = note ?? t("welcome.note");
 
@@ -60,8 +58,6 @@ export default function Welcome({
 
       <div className="ibtm-welcome-inner">
         <div className="ibtm-welcome-text">
-          <div className="ibtm-welcome-brand">{resolvedEyebrow}</div>
-
           <h1 className="ibtm-welcome-title" aria-label={resolvedTitle}>
             {titleLetters.map((letter, index) => (
               <span

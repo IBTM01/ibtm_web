@@ -47,17 +47,6 @@
   gap: 34px;
 }
 
-.ibtm-welcome-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--w-white);
-  letter-spacing: 0.01em;
-}
-
 .ibtm-welcome-logo-badge {
   position: absolute;
   top: 40px;
@@ -450,5 +439,26 @@
     opacity: 0;
     transform: scale(0.97);
     filter: blur(3px);
+  }
+}
+
+@media (max-width: 980px) {
+  .ibtm-welcome {
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 112px;
+  }
+
+  .ibtm-welcome-tags {
+    position: static;
+    transform: none;
+    margin-top: 52px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ibtm-welcome {
+    padding-top: 96px;
+    padding-bottom: 32px;
   }
 }

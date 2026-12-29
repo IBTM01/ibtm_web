@@ -578,3 +578,7 @@
     padding: 72px 20px 36px;
   }
 }
+
+.ibtm-dev-footer-note a {
+  color: rgba(255, 255, 255, 0.75);
+}

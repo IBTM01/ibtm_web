@@ -240,7 +240,7 @@ export default function Development() {
           </a>
         </div>
 
-        <p className="ibtm-dev-footer-note">© {new Date().getFullYear()} IBTM. {t("dev.cta.rights")}</p>
+        <p className="ibtm-dev-footer-note">© {new Date().getFullYear()} IBTM. {t("dev.cta.rights")} · <Link to="/login">{t("header.loginAria")}</Link></p>
       </section>
     </div>
   );

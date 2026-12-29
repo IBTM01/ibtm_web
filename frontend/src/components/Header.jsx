@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Menu, X, ChevronDown, Landmark, Cloud, LogIn } from "lucide-react";
+import { Menu, X, ChevronDown, Landmark, Cloud } from "lucide-react";
 
 import LanguageSwitch from "./LanguageSwitch";
 import ibtmLogo from "../assets/ibtm-logo.png";
@@ -153,10 +153,6 @@ export default function Header() {
           <div className="ibtm-nav-end">
             <LanguageSwitch />
 
-            <Link to="/login" className="ibtm-nav-login" aria-label={t("header.loginAria")} title={t("header.loginAria")}>
-              <LogIn size={17} />
-            </Link>
-
             <button
               type="button"
               className="ibtm-nav-hamburger"
@@ -224,11 +220,6 @@ export default function Header() {
           <a href="/dev" target="_blank" rel="noreferrer" onClick={() => setMobileMenuOpen(false)}>
             {t("header.dev")}
           </a>
-
-          <Link to="/login" className="ibtm-nav-drawer-login" onClick={() => setMobileMenuOpen(false)}>
-            <LogIn size={16} />
-            {t("header.loginAria")}
-          </Link>
         </nav>
       </aside>
     </>

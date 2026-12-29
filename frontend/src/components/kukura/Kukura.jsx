@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Box, } from "@mui/material";
 import {Menu, X } from "lucide-react";
 
@@ -617,6 +617,7 @@ export default function Kukura() {
                   {link.label}
                 </a>
               ))}
+              <Link to="/login">{t("header.loginAria")}</Link>
             </nav>
           </div>
         </div>

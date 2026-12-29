@@ -380,14 +380,16 @@ html:has(.ibtm-page) {
   z-index: 60;
   width: min(78vw, 320px);
   background: var(--navy-deep);
-  box-shadow: -18px 0 40px rgba(0, 0, 0, 0.35);
+  visibility: hidden;
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, visibility 0.3s;
   display: flex;
   flex-direction: column;
 }
 
 .ibtm-nav-drawer.ibtm-is-open {
+  visibility: visible;
+  box-shadow: -18px 0 40px rgba(0, 0, 0, 0.35);
   transform: translateX(0);
 }
 
@@ -2143,11 +2145,15 @@ a.ibtm-contact-info-value:hover {
   overflow: hidden;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
 }
 
 .ibtm-footer-map iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
@@ -3792,47 +3798,6 @@ a.ibtm-contact-info-value:hover {
   font-weight: 600;
 }
 
-/* acesso à Administração, no cabeçalho do site público */
-
-.ibtm-nav-login {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.ibtm-nav-end a.ibtm-nav-login {
-  color: #ffffff;
-}
-
-.ibtm-nav-login:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.ibtm-nav-drawer-login {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 14px 12px;
-  border-radius: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.ibtm-nav-drawer-login:active {
-  background: rgba(255, 255, 255, 0.08);
-}
-
 /* página pública de Pedidos de Suporte (/suporte) */
 
 .ibtm-support-card {
@@ -4273,23 +4238,19 @@ a.ibtm-contact-info-value:hover {
   }
 
   .ibtm-services-carousel {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
+    flex-wrap: wrap;
     gap: 16px 24px;
   }
 
   .ibtm-services-grid {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    width: calc(100vw - 32px);
+    order: -1;
+    flex: 0 0 100%;
     max-width: 420px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
   }
 
   .ibtm-services-arrow {
-    grid-row: 2;
     width: 44px;
     height: 44px;
   }

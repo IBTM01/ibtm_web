@@ -1605,7 +1605,7 @@ a.ibtm-contact-info-value:hover {
 /* galeria (fotos + vídeos) */
 
 .ibtm-gallery {
-  padding: 96px 28px;
+  padding: 96px 0;
   background: var(--mist);
 }
 
@@ -1646,17 +1646,14 @@ a.ibtm-contact-info-value:hover {
 /* carrossel 3D (efeito enviado pelo utilizador) */
 
 .ibtm-carousel-wrap {
-  max-width: 900px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .ibtm-carousel {
   position: relative;
-  height: 460px;
-  border-radius: 20px;
+  height: clamp(460px, 80vh, 820px);
   overflow: hidden;
   background: var(--navy-deep);
-  box-shadow: 0 30px 60px rgba(5, 46, 94, 0.22);
 }
 
 .ibtm-carousel-slide {
@@ -1732,8 +1729,8 @@ a.ibtm-contact-info-value:hover {
 .ibtm-carousel-content {
   position: absolute;
   top: 50%;
-  left: 48px;
-  width: min(360px, 60%);
+  left: clamp(24px, 6vw, 110px);
+  width: min(420px, 60%);
   transform: translate(0, -50%);
   color: #ffffff;
 }
@@ -2728,7 +2725,7 @@ a.ibtm-contact-info-value:hover {
 }
 
 .ibtm-gallery-empty {
-  max-width: 640px;
+  width: min(640px, calc(100% - 32px));
   margin: 0 auto;
   padding: 48px 24px;
   text-align: center;

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import useReveal, { revealClass } from "../hooks/useReveal";
+import { NumberedCard } from "./cards/NumberedCard";
 
 const OBJECTIVE_KEYS = ["o1", "o2", "o3"];
 
@@ -23,11 +24,7 @@ export default function Objectives() {
 
       <div ref={gridRef} className={revealClass("ibtm-objectives-grid", gridVisible)}>
         {objectives.map((objective, index) => (
-          <div key={objective.key} className="ibtm-objective-card">
-            <span className="ibtm-objective-index">{String(index + 1).padStart(2, "0")}</span>
-            <h3>{objective.title}</h3>
-            <p>{objective.text}</p>
-          </div>
+          <NumberedCard key={objective.key} index={index} title={objective.title} text={objective.text} />
         ))}
       </div>
     </section>

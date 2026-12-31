@@ -78,7 +78,7 @@ function DocumentPicker({ item, onChange }) {
             )}
           </div>
         ) : (
-          <div className="ibtm-admin-upload-empty">Sem ficheiro</div>
+          <div className="ibtm-admin-upload-empty">Sem Ficheiro</div>
         )}
 
         {locked ? (
@@ -263,7 +263,7 @@ export default function FilesEditor() {
         </Button>
       </div>
 
-      {items.length === 0 && <p className="ibtm-admin-cards-empty">Não existem ficheiros</p>}
+      {items.length === 0 && <p className="ibtm-admin-cards-empty">Sem Ficheiros</p>}
 
       <div className="ibtm-gallery-editor-grid">
         {items.map((item) => (

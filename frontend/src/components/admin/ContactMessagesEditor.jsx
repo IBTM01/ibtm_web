@@ -89,9 +89,9 @@ export default function ContactMessagesEditor({ messages, filter, onMarkRead, on
             <Inbox size={26} />
           </span>
           <p>
-            {filter === "NOVA" && "Ainda sem mensagens novas."}
-            {filter === "LIDA" && "Ainda sem mensagens lidas."}
-            {filter === "ARQUIVADA" && "Ainda sem mensagens arquivadas."}
+            {filter === "NOVA" && "Sem Mensagens"}
+            {filter === "LIDA" && "Sem Mensagens"}
+            {filter === "ARQUIVADA" && "Sem Mensagens"}
           </p>
         </div>
       </div>

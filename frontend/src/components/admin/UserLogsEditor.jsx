@@ -109,7 +109,7 @@ export default function UserLogsEditor() {
       )}
 
       {status === "ready" && logs.length === 0 && (
-        <p className="ibtm-admin-cards-empty">Sem actividade registada neste dia.</p>
+        <p className="ibtm-admin-cards-empty">Sem Actividade</p>
       )}
 
       {status === "ready" && logs.length > 0 && (

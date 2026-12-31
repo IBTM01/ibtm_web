@@ -523,7 +523,7 @@
     "eyebrow": "Documents",
     "title": "Files",
     "download": "Download",
-    "empty": "No files available"
+    "empty": "No Files"
   },
   "gallery": {
     "eyebrow": "Gallery",
@@ -531,8 +531,8 @@
     "videos": "Videos",
     "prevAria": "Previous",
     "nextAria": "Next",
-    "emptyPhotos": "No photos yet — the Admin can upload the first one under \"Site Content → Gallery\".",
-    "emptyVideos": "No videos yet — the Admin can upload the first one under \"Site Content → Gallery\".",
+    "emptyPhotos": "No Photos",
+    "emptyVideos": "No Videos",
     "videoError": "This video could not be played."
   },
   "kukuraRealtime": {

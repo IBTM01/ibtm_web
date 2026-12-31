@@ -47,7 +47,7 @@ export default function FileUploadField({ label, value, onChange, accept = "imag
             )}
           </div>
         ) : (
-          <div className="ibtm-admin-upload-empty">{isVideo ? "Sem vídeo" : "Sem imagem"}</div>
+          <div className="ibtm-admin-upload-empty">{isVideo ? "Sem Vídeo" : "Sem Imagem"}</div>
         )}
 
         {locked ? (

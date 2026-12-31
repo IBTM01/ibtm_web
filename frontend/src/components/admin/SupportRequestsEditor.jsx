@@ -105,9 +105,9 @@ export default function SupportRequestsEditor({ requests, filter, onMarkInProgre
             <LifeBuoy size={26} />
           </span>
           <p>
-            {filter === "PENDENTE" && "Ainda sem pedidos pendentes."}
-            {filter === "EM_PROGRESSO" && "Ainda sem pedidos em progresso."}
-            {filter === "CONCLUIDO" && "Ainda sem pedidos concluídos."}
+            {filter === "PENDENTE" && "Sem Pedidos"}
+            {filter === "EM_PROGRESSO" && "Sem Pedidos"}
+            {filter === "CONCLUIDO" && "Sem Pedidos"}
           </p>
         </div>
       </div>

@@ -133,7 +133,7 @@ export default function ContactContentEditor() {
         </div>
 
         {form.items.length === 0 && (
-          <p className="ibtm-admin-cards-empty">Nenhum item — clica em "Adicionar" para criar um.</p>
+          <p className="ibtm-admin-cards-empty">Sem Itens</p>
         )}
 
         <div className="ibtm-contact-item-list">

@@ -337,7 +337,7 @@ export default function PageBlocksEditor() {
       )}
 
       {!editing && blocks.length === 0 && (
-        <p className="ibtm-admin-cards-empty">Nenhuma secção personalizada ainda — clica em "Criar nova secção" para começar.</p>
+        <p className="ibtm-admin-cards-empty">Sem Secções</p>
       )}
 
       {!editing && blocks.length > 0 && (

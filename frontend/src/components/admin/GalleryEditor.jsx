@@ -195,9 +195,7 @@ export default function GalleryEditor({ activeTab }) {
       </div>
 
       {visibleItems.length === 0 && (
-        <p className="ibtm-admin-cards-empty">
-          Nenhum {type === "PHOTO" ? "foto" : "vídeo"} ainda — clica em "Adicionar" para carregar o primeiro.
-        </p>
+        <p className="ibtm-admin-cards-empty">{type === "PHOTO" ? "Sem Fotos" : "Sem Vídeos"}</p>
       )}
 
       <div className="ibtm-gallery-editor-grid">

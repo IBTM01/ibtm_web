@@ -60,7 +60,7 @@ export default function HistoryButton({ contentType, onRestored }) {
           )}
 
           {status === "ready" && revisions.length === 0 && (
-            <p className="ibtm-admin-cards-empty">Ainda sem versões anteriores guardadas.</p>
+            <p className="ibtm-admin-cards-empty">Sem Versões</p>
           )}
 
           {status === "ready" &&

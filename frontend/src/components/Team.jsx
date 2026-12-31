@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import useReveal, { revealClass } from "../hooks/useReveal";
 import { getTeamContent } from "../api/team";
 import { useLocalized } from "../i18n/localized";
-import { resolveUploadUrl } from "../api/uploads";
-import { resolveAboutCardIcon } from "../config/aboutCardIcons";
+import { NumberedCard } from "./cards/NumberedCard";
 
 const DEFAULT_CONTENT = {
   eyebrow: "Nossa equipa, seu sucesso!",
@@ -63,34 +62,9 @@ export default function Team() {
       </div>
 
       <div ref={trackRef} className={revealClass("ibtm-team-track", trackVisible)}>
-        {content.members.map((member, index) => {
-          const Icon = resolveAboutCardIcon(member.icon, index);
-          return (
-            <div key={member.id} className="ibtm-team-col">
-              <div className="ibtm-team-card">
-                <div className="ibtm-team-card-head">
-                  {member.imageUrl ? (
-                    <span className="ibtm-team-icon-circle ibtm-team-icon-circle-photo">
-                      <img src={resolveUploadUrl(member.imageUrl)} alt="" />
-                    </span>
-                  ) : (
-                    <span className="ibtm-team-icon-circle">
-                      <Icon size={22} />
-                    </span>
-                  )}
-                </div>
-                <div className="ibtm-team-card-body">
-                  <h4>{L(member, "title")}</h4>
-                  <p>{L(member, "text")}</p>
-                </div>
-              </div>
-
-              <span className="ibtm-team-node-wrap">
-                <span className="ibtm-team-node">{`0${index + 1}`}</span>
-              </span>
-            </div>
-          );
-        })}
+        {content.members.map((member, index) => (
+          <NumberedCard key={member.id} index={index} title={L(member, "title")} text={L(member, "text")} />
+        ))}
       </div>
     </section>
   );

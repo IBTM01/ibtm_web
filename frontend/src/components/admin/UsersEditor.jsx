@@ -241,7 +241,7 @@ export default function UsersEditor() {
         <span>Utilizadores ({users.length})</span>
       </div>
 
-      {users.length === 0 && <p className="ibtm-admin-cards-empty">Ainda sem utilizadores além deste.</p>}
+      {users.length === 0 && <p className="ibtm-admin-cards-empty">Sem Utilizadores</p>}
 
       <div className="ibtm-block-list">
         {users.map((user) => (

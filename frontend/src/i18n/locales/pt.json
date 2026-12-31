@@ -523,7 +523,7 @@
     "eyebrow": "Documentos",
     "title": "Ficheiros",
     "download": "Baixar",
-    "empty": "Não existem ficheiros"
+    "empty": "Sem Ficheiros"
   },
   "gallery": {
     "eyebrow": "Galeria",
@@ -531,8 +531,8 @@
     "videos": "Vídeos",
     "prevAria": "Anterior",
     "nextAria": "Seguinte",
-    "emptyPhotos": "Ainda sem fotos — a Administração pode carregar a primeira em \"Conteúdo do Site → Galeria\".",
-    "emptyVideos": "Ainda sem vídeos — a Administração pode carregar o primeiro em \"Conteúdo do Site → Galeria\".",
+    "emptyPhotos": "Sem Fotos",
+    "emptyVideos": "Sem Vídeos",
     "videoError": "Não foi possível reproduzir este vídeo."
   },
   "kukuraRealtime": {

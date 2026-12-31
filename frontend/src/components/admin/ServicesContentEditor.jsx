@@ -123,7 +123,7 @@ export default function ServicesContentEditor() {
         </div>
 
         {form.items.length === 0 && (
-          <p className="ibtm-admin-cards-empty">Nenhum serviço — clica em "Adicionar serviço" para criar um.</p>
+          <p className="ibtm-admin-cards-empty">Sem Serviços</p>
         )}
 
         <div className="ibtm-admin-service-list">

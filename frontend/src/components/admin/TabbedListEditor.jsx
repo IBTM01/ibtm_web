@@ -28,7 +28,7 @@ export default function TabbedListEditor({ label, itemLabel, items, perRow, acti
       </div>
 
       {items.length === 0 && (
-        <p className="ibtm-admin-cards-empty">Nenhum item — clica em "Adicionar" para criar um.</p>
+        <p className="ibtm-admin-cards-empty">Sem Itens</p>
       )}
 
       {items.length > 0 && (

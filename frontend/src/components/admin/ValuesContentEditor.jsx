@@ -147,7 +147,7 @@ export default function ValuesContentEditor({ activeTab }) {
           </div>
 
           {form.words.length === 0 && (
-            <p className="ibtm-admin-cards-empty">Nenhuma palavra — clica em "Adicionar palavra" para criar uma.</p>
+            <p className="ibtm-admin-cards-empty">Sem Palavras</p>
           )}
 
           <div className="ibtm-admin-word-list">

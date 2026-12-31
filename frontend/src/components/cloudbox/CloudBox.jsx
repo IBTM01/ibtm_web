@@ -507,7 +507,7 @@ export default function CloudBox() {
                 <div className="cb-card">
                   <b>Recentes</b>
                   {files.slice(0, 6).map(renderFile)}
-                  {!files.length && <div className="cb-muted">Ainda sem ficheiros.</div>}
+                  {!files.length && <div className="cb-muted">Sem Ficheiros</div>}
                 </div>
               </>
             )}
@@ -568,7 +568,7 @@ export default function CloudBox() {
                         {["a enviar", "enviado"].includes(i.status) && <LinearProgress variant="determinate" value={i.pct} />}
                       </div>
                     ))}
-                    {!queue.length && <div className="cb-muted">Sem ficheiros na fila.</div>}
+                    {!queue.length && <div className="cb-muted">Sem Ficheiros</div>}
                   </div>
 
                   <div className="cb-card">
@@ -591,7 +591,7 @@ export default function CloudBox() {
                 <div className="cb-card">
                   <b>{folder ? folderName[folder] : type ? KIND[type][0] : "Todos os ficheiros"}</b>
                   {shown.map(renderFile)}
-                  {!shown.length && <div className="cb-muted">Nada para mostrar.</div>}
+                  {!shown.length && <div className="cb-muted">Sem Conteúdo</div>}
                 </div>
               </>
             )}
@@ -610,7 +610,7 @@ export default function CloudBox() {
                 </div>
                 <div className="cb-card">
                   {texts.map(renderText)}
-                  {!texts.length && <div className="cb-muted">Sem textos.</div>}
+                  {!texts.length && <div className="cb-muted">Sem Textos</div>}
                 </div>
               </>
             )}
@@ -632,7 +632,7 @@ export default function CloudBox() {
                 <div className="cb-card">
                   {files.map(renderFile)}
                   {texts.map(renderText)}
-                  {!files.length && !texts.length && <div className="cb-muted">Vazio.</div>}
+                  {!files.length && !texts.length && <div className="cb-muted">Sem Conteúdo</div>}
                 </div>
               </>
             )}

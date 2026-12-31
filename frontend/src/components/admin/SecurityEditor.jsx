@@ -144,7 +144,7 @@ function ActiveSessions() {
       </div>
 
       {sessions.length === 0 ? (
-        <p className="ibtm-admin-cards-empty">Nenhuma sessão activa.</p>
+        <p className="ibtm-admin-cards-empty">Sem Sessões</p>
       ) : (
         <div className="ibtm-block-list">
           {sessions.map((session) => (
